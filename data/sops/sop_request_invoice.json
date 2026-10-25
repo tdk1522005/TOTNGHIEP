@@ -1,0 +1,34 @@
+{
+  "workflow": "request_invoice",
+  "title": "Quy trình yêu cầu xuất hóa đơn",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Xác minh khách hàng",
+      "description": "Kiểm tra mã khách hàng có tồn tại"
+    },
+    {
+      "step": 2,
+      "name": "Kiểm tra hóa đơn đã xuất",
+      "description": "Tra cứu các hóa đơn đã xuất cho khách hàng"
+    },
+    {
+      "step": 3,
+      "name": "Kiểm tra thanh toán",
+      "description": "Xác nhận các khoản thanh toán đã được thanh toán để xuất hóa đơn"
+    },
+    {
+      "step": 4,
+      "name": "Xuất hóa đơn",
+      "description": "Tạo hóa đơn với thông tin: tên khách hàng, mã số thuế, danh sách dịch vụ, số tiền"
+    },
+    {
+      "step": 5,
+      "name": "Gửi hóa đơn",
+      "description": "Gửi hóa đơn qua email và lưu vào hệ thống"
+    }
+  ],
+  "required_fields": ["customer_id", "billing_period", "invoice_type"],
+  "approval_required": false,
+  "auto_approve_conditions": ["payment_verified"]
+}

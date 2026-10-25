@@ -1,0 +1,274 @@
+[
+  {
+    "id": "change_payment_address_title",
+    "workflow": "change_payment_address",
+    "type": "sop_overview",
+    "content": "Quy trình thay đổi thông tin thanh toán: change_payment_address",
+    "metadata": {
+      "workflow": "change_payment_address"
+    }
+  },
+  {
+    "id": "change_payment_address_step_1",
+    "workflow": "change_payment_address",
+    "type": "sop_step",
+    "content": "Bước 1: Xác minh khách hàng. Kiểm tra mã khách hàng và mã hợp đồng có tồn tại trong hệ thống",
+    "metadata": {
+      "workflow": "change_payment_address",
+      "step": 1
+    }
+  },
+  {
+    "id": "change_payment_address_step_2",
+    "workflow": "change_payment_address",
+    "type": "sop_step",
+    "content": "Bước 2: Xác minh thông tin mới. Kiểm tra thông tin tài khoản ngân hàng mới: tên ngân hàng, số tài khoản, tên chủ tài khoản",
+    "metadata": {
+      "workflow": "change_payment_address",
+      "step": 2
+    }
+  },
+  {
+    "id": "change_payment_address_step_3",
+    "workflow": "change_payment_address",
+    "type": "sop_step",
+    "content": "Bước 3: Yêu cầu xác nhận. Gửi email xác nhận đến khách hàng qua địa chỉ email đã đăng ký",
+    "metadata": {
+      "workflow": "change_payment_address",
+      "step": 3
+    }
+  },
+  {
+    "id": "change_payment_address_step_4",
+    "workflow": "change_payment_address",
+    "type": "sop_step",
+    "content": "Bước 4: Cập nhật hệ thống. Sau khi khách xác nhận, cập nhật thông tin thanh toán trong hợp đồng",
+    "metadata": {
+      "workflow": "change_payment_address",
+      "step": 4
+    }
+  },
+  {
+    "id": "change_payment_address_step_5",
+    "workflow": "change_payment_address",
+    "type": "sop_step",
+    "content": "Bước 5: Thông báo hoàn tất. Gửi thông báo xác nhận đã cập nhật thành công",
+    "metadata": {
+      "workflow": "change_payment_address",
+      "step": 5
+    }
+  },
+  {
+    "id": "change_payment_address_required",
+    "workflow": "change_payment_address",
+    "type": "sop_required",
+    "content": "Trường bắt buộc: customer_id, contract_id, new_bank_name, new_account_number, new_account_holder",
+    "metadata": {
+      "workflow": "change_payment_address"
+    }
+  },
+  {
+    "id": "renew_contract_title",
+    "workflow": "renew_contract",
+    "type": "sop_overview",
+    "content": "Quy trình gia hạn hợp đồng: renew_contract",
+    "metadata": {
+      "workflow": "renew_contract"
+    }
+  },
+  {
+    "id": "renew_contract_step_1",
+    "workflow": "renew_contract",
+    "type": "sop_step",
+    "content": "Bước 1: Xác minh hợp đồng. Kiểm tra mã hợp đồng và trạng thái hiện tại",
+    "metadata": {
+      "workflow": "renew_contract",
+      "step": 1
+    }
+  },
+  {
+    "id": "renew_contract_step_2",
+    "workflow": "renew_contract",
+    "type": "sop_step",
+    "content": "Bước 2: Kiểm tra lịch sử thanh toán. Đánh giá lịch sử thanh toán của khách hàng",
+    "metadata": {
+      "workflow": "renew_contract",
+      "step": 2
+    }
+  },
+  {
+    "id": "renew_contract_step_3",
+    "workflow": "renew_contract",
+    "type": "sop_step",
+    "content": "Bước 3: Tính toán chi phí gia hạn. Tính phí gia hạn dựa trên bảng giá hiện tại",
+    "metadata": {
+      "workflow": "renew_contract",
+      "step": 3
+    }
+  },
+  {
+    "id": "renew_contract_step_4",
+    "workflow": "renew_contract",
+    "type": "sop_step",
+    "content": "Bước 4: Gửi báo giá. Gửi thông tin chi phí gia hạn cho khách hàng",
+    "metadata": {
+      "workflow": "renew_contract",
+      "step": 4
+    }
+  },
+  {
+    "id": "renew_contract_step_5",
+    "workflow": "renew_contract",
+    "type": "sop_step",
+    "content": "Bước 5: Xác nhận và ký hợp đồng. Sau khi khách đồng ý, tạo hợp đồng mới với ngày kết thúc mới",
+    "metadata": {
+      "workflow": "renew_contract",
+      "step": 5
+    }
+  },
+  {
+    "id": "renew_contract_required",
+    "workflow": "renew_contract",
+    "type": "sop_required",
+    "content": "Trường bắt buộc: customer_id, contract_id, renewal_period",
+    "metadata": {
+      "workflow": "renew_contract"
+    }
+  },
+  {
+    "id": "request_invoice_title",
+    "workflow": "request_invoice",
+    "type": "sop_overview",
+    "content": "Quy trình yêu cầu xuất hóa đơn: request_invoice",
+    "metadata": {
+      "workflow": "request_invoice"
+    }
+  },
+  {
+    "id": "request_invoice_step_1",
+    "workflow": "request_invoice",
+    "type": "sop_step",
+    "content": "Bước 1: Xác minh khách hàng. Kiểm tra mã khách hàng có tồn tại",
+    "metadata": {
+      "workflow": "request_invoice",
+      "step": 1
+    }
+  },
+  {
+    "id": "request_invoice_step_2",
+    "workflow": "request_invoice",
+    "type": "sop_step",
+    "content": "Bước 2: Kiểm tra hóa đơn đã xuất. Tra cứu các hóa đơn đã xuất cho khách hàng",
+    "metadata": {
+      "workflow": "request_invoice",
+      "step": 2
+    }
+  },
+  {
+    "id": "request_invoice_step_3",
+    "workflow": "request_invoice",
+    "type": "sop_step",
+    "content": "Bước 3: Kiểm tra thanh toán. Xác nhận các khoản thanh toán đã được thanh toán để xuất hóa đơn",
+    "metadata": {
+      "workflow": "request_invoice",
+      "step": 3
+    }
+  },
+  {
+    "id": "request_invoice_step_4",
+    "workflow": "request_invoice",
+    "type": "sop_step",
+    "content": "Bước 4: Xuất hóa đơn. Tạo hóa đơn với thông tin: tên khách hàng, mã số thuế, danh sách dịch vụ, số tiền",
+    "metadata": {
+      "workflow": "request_invoice",
+      "step": 4
+    }
+  },
+  {
+    "id": "request_invoice_step_5",
+    "workflow": "request_invoice",
+    "type": "sop_step",
+    "content": "Bước 5: Gửi hóa đơn. Gửi hóa đơn qua email và lưu vào hệ thống",
+    "metadata": {
+      "workflow": "request_invoice",
+      "step": 5
+    }
+  },
+  {
+    "id": "request_invoice_required",
+    "workflow": "request_invoice",
+    "type": "sop_required",
+    "content": "Trường bắt buộc: customer_id, billing_period, invoice_type",
+    "metadata": {
+      "workflow": "request_invoice"
+    }
+  },
+  {
+    "id": "technical_support_title",
+    "workflow": "technical_support",
+    "type": "sop_overview",
+    "content": "Quy trình hỗ trợ kỹ thuật: technical_support",
+    "metadata": {
+      "workflow": "technical_support"
+    }
+  },
+  {
+    "id": "technical_support_step_1",
+    "workflow": "technical_support",
+    "type": "sop_step",
+    "content": "Bước 1: Tiếp nhận yêu cầu. Ghi nhận mô tả vấn đề và thông tin khách hàng",
+    "metadata": {
+      "workflow": "technical_support",
+      "step": 1
+    }
+  },
+  {
+    "id": "technical_support_step_2",
+    "workflow": "technical_support",
+    "type": "sop_step",
+    "content": "Bước 2: Phân loại vấn đề. Xác định loại vấn đề: hosting, domain, email, SSL, khác",
+    "metadata": {
+      "workflow": "technical_support",
+      "step": 2
+    }
+  },
+  {
+    "id": "technical_support_step_3",
+    "workflow": "technical_support",
+    "type": "sop_step",
+    "content": "Bước 3: Kiểm tra hệ thống. Đội kỹ thuật kiểm tra và xử lý",
+    "metadata": {
+      "workflow": "technical_support",
+      "step": 3
+    }
+  },
+  {
+    "id": "technical_support_step_4",
+    "workflow": "technical_support",
+    "type": "sop_step",
+    "content": "Bước 4: Thông báo tiến độ. Cập nhật trạng thái xử lý cho khách hàng",
+    "metadata": {
+      "workflow": "technical_support",
+      "step": 4
+    }
+  },
+  {
+    "id": "technical_support_step_5",
+    "workflow": "technical_support",
+    "type": "sop_step",
+    "content": "Bước 5: Hoàn tất và xác nhận. Thông báo đã xử lý xong và xác nhận với khách hàng",
+    "metadata": {
+      "workflow": "technical_support",
+      "step": 5
+    }
+  },
+  {
+    "id": "technical_support_required",
+    "workflow": "technical_support",
+    "type": "sop_required",
+    "content": "Trường bắt buộc: customer_id, service_type, issue_description",
+    "metadata": {
+      "workflow": "technical_support"
+    }
+  }
+]

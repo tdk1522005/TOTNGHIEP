@@ -1,0 +1,77 @@
+[
+  {
+    "contract_id": "HD-001",
+    "customer_id": "KH-001",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-01-15",
+    "end_date": "2025-01-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "0011001234567",
+      "account_holder": "NGUYEN VAN MINH"
+    },
+    "monthly_fee": 5000000
+  },
+  {
+    "contract_id": "HD-002",
+    "customer_id": "KH-001",
+    "service_type": "domain",
+    "start_date": "2024-03-01",
+    "end_date": "2025-03-01",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "0011001234567",
+      "account_holder": "NGUYEN VAN MINH"
+    },
+    "monthly_fee": 300000
+  },
+  {
+    "contract_id": "HD-003",
+    "customer_id": "KH-002",
+    "service_type": "email_business",
+    "start_date": "2024-02-01",
+    "end_date": "2025-02-01",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Q.3",
+      "account_number": "0021009876543",
+      "account_holder": "TRAN THI LAN"
+    },
+    "monthly_fee": 1500000
+  },
+  {
+    "contract_id": "HD-004",
+    "customer_id": "KH-003",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-04-10",
+    "end_date": "2025-04-10",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Q.1",
+      "account_number": "1234567890123",
+      "account_holder": "LE HOANG NAM"
+    },
+    "monthly_fee": 8000000
+  },
+  {
+    "contract_id": "HD-005",
+    "customer_id": "KH-003",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-06-01",
+    "end_date": "2025-06-01",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Q.1",
+      "account_number": "1234567890123",
+      "account_holder": "LE HOANG NAM"
+    },
+    "monthly_fee": 2000000
+  }
+]

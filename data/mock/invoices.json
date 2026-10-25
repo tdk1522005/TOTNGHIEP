@@ -1,0 +1,34 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "customer_id": "KH-001",
+    "contract_id": "HD-001",
+    "amount": 5000000,
+    "issue_date": "2024-09-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-002",
+    "customer_id": "KH-001",
+    "contract_id": "HD-001",
+    "amount": 5000000,
+    "issue_date": "2024-10-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-003",
+    "customer_id": "KH-002",
+    "contract_id": "HD-003",
+    "amount": 1500000,
+    "issue_date": "2024-09-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-004",
+    "customer_id": "KH-003",
+    "contract_id": "HD-004",
+    "amount": 8000000,
+    "issue_date": "2024-09-01",
+    "status": "paid"
+  }
+]

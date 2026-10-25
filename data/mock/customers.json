@@ -1,0 +1,26 @@
+[
+  {
+    "customer_id": "KH-001",
+    "name": "Nguyễn Văn Minh",
+    "email": "minh.nguyen@email.com",
+    "phone": "0901234567",
+    "tax_id": "0123456789",
+    "contracts": ["HD-001", "HD-002"]
+  },
+  {
+    "customer_id": "KH-002",
+    "name": "Trần Thị Lan",
+    "email": "lan.tran@company.vn",
+    "phone": "0912345678",
+    "tax_id": "9876543210",
+    "contracts": ["HD-003"]
+  },
+  {
+    "customer_id": "KH-003",
+    "name": "Lê Hoàng Nam",
+    "email": "nam.le@business.com",
+    "phone": "0934567890",
+    "tax_id": "5678901234",
+    "contracts": ["HD-004", "HD-005"]
+  }
+]

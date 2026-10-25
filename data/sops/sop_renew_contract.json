@@ -1,0 +1,34 @@
+{
+  "workflow": "renew_contract",
+  "title": "Quy trình gia hạn hợp đồng",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Xác minh hợp đồng",
+      "description": "Kiểm tra mã hợp đồng và trạng thái hiện tại"
+    },
+    {
+      "step": 2,
+      "name": "Kiểm tra lịch sử thanh toán",
+      "description": "Đánh giá lịch sử thanh toán của khách hàng"
+    },
+    {
+      "step": 3,
+      "name": "Tính toán chi phí gia hạn",
+      "description": "Tính phí gia hạn dựa trên bảng giá hiện tại"
+    },
+    {
+      "step": 4,
+      "name": "Gửi báo giá",
+      "description": "Gửi thông tin chi phí gia hạn cho khách hàng"
+    },
+    {
+      "step": 5,
+      "name": "Xác nhận và ký hợp đồng",
+      "description": "Sau khi khách đồng ý, tạo hợp đồng mới với ngày kết thúc mới"
+    }
+  ],
+  "required_fields": ["customer_id", "contract_id", "renewal_period"],
+  "approval_required": true,
+  "auto_approve_conditions": ["good_payment_history"]
+}

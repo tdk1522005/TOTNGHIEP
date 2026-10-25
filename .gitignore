@@ -1,0 +1,30 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime logs
+logs/
+*.log
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Codex/user-specific working notes
+MEMORY.md
+PROJECT_STATE.md
+user_profile.md
+feedback_*.md
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

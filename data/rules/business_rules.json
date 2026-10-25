@@ -1,0 +1,72 @@
+{
+  "validation_rules": {
+    "customer_id": {
+      "pattern": "^KH-[0-9]{3}$",
+      "error_message": "Mã khách hàng không hợp lệ. Định dạng: KH-XXX (VD: KH-001)"
+    },
+    "contract_id": {
+      "pattern": "^HD-[0-9]{3}$",
+      "error_message": "Mã hợp đồng không hợp lệ. Định dạng: HD-XXX (VD: HD-001)"
+    },
+    "bank_name": {
+      "allowed_values": [
+        "Vietcombank",
+        "Techcombank",
+        "ACB",
+        "VietinBank",
+        "BIDV",
+        "Agribank",
+        "MB Bank",
+        "TPBank",
+        "Shinhan Bank",
+        "Standard Chartered"
+      ],
+      "error_message": "Ngân hàng không được hỗ trợ. Vui lòng cung cấp thông tin ngân hàng khác"
+    },
+    "account_number": {
+      "min_length": 6,
+      "max_length": 19,
+      "pattern": "^[0-9]+$",
+      "error_message": "Số tài khoản không hợp lệ. Phải là số, 6-19 ký tự"
+    }
+  },
+  "business_constraints": {
+    "change_payment": {
+      "min_days_before_renewal": 30,
+      "reason": "Cho phép thay đổi trước ngày hết hạn ít nhất 30 ngày"
+    },
+    "invoice": {
+      "max_days_backward": 90,
+      "reason": "Chỉ xuất hóa đơn cho các khoản thanh toán trong vòng 90 ngày"
+    },
+    "renewal": {
+      "min_period_months": 1,
+      "max_period_months": 36,
+      "reason": "Thời hạn gia hạn từ 1 đến 36 tháng"
+    }
+  },
+  "approval_rules": {
+    "change_payment": {
+      "auto_approve": false,
+      "priority_level": "normal",
+      "requires_supervisor": false
+    },
+    "request_invoice": {
+      "auto_approve": true,
+      "conditions": ["payment_verified", "amount_under_50000000"],
+      "priority_level": "high",
+      "requires_supervisor": false
+    },
+    "renew_contract": {
+      "auto_approve": false,
+      "priority_level": "normal",
+      "requires_supervisor": true,
+      "conditions": ["payment_history_good"]
+    },
+    "technical_support": {
+      "auto_approve": true,
+      "priority_level": "urgent",
+      "requires_supervisor": false
+    }
+  }
+}

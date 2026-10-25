@@ -1,0 +1,34 @@
+{
+  "workflow": "technical_support",
+  "title": "Quy trình hỗ trợ kỹ thuật",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Tiếp nhận yêu cầu",
+      "description": "Ghi nhận mô tả vấn đề và thông tin khách hàng"
+    },
+    {
+      "step": 2,
+      "name": "Phân loại vấn đề",
+      "description": "Xác định loại vấn đề: hosting, domain, email, SSL, khác"
+    },
+    {
+      "step": 3,
+      "name": "Kiểm tra hệ thống",
+      "description": "Đội kỹ thuật kiểm tra và xử lý"
+    },
+    {
+      "step": 4,
+      "name": "Thông báo tiến độ",
+      "description": "Cập nhật trạng thái xử lý cho khách hàng"
+    },
+    {
+      "step": 5,
+      "name": "Hoàn tất và xác nhận",
+      "description": "Thông báo đã xử lý xong và xác nhận với khách hàng"
+    }
+  ],
+  "required_fields": ["customer_id", "service_type", "issue_description"],
+  "approval_required": false,
+  "auto_approve_conditions": []
+}

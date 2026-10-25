@@ -1,0 +1,34 @@
+{
+  "workflow": "change_payment_address",
+  "title": "Quy trình thay đổi thông tin thanh toán",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Xác minh khách hàng",
+      "description": "Kiểm tra mã khách hàng và mã hợp đồng có tồn tại trong hệ thống"
+    },
+    {
+      "step": 2,
+      "name": "Xác minh thông tin mới",
+      "description": "Kiểm tra thông tin tài khoản ngân hàng mới: tên ngân hàng, số tài khoản, tên chủ tài khoản"
+    },
+    {
+      "step": 3,
+      "name": "Yêu cầu xác nhận",
+      "description": "Gửi email xác nhận đến khách hàng qua địa chỉ email đã đăng ký"
+    },
+    {
+      "step": 4,
+      "name": "Cập nhật hệ thống",
+      "description": "Sau khi khách xác nhận, cập nhật thông tin thanh toán trong hợp đồng"
+    },
+    {
+      "step": 5,
+      "name": "Thông báo hoàn tất",
+      "description": "Gửi thông báo xác nhận đã cập nhật thành công"
+    }
+  ],
+  "required_fields": ["customer_id", "contract_id", "new_bank_name", "new_account_number", "new_account_holder"],
+  "approval_required": true,
+  "auto_approve_conditions": []
+}

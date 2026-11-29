@@ -1,0 +1,33 @@
+{
+  "description": "Câu hỏi diễn đạt lại bằng tiếng Việt, gắn nhãn đến từng đoạn trong chỉ mục. Dùng để so sánh các cách tạo embedding trên cùng dữ liệu.",
+  "queries": [
+    {"q": "Web báo hết chỗ lưu rồi, bên mình thấy không tải ảnh mới lên được. Đây là tình trạng gì?", "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED"},
+    {"q": "Bộ nhớ dành cho trang của tôi đã đầy, vì sao phải chuyển lên gói cao hơn?", "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED"},
+    {"q": "Trình duyệt báo kết nối riêng tư đã quá ngày hiệu lực. Trường hợp này cần cấp lại cái gì?", "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED"},
+    {"q": "Cái khóa HTTPS của trang báo không còn hiệu lực, bên kỹ thuật xếp lỗi này vào nhóm nào?", "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED"},
+    {"q": "Bấm chạy lại dịch vụ xong mà khách vẫn không mở trang được, trạng thái gì?", "must_chunk": "rules_diagnosis_codes_v1::DOWN_AFTER_RESTART"},
+    {"q": "Vừa gửi lệnh bật dịch vụ lại được một lát, liệu đã tới lúc kết luận web hỏng chưa?", "must_chunk": "rules_diagnosis_codes_v1::IN_RESTART_WINDOW"},
+    {"q": "Sáng nay trang này đã chạy lại một lần rồi. Chiều nay có được thực hiện thêm lần nữa không?", "must_chunk": "rules_diagnosis_codes_v1::RESTART_COOLDOWN_ACTIVE"},
+    {"q": "Trang vào được và danh mục vẫn đầy đủ. Có cần làm gì thêm với dịch vụ đang chạy không?", "must_chunk": "rules_diagnosis_codes_v1::ALREADY_ACTIVE"},
+    {"q": "Kỳ sử dụng đã qua ngày kết thúc, bộ phận kỹ thuật còn được thay đổi gì trên website không?", "must_chunk": "rules_diagnosis_codes_v1::EXPIRED"},
+    {"q": "Không tra ra giấy tờ thuê của trang này trong hồ sơ, nên chuyển cho ai kiểm tra?", "must_chunk": "rules_diagnosis_codes_v1::UNKNOWN_CONTRACT"},
+    {"q": "Nếu đưa nội dung cũ trở lại và thay thế dữ liệu đang hiển thị thì có cần xin phép trước không?", "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè"},
+    {"q": "Có dùng lại quyết định của lần trước để phục hồi một bản khác trên cùng trang được không?", "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè"},
+    {"q": "Thuê máy chủ ảo hoặc đăng ký tròn một năm thì ai phải đồng ý trước khi lập đơn?", "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn"},
+    {"q": "Giá hàng tháng của gói mới cao hơn trên hai triệu thì có phải trình nhân viên ký trước không?", "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 2 - Nâng gói chênh lệch lớn"},
+    {"q": "Tôi muốn kéo dài dịch vụ thêm hai năm. Trường hợp này có cần đồng ý trước không?", "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 3 - Gia hạn dài hạn"},
+    {"q": "Còn ít ngày là hết hợp đồng, tôi muốn chuyển sang cách trả tiền khác. Có phải xin phép và áp dụng ngay không?", "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 5 - Đổi phương thức thanh toán"},
+    {"q": "Từ lúc bên bạn bàn giao trang thì được đảm bảo hỗ trợ lỗi trong mấy tháng?", "must_chunk": "rules_warranty_v1::Thời hạn bảo hành"},
+    {"q": "Trang hỏng vì máy chủ bên dịch vụ gặp sự cố, khi nào lỗi như vậy thuộc diện sửa miễn phí?", "must_chunk": "rules_warranty_v1::Điều kiện được bảo hành"},
+    {"q": "Bên tôi lỡ xóa mất dữ liệu mà trước đó không giữ bản dự phòng. Chính sách có nhận trách nhiệm lấy lại không?", "must_chunk": "rules_warranty_v1::Phạm vi không bao gồm"},
+    {"q": "Mở phiếu bảo hành thì bên bạn có tối đa bao nhiêu ngày làm việc để xử lý?", "must_chunk": "rules_warranty_v1::Thời gian xử lý"},
+    {"q": "Tôi có vài trang đang thuê, lúc chuyển gói thì cần chỉ rõ trang nào hay hệ thống tự chọn?", "must_chunk": "sop_order_purchase_v2::Bước 1 - Xác định loại đơn"},
+    {"q": "Khi chuyển từ Basic lên Pro, mình lấy số tiền ở đâu và thu toàn bộ hay chỉ phần tăng thêm?", "must_chunk": "sop_order_purchase_v2::Bước 2 - Đọc giá gói từ CSDL"},
+    {"q": "Tôi nhắn là đã chuyển khoản rồi. Bên bạn cần thêm những gì mới kích hoạt được dịch vụ?", "must_chunk": "sop_order_purchase_v2::Bước 4 - Tạo đơn và chờ thanh toán"},
+    {"q": "Đã trả tiền để lên gói cao hơn, trang web và tên miền cũ có được giữ chứ?", "must_chunk": "sop_order_purchase_v2::Bước 5 - Cấp website hoặc nâng quyền"},
+    {"q": "Tôi báo trang trục trặc mà quên ghi địa chỉ trang. Nhân viên cần hỏi tôi thông tin gì?", "must_chunk": "sop_technical_support_v2::Bước 1 - Nhận yêu cầu và xác định website"},
+    {"q": "Khách khẳng định trang chết rồi, bên vận hành phải xem số liệu nào trước khi kết luận?", "must_chunk": "sop_technical_support_v2::Bước 2 - Đọc trạng thái thật trong CSDL"},
+    {"q": "Trước khi lấy lại dữ liệu cũ, cho tôi biết quy trình giữ một bản dự phòng của dữ liệu hiện tại.", "must_chunk": "sop_technical_support_v2::Bước 4 - Sao lưu và khôi phục"},
+    {"q": "Làm xong yêu cầu rồi thì bên bạn thử lại trang và báo cho tôi bằng cách nào?", "must_chunk": "sop_technical_support_v2::Bước 5 - Kiểm tra lại và thông báo"}
+  ]
+}

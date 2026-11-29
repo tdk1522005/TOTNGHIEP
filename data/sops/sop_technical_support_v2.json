@@ -1,0 +1,24 @@
+{
+  "workflow": "technical_support",
+  "title": "Quy trình hỗ trợ kỹ thuật hosting (v2)",
+  "version": "v2",
+  "effective_from": "2026-11-01",
+  "supersedes": "sop_technical_support",
+  "scope": "sự cố website: không vào được, chậm, lỗi SSL, đầy dung lượng, cần restart, cần sao lưu/khôi phục. KHÔNG xử lý: đổi địa chỉ thanh toán, xuất hoá đơn, nhân sự, khiếu nại.",
+  "diagnosis_codes": [
+    "ALREADY_ACTIVE", "QUOTA_EXCEEDED", "SSL_EXPIRED",
+    "DOWN_AFTER_RESTART", "IN_RESTART_WINDOW", "EXPIRED",
+    "RESTART_COOLDOWN_ACTIVE", "UNKNOWN_CONTRACT"
+  ],
+  "steps": [
+    {"step": 1, "name": "Nhận yêu cầu + định danh", "description": "Xác định website của khách (instance_id). Khách có nhiều website mà chưa chỉ rõ -> CHỜ khách chỉ định (wait: customer_info), KHÔNG đoán."},
+    {"step": 2, "name": "Đọc trạng thái thật trong DB", "description": "'Khách nói website đầy dung lượng / không chạy' là LỜI KHÁCH NÓI, chưa phải sự thật. Phải đọc quota_used_pct, status, ssl_expires_at trong DB rồi mới kết luận. Chẩn đoán trả MÃ (enum), không trả câu văn."},
+    {"step": 3, "name": "Chọn nhánh xử lý theo mã chẩn đoán", "description": "QUOTA_EXCEEDED / SSL_EXPIRED / DOWN_AFTER_RESTART -> restart (có SLA 5 phút: ĐÃ GỬI LỆNH khác ĐÃ XONG, chờ đồng hồ qua mốc mới chốt kết quả). QUOTA_EXCEEDED còn có thể sinh NHÁNH NÂNG GÓI (order) nhưng CHỈ khi đúng mã này. IN_RESTART_WINDOW / RESTART_COOLDOWN_ACTIVE -> không restart thêm, thông báo mốc sẵn sàng. EXPIRED -> chặn mọi mutation (terminal, không retry)."},
+    {"step": 4, "name": "Sao lưu / khôi phục (nếu yêu cầu)", "description": "Sao lưu: tạo bản, KHÔNG ghi đè. Khôi phục: HÀNH ĐỘNG PHÁ HỦY -> LUÔN có người duyệt trước (approval gắn 2 con dấu: revision + arguments_hash), chưa duyệt thì dữ liệu đang chạy KHÔNG bị đụng."},
+    {"step": 5, "name": "Kiểm tra lại + thông báo", "description": "Sau mỗi nhánh, kiểm tra trạng thái website. Email phản hồi chỉ dùng RECEIPTS (bằng chứng đã thực thi), không dùng lời LLM."}
+  ],
+  "required_fields": ["customer_id", "instance_id"],
+  "approval_required": true,
+  "auto_approve_conditions": [],
+  "related_process_ids": ["sop_order_purchase_v2"]
+}

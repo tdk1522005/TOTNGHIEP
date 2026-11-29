@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ATELIER — bản demo thời trang tối giản, chạy độc lập và không thu thập dữ liệu cá nhân.">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>ATELIER — Thời trang tối giản | Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23253029'/%3E%3Ctext x='20' y='29' text-anchor='middle' fill='white' font-family='Arial' font-size='26'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="atelier">
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <div class="announcement"><span>Ít hơn, nhưng tốt hơn.</span><span class="demo-label">CỬA HÀNG MÔ PHỎNG · KHÔNG GIAO DỊCH THẬT</span></div>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#home" aria-label="ATELIER — Trang chủ" data-brand>ATELIER</a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-home" href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#about">Giới thiệu</a><a href="#contact">Liên hệ</a>
+      </nav>
+      <button class="cart-trigger" id="open-cart" aria-haspopup="dialog" aria-controls="cart-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span class="cart-word">Giỏ hàng</span><span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="home" aria-labelledby="hero-heading">
+      <div class="hero-copy"><p class="eyebrow">THE EVERYDAY EDIT / 2026</p><h1 id="hero-heading">Mặc đơn giản.<br><em>Sống khác biệt.</em></h1><p class="hero-description">Những món đồ cơ bản, một cách thể hiện rất riêng. Khám phá tủ đồ dành cho nhịp sống mỗi ngày.</p><a class="button primary" href="#products">Khám phá bộ sưu tập</a><div class="hero-footnote"><span class="small-line"></span><span>Bộ sưu tập minh họa · 8 lựa chọn riêng</span></div></div>
+      <div class="hero-visual">
+        <span class="art-label">THE ESSENTIALS</span><img id="hero-image" width="800" height="700" alt="Minh họa bộ sưu tập thời trang tối giản ATELIER">
+        <div class="hero-stamp">everyday<br>essentials</div>
+        <div class="art-caption"><span>Một tủ đồ. Nhiều cảm hứng.</span><span>CONCEPT DEMO</span></div>
+      </div>
+    </section>
+    <div class="values-strip"><div class="shell values-inner"><span><b>Thiết kế tối giản</b> / Một phong cách riêng</span><span><b>8 sản phẩm</b> / Dữ liệu minh họa</span><span><b>Trải nghiệm local</b> / Không giao dịch thật</span></div></div>
+    <section class="catalog shell" id="products" aria-labelledby="products-heading">
+      <div class="section-heading"><div><p class="eyebrow">BỘ SƯU TẬP ĐƯỢC CHỌN LỌC</p><h2 id="products-heading">Những món đồ bạn sẽ thích</h2><p>Phom dáng thoải mái. Sắc màu dễ phối. Chọn điều hợp với bạn.</p></div><span class="collection-note">BỘ SƯU TẬP DEMO<br><b>2026 / EDITION 01</b></span></div>
+      <div class="catalog-toolbar"><div id="category-filters" class="filters" role="group" aria-label="Lọc theo danh mục"></div><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Tìm tên hoặc mô tả sản phẩm</span><input id="search" type="search" placeholder="Tìm sản phẩm…" autocomplete="off" maxlength="100"></label></div>
+      <div class="results-line"><p id="result-count" role="status" aria-live="polite"></p><label class="sort-label">Sắp xếp <select id="sort"><option value="default">Đề xuất</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="name">Tên A–Z</option></select></label></div>
+      <div id="product-grid" class="product-grid"></div>
+      <div id="empty-results" class="empty-results" hidden><h3>Chưa tìm thấy lựa chọn phù hợp</h3><p>Thử từ khóa khác hoặc xem lại toàn bộ bộ sưu tập.</p><button class="button secondary" id="reset-filters">Xóa bộ lọc</button></div>
+      <p class="catalog-note">Hình minh họa được tạo bằng SVG · Giá chỉ dành cho mô phỏng</p>
+    </section>
+    <section class="about-section shell" id="about" aria-labelledby="about-heading"><div class="about-art" aria-hidden="true"><span class="about-symbol">a.</span><span>LESS, BUT BETTER</span></div><div class="about-copy"><p class="eyebrow">CÂU CHUYỆN THƯƠNG HIỆU</p><h2 id="about-heading">Đẹp từ những điều giản đơn.</h2><p>ATELIER là concept cửa hàng thời trang tối giản. Tám thiết kế minh họa tạo nên một tủ đồ nhỏ với nhiều cách phối, dành cho bài trình bày giao diện thương mại điện tử.</p><div class="about-detail"><span>Định hướng</span><strong>Thời trang tối giản</strong></div><div class="about-detail"><span>Trải nghiệm</span><strong>Chọn · Khám phá · Thêm vào giỏ</strong></div></div></section>
+    <section class="contact-section shell" id="contact"><div><p class="eyebrow">GÓC KẾT NỐI</p><h2>Một ý tưởng, nhiều cảm hứng.</h2><p>Đây là khu vực liên hệ minh họa cho <span data-brand>ATELIER</span>. Bản demo không nhận thông tin liên hệ hay đơn đặt hàng.</p></div><a class="button secondary" href="#products">Tiếp tục khám phá</a></section>
+  </main>
+  <footer><div class="shell"><div class="footer-top"><a class="brand" href="#home" data-brand>ATELIER</a><span>Ít hơn, nhưng tốt hơn.</span><a href="#home">Về đầu trang</a></div><div class="footer-bottom"><strong>Demo website — không phải cửa hàng thương mại thật</strong><span>Không thanh toán · Không đăng nhập · Không thu thập dữ liệu</span></div></div></footer>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><button class="icon-button dialog-close" data-close="detail-dialog" aria-label="Đóng chi tiết"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div id="detail-content"></div></dialog>
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title"><div class="cart-header"><div><p class="eyebrow">LỰA CHỌN CỦA BẠN</p><h2 id="cart-title">Giỏ hàng <span id="cart-title-count">(0)</span></h2></div><button class="icon-button" data-close="cart-dialog" aria-label="Đóng giỏ hàng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="cart-demo-note">Giỏ mô phỏng · Chỉ lưu trong phiên trang đang mở</div><div id="cart-items" class="cart-items"></div><div id="cart-summary" class="cart-summary" hidden><div class="total-row"><span>Tổng giá minh họa</span><strong id="cart-total"></strong></div><p>Không thu tiền, không giao hàng và không yêu cầu thông tin cá nhân.</p><button id="demo-checkout" class="button primary">Xác nhận giỏ demo</button><button id="clear-cart" class="text-button">Xóa toàn bộ giỏ</button></div><div id="cart-confirmation" class="cart-confirmation" hidden><span aria-hidden="true">✓</span><h3>Đã hoàn tất mô phỏng!</h3><p id="confirmation-text"></p><p>Không có đơn hàng hay thanh toán thật được tạo.</p><button class="button primary" data-close="cart-dialog">Tiếp tục khám phá</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript">Hãy bật JavaScript để xem sản phẩm và dùng giỏ hàng mô phỏng.</div></noscript>
+</body>
+</html>

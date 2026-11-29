@@ -1,0 +1,101 @@
+{
+  "rows": [
+    [
+      "Retrieval",
+      "E0 recall@5 / MRR",
+      "0.954 / 0.825",
+      "263",
+      "python -m scripts.eval_p6 --no-jev --n-bootstrap 1000",
+      ""
+    ],
+    [
+      "Retrieval",
+      "E1 recall@5 / MRR",
+      "0.973 / 0.752",
+      "263",
+      "python -m scripts.eval_p6 --no-jev --n-bootstrap 1000",
+      "hash-proxy: chung minh co che, KHONG phai so nghien cuu"
+    ],
+    [
+      "Retrieval",
+      "E2 recall@5 / MRR",
+      "0.947 / 0.779",
+      "263",
+      "python -m scripts.eval_p6 --no-jev --n-bootstrap 1000",
+      ""
+    ],
+    [
+      "Retrieval",
+      "E3 recall@5 / MRR",
+      "0.951 / 0.710",
+      "263",
+      "python -m scripts.eval_p6 --no-jev --n-bootstrap 1000 (E3: bo --no-jev, can TYPESAFE_API_KEY)",
+      "Jev THAT, fallback=0.0 -> duoc trich dan"
+    ],
+    [
+      "Retrieval",
+      "E4 recall@5 / MRR",
+      "0.947 / 0.822",
+      "263",
+      "python -m scripts.eval_p6 --no-jev --n-bootstrap 1000",
+      ""
+    ],
+    [
+      "Intent (P3/P7d)",
+      "exact / F1 / clarify_ok",
+      "0.844 / 0.906 / 1.000",
+      "test n=301",
+      "python -m scripts.eval_p6 --no-jev --n-bootstrap 1000",
+      "sau patch P7d (RC1+RC4+OOT-priority+ten mien)"
+    ],
+    [
+      "P7a error analysis",
+      "47 loi -> 4 nhom RC",
+      "RC1+RC4 da patch (P7d); RC2+RC5 = xung dot nhan (KHONG sua code - han che dataset); RC3+RC6 = gioi han segmentation/inquiry (task rieng, chua sua)",
+      "47",
+      "python -m scripts.error_analysis_p7",
+      ""
+    ],
+    [
+      "P7b Jev self-consistency",
+      "self-consistency 1.000",
+      "agreement rules-Jev 0.85; kappa 0.735; acc rules 0.767 ~ jev 0.783 (Jev KHONG hay hon rules -> cuong co 'rules quyet, LLM doc')",
+      "n=60 x 3",
+      "python -m scripts.self_consistency_p7 --n 60 --runs 3",
+      ""
+    ],
+    [
+      "P7c stress LLM",
+      "30 mau Ollama (qwen2.5:3b) - kappa CHA CO (doi user cham gold)",
+      "moi au sinh LLM moho; doi: review 6 mau kho (SLP7-003/010/016/019/024/026) trong stress_llm_p7_gold_DRAFT.csv -> cham -> chay lenh ben duoi",
+      "30",
+      "python -m scripts.stress_llm_p7 --gold-csv data/dataset_2000/stress_llm_p7_gold.csv",
+      "KHONG bieu dien so P7c truoc khi cham gold"
+    ],
+    [
+      "E5 Jev multi (AB)",
+      "multi-only F1 / exact / recall (AB union)",
+      "0.954 / 0.824 / 0.912",
+      "pilot n=95 (34 multi-only)",
+      "python -m scripts.eval_jev_multi_p8 --n 95",
+      "P3 baseline multi-only F1 0.000; A=0.838, B=0.667; requests E5: 95+190 (AB=2 req/mau)"
+    ],
+    [
+      "E5c self-consistency (LOI)",
+      "A x3 majority - F1 by A (KHONG loai vao bang chu)",
+      "0.838 (by A don lan, ton 3x request)",
+      "95 x3",
+      "python -m scripts.eval_jev_multi_sc_p8 --n 95 --runs 3",
+      "19 loi cua A la BIAS he thong (noul y dung 0.05-0.27, spread 0.028/3 luot): model that he thong, khong phai noise -> self-consistency khong loai duoc. Luon van: 'self-consistency chi loai nhieu ngau nhiencan thay do, khong thien he thong'"
+    ],
+    [
+      "Gmail (BAT BUOC)",
+      "adapter + MailProcessor da co - chua chay OAUTH",
+      "can user tao GCP project + OAuth Client -> token vao .env -> toi vit flow (hiện GmailAdapter chi nhan access_token san)",
+      "-",
+      "GmailAdapter -> MailProcessor -> engine -> SMTP (da ket no)",
+      "GCP (KHONG Supabase); SQLite giu toan bo trang thai"
+    ]
+  ],
+  "note": "P9 master table: moi dong = so + n + lenh tai lap + ghi chan. E5c va P7c CHUA du kien bieu dien ket qua nhanh - ghi ro ly do (bat bien so phai truy ve duoc ve code)."
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "customer_id": "KH-001",
+    "name": "Bùi Đức Thắng",
+    "email": "kh-001.1@business.com",
+    "phone": "0931011501",
+    "tax_id": "7263239476"
+  },
+  {
+    "customer_id": "KH-002",
+    "name": "Lý Tuấn Kiệt",
+    "email": "kh-002.2@email.com",
+    "phone": "0924836036",
+    "tax_id": "1317089695"
+  },
+  {
+    "customer_id": "KH-003",
+    "name": "Bùi Thị Mai",
+    "email": "kh-003.3@business.com",
+    "phone": "0928991495",
+    "tax_id": "8999584775"
+  },
+  {
+    "customer_id": "KH-004",
+    "name": "Vũ Thị Lan",
+    "email": "kh-004.4@biz.net",
+    "phone": "0992216140",
+    "tax_id": "1840118659"
+  },
+  {
+    "customer_id": "KH-005",
+    "name": "Ngô Thu Hà",
+    "email": "kh-005.5@biz.net",
+    "phone": "0920861093",
+    "tax_id": "5517344095"
+  },
+  {
+    "customer_id": "KH-006",
+    "name": "Ngô Tuấn Kiệt",
+    "email": "kh-006.6@business.com",
+    "phone": "0921683877",
+    "tax_id": "4589800234"
+  },
+  {
+    "customer_id": "KH-007",
+    "name": "Vũ Quốc Bảo",
+    "email": "kh-007.7@biz.net",
+    "phone": "0941871315",
+    "tax_id": "6371670298"
+  },
+  {
+    "customer_id": "KH-008",
+    "name": "Phan Thị Mai",
+    "email": "kh-008.8@shop.vn",
+    "phone": "0972508117",
+    "tax_id": "3948417141"
+  },
+  {
+    "customer_id": "KH-009",
+    "name": "Dương Thanh Hà",
+    "email": "kh-009.9@biz.net",
+    "phone": "0937185615",
+    "tax_id": "1716998050"
+  },
+  {
+    "customer_id": "KH-010",
+    "name": "Đặng Khánh Linh",
+    "email": "kh-010.10@company.vn",
+    "phone": "0973366614",
+    "tax_id": "1149169065"
+  },
+  {
+    "customer_id": "KH-011",
+    "name": "Hồ Đức Thắng",
+    "email": "kh-011.11@shop.vn",
+    "phone": "0964040875",
+    "tax_id": "5824285994"
+  },
+  {
+    "customer_id": "KH-012",
+    "name": "Nguyễn Quốc Bảo",
+    "email": "kh-012.12@shop.vn",
+    "phone": "0995618816",
+    "tax_id": "5579614137"
+  },
+  {
+    "customer_id": "KH-013",
+    "name": "Đinh Thanh Hà",
+    "email": "kh-013.13@email.com",
+    "phone": "0997143289",
+    "tax_id": "6211686075"
+  },
+  {
+    "customer_id": "KH-014",
+    "name": "Phạm Thị Mai",
+    "email": "kh-014.14@business.com",
+    "phone": "0977076539",
+    "tax_id": "8886778190"
+  },
+  {
+    "customer_id": "KH-015",
+    "name": "Ngô Thu Hà",
+    "email": "kh-015.15@example.vn",
+    "phone": "0943329591",
+    "tax_id": "2153229561"
+  },
+  {
+    "customer_id": "KH-016",
+    "name": "Ngô Thu Hà",
+    "email": "kh-016.16@email.com",
+    "phone": "0931079241",
+    "tax_id": "2742576377"
+  },
+  {
+    "customer_id": "KH-017",
+    "name": "Lý Tuấn Kiệt",
+    "email": "kh-017.17@email.com",
+    "phone": "0989623364",
+    "tax_id": "2309023101"
+  },
+  {
+    "customer_id": "KH-018",
+    "name": "Đặng Hữu Phước",
+    "email": "kh-018.18@business.com",
+    "phone": "0948104232",
+    "tax_id": "7414269343"
+  },
+  {
+    "customer_id": "KH-019",
+    "name": "Nguyễn Thị Lan",
+    "email": "kh-019.19@biz.net",
+    "phone": "0922924010",
+    "tax_id": "1094515503"
+  },
+  {
+    "customer_id": "KH-020",
+    "name": "Phan Tuấn Kiệt",
+    "email": "kh-020.20@biz.net",
+    "phone": "0946768249",
+    "tax_id": "2980506497"
+  },
+  {
+    "customer_id": "KH-021",
+    "name": "Đỗ Đức Thắng",
+    "email": "kh-021.21@example.vn",
+    "phone": "0995732428",
+    "tax_id": "4964755169"
+  },
+  {
+    "customer_id": "KH-022",
+    "name": "Phan Quốc Bảo",
+    "email": "kh-022.22@email.com",
+    "phone": "0947449349",
+    "tax_id": "6503910374"
+  },
+  {
+    "customer_id": "KH-023",
+    "name": "Trần Quốc Bảo",
+    "email": "kh-023.23@email.com",
+    "phone": "0987143793",
+    "tax_id": "6070753005"
+  },
+  {
+    "customer_id": "KH-024",
+    "name": "Vũ Đức Thắng",
+    "email": "kh-024.24@company.vn",
+    "phone": "0980952773",
+    "tax_id": "2040498562"
+  },
+  {
+    "customer_id": "KH-025",
+    "name": "Vũ Văn Minh",
+    "email": "kh-025.25@business.com",
+    "phone": "0982762912",
+    "tax_id": "1188491732"
+  },
+  {
+    "customer_id": "KH-026",
+    "name": "Lý Thu Hà",
+    "email": "kh-026.26@shop.vn",
+    "phone": "0980024612",
+    "tax_id": "9713538126"
+  },
+  {
+    "customer_id": "KH-027",
+    "name": "Hoàng Hoàng Nam",
+    "email": "kh-027.27@email.com",
+    "phone": "0996335096",
+    "tax_id": "8581008417"
+  },
+  {
+    "customer_id": "KH-028",
+    "name": "Đinh Hữu Phước",
+    "email": "kh-028.28@example.vn",
+    "phone": "0962107376",
+    "tax_id": "8905765872"
+  },
+  {
+    "customer_id": "KH-029",
+    "name": "Ngô Đức Thắng",
+    "email": "kh-029.29@company.vn",
+    "phone": "0913072501",
+    "tax_id": "9708994506"
+  },
+  {
+    "customer_id": "KH-030",
+    "name": "Lý Thu Hà",
+    "email": "kh-030.30@email.com",
+    "phone": "0940048009",
+    "tax_id": "9950554755"
+  },
+  {
+    "customer_id": "KH-031",
+    "name": "Ngô Khánh Linh",
+    "email": "kh-031.31@email.com",
+    "phone": "0971694092",
+    "tax_id": "6352619720"
+  },
+  {
+    "customer_id": "KH-032",
+    "name": "Lê Thị Mai",
+    "email": "kh-032.32@business.com",
+    "phone": "0977094559",
+    "tax_id": "7559586381"
+  },
+  {
+    "customer_id": "KH-033",
+    "name": "Lê Hữu Phước",
+    "email": "kh-033.33@biz.net",
+    "phone": "0932160562",
+    "tax_id": "5302069102"
+  },
+  {
+    "customer_id": "KH-034",
+    "name": "Hoàng Tuấn Kiệt",
+    "email": "kh-034.34@biz.net",
+    "phone": "0969094178",
+    "tax_id": "5388675610"
+  },
+  {
+    "customer_id": "KH-035",
+    "name": "Ngô Thu Hà",
+    "email": "kh-035.35@example.vn",
+    "phone": "0941692014",
+    "tax_id": "7605186526"
+  },
+  {
+    "customer_id": "KH-036",
+    "name": "Dương Văn Minh",
+    "email": "kh-036.36@business.com",
+    "phone": "0980414131",
+    "tax_id": "9695002171"
+  },
+  {
+    "customer_id": "KH-037",
+    "name": "Vũ Hoàng Nam",
+    "email": "kh-037.37@company.vn",
+    "phone": "0984887085",
+    "tax_id": "2700764892"
+  },
+  {
+    "customer_id": "KH-038",
+    "name": "Lê Thị Lan",
+    "email": "kh-038.38@business.com",
+    "phone": "0975195909",
+    "tax_id": "1979535783"
+  },
+  {
+    "customer_id": "KH-039",
+    "name": "Dương Thu Hà",
+    "email": "kh-039.39@shop.vn",
+    "phone": "0938086958",
+    "tax_id": "2138127195"
+  },
+  {
+    "customer_id": "KH-040",
+    "name": "Đỗ Đức Thắng",
+    "email": "kh-040.40@company.vn",
+    "phone": "0962379741",
+    "tax_id": "5200533408"
+  },
+  {
+    "customer_id": "KH-041",
+    "name": "Ngô Thu Hà",
+    "email": "kh-041.41@example.vn",
+    "phone": "0937477336",
+    "tax_id": "9176230065"
+  },
+  {
+    "customer_id": "KH-042",
+    "name": "Vũ Thu Hà",
+    "email": "kh-042.42@biz.net",
+    "phone": "0985099729",
+    "tax_id": "4299751474"
+  },
+  {
+    "customer_id": "KH-043",
+    "name": "Dương Tuấn Kiệt",
+    "email": "kh-043.43@shop.vn",
+    "phone": "0969067012",
+    "tax_id": "8813653280"
+  },
+  {
+    "customer_id": "KH-044",
+    "name": "Phan Tuấn Kiệt",
+    "email": "kh-044.44@business.com",
+    "phone": "0977899090",
+    "tax_id": "1237573529"
+  },
+  {
+    "customer_id": "KH-045",
+    "name": "Hồ Khánh Linh",
+    "email": "kh-045.45@company.vn",
+    "phone": "0921621556",
+    "tax_id": "2412181985"
+  },
+  {
+    "customer_id": "KH-046",
+    "name": "Hoàng Thanh Hà",
+    "email": "kh-046.46@email.com",
+    "phone": "0933800788",
+    "tax_id": "1905767672"
+  },
+  {
+    "customer_id": "KH-047",
+    "name": "Bùi Thị Mai",
+    "email": "kh-047.47@business.com",
+    "phone": "0972328760",
+    "tax_id": "6311979729"
+  },
+  {
+    "customer_id": "KH-048",
+    "name": "Hoàng Thanh Hà",
+    "email": "kh-048.48@email.com",
+    "phone": "0998495921",
+    "tax_id": "1312351659"
+  },
+  {
+    "customer_id": "KH-049",
+    "name": "Lê Thị Mai",
+    "email": "kh-049.49@email.com",
+    "phone": "0971211077",
+    "tax_id": "7255326977"
+  },
+  {
+    "customer_id": "KH-050",
+    "name": "Đặng Tuấn Kiệt",
+    "email": "kh-050.50@email.com",
+    "phone": "0922499040",
+    "tax_id": "6101201171"
+  },
+  {
+    "customer_id": "KH-051",
+    "name": "Hoàng Ngọc Ánh",
+    "email": "kh-051.51@biz.net",
+    "phone": "0957746569",
+    "tax_id": "8148796445"
+  },
+  {
+    "customer_id": "KH-052",
+    "name": "Hồ Hoàng Nam",
+    "email": "kh-052.52@email.com",
+    "phone": "0976141851",
+    "tax_id": "4017804835"
+  },
+  {
+    "customer_id": "KH-053",
+    "name": "Bùi Khánh Linh",
+    "email": "kh-053.53@business.com",
+    "phone": "0994508145",
+    "tax_id": "5079274869"
+  },
+  {
+    "customer_id": "KH-054",
+    "name": "Phạm Đức Thắng",
+    "email": "kh-054.54@email.com",
+    "phone": "0958363185",
+    "tax_id": "5260336213"
+  },
+  {
+    "customer_id": "KH-055",
+    "name": "Đinh Thị Lan",
+    "email": "kh-055.55@example.vn",
+    "phone": "0970156522",
+    "tax_id": "2941040468"
+  },
+  {
+    "customer_id": "KH-056",
+    "name": "Bùi Đức Thắng",
+    "email": "kh-056.56@email.com",
+    "phone": "0929453462",
+    "tax_id": "7743086548"
+  },
+  {
+    "customer_id": "KH-057",
+    "name": "Lê Ngọc Ánh",
+    "email": "kh-057.57@email.com",
+    "phone": "0950483830",
+    "tax_id": "8668489457"
+  },
+  {
+    "customer_id": "KH-058",
+    "name": "Nguyễn Đức Thắng",
+    "email": "kh-058.58@biz.net",
+    "phone": "0986952229",
+    "tax_id": "7350722940"
+  },
+  {
+    "customer_id": "KH-059",
+    "name": "Phan Quốc Bảo",
+    "email": "kh-059.59@example.vn",
+    "phone": "0954521687",
+    "tax_id": "3042651953"
+  },
+  {
+    "customer_id": "KH-060",
+    "name": "Bùi Thu Hà",
+    "email": "kh-060.60@example.vn",
+    "phone": "0938054792",
+    "tax_id": "4316967593"
+  }
+]

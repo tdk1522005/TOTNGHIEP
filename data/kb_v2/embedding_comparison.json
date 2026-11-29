@@ -1,0 +1,995 @@
+{
+  "stage": "BM25 + cosine + RRF, before rerank",
+  "pool_size": 10,
+  "rrf_k": 60,
+  "eval_semantic_queries.json": {
+    "n": 28,
+    "results": {
+      "hash": {
+        "top10_hits": 18,
+        "valid_final_rankings": 28,
+        "top5_hits": 15,
+        "mrr_at5": 0.5,
+        "warmup_ms": 2.9,
+        "median_ms": 0.54,
+        "queries": [
+          {
+            "q": "Web báo hết chỗ lưu rồi, bên mình thấy không tải ảnh mới lên được. Đây là tình trạng gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.59
+          },
+          {
+            "q": "Bộ nhớ dành cho trang của tôi đã đầy, vì sao phải chuyển lên gói cao hơn?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.51
+          },
+          {
+            "q": "Trình duyệt báo kết nối riêng tư đã quá ngày hiệu lực. Trường hợp này cần cấp lại cái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.59
+          },
+          {
+            "q": "Cái khóa HTTPS của trang báo không còn hiệu lực, bên kỹ thuật xếp lỗi này vào nhóm nào?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.52
+          },
+          {
+            "q": "Bấm chạy lại dịch vụ xong mà khách vẫn không mở trang được, trạng thái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::DOWN_AFTER_RESTART",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.52
+          },
+          {
+            "q": "Vừa gửi lệnh bật dịch vụ lại được một lát, liệu đã tới lúc kết luận web hỏng chưa?",
+            "must_chunk": "rules_diagnosis_codes_v1::IN_RESTART_WINDOW",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.55
+          },
+          {
+            "q": "Sáng nay trang này đã chạy lại một lần rồi. Chiều nay có được thực hiện thêm lần nữa không?",
+            "must_chunk": "rules_diagnosis_codes_v1::RESTART_COOLDOWN_ACTIVE",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.51
+          },
+          {
+            "q": "Trang vào được và danh mục vẫn đầy đủ. Có cần làm gì thêm với dịch vụ đang chạy không?",
+            "must_chunk": "rules_diagnosis_codes_v1::ALREADY_ACTIVE",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.54
+          },
+          {
+            "q": "Kỳ sử dụng đã qua ngày kết thúc, bộ phận kỹ thuật còn được thay đổi gì trên website không?",
+            "must_chunk": "rules_diagnosis_codes_v1::EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.58
+          },
+          {
+            "q": "Không tra ra giấy tờ thuê của trang này trong hồ sơ, nên chuyển cho ai kiểm tra?",
+            "must_chunk": "rules_diagnosis_codes_v1::UNKNOWN_CONTRACT",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.68
+          },
+          {
+            "q": "Nếu đưa nội dung cũ trở lại và thay thế dữ liệu đang hiển thị thì có cần xin phép trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 7,
+            "rank": 7,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.58
+          },
+          {
+            "q": "Có dùng lại quyết định của lần trước để phục hồi một bản khác trên cùng trang được không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 1.01
+          },
+          {
+            "q": "Thuê máy chủ ảo hoặc đăng ký tròn một năm thì ai phải đồng ý trước khi lập đơn?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.98
+          },
+          {
+            "q": "Giá hàng tháng của gói mới cao hơn trên hai triệu thì có phải trình nhân viên ký trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 2 - Nâng gói chênh lệch lớn",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.54
+          },
+          {
+            "q": "Tôi muốn kéo dài dịch vụ thêm hai năm. Trường hợp này có cần đồng ý trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 3 - Gia hạn dài hạn",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.5
+          },
+          {
+            "q": "Còn ít ngày là hết hợp đồng, tôi muốn chuyển sang cách trả tiền khác. Có phải xin phép và áp dụng ngay không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 5 - Đổi phương thức thanh toán",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.58
+          },
+          {
+            "q": "Từ lúc bên bạn bàn giao trang thì được đảm bảo hỗ trợ lỗi trong mấy tháng?",
+            "must_chunk": "rules_warranty_v1::Thời hạn bảo hành",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.53
+          },
+          {
+            "q": "Trang hỏng vì máy chủ bên dịch vụ gặp sự cố, khi nào lỗi như vậy thuộc diện sửa miễn phí?",
+            "must_chunk": "rules_warranty_v1::Điều kiện được bảo hành",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.55
+          },
+          {
+            "q": "Bên tôi lỡ xóa mất dữ liệu mà trước đó không giữ bản dự phòng. Chính sách có nhận trách nhiệm lấy lại không?",
+            "must_chunk": "rules_warranty_v1::Phạm vi không bao gồm",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.58
+          },
+          {
+            "q": "Mở phiếu bảo hành thì bên bạn có tối đa bao nhiêu ngày làm việc để xử lý?",
+            "must_chunk": "rules_warranty_v1::Thời gian xử lý",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.47
+          },
+          {
+            "q": "Tôi có vài trang đang thuê, lúc chuyển gói thì cần chỉ rõ trang nào hay hệ thống tự chọn?",
+            "must_chunk": "sop_order_purchase_v2::Bước 1 - Xác định loại đơn",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.54
+          },
+          {
+            "q": "Khi chuyển từ Basic lên Pro, mình lấy số tiền ở đâu và thu toàn bộ hay chỉ phần tăng thêm?",
+            "must_chunk": "sop_order_purchase_v2::Bước 2 - Đọc giá gói từ CSDL",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.57
+          },
+          {
+            "q": "Tôi nhắn là đã chuyển khoản rồi. Bên bạn cần thêm những gì mới kích hoạt được dịch vụ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 4 - Tạo đơn và chờ thanh toán",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.54
+          },
+          {
+            "q": "Đã trả tiền để lên gói cao hơn, trang web và tên miền cũ có được giữ chứ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 5 - Cấp website hoặc nâng quyền",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.51
+          },
+          {
+            "q": "Tôi báo trang trục trặc mà quên ghi địa chỉ trang. Nhân viên cần hỏi tôi thông tin gì?",
+            "must_chunk": "sop_technical_support_v2::Bước 1 - Nhận yêu cầu và xác định website",
+            "candidate_rank": 8,
+            "rank": 8,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.54
+          },
+          {
+            "q": "Khách khẳng định trang chết rồi, bên vận hành phải xem số liệu nào trước khi kết luận?",
+            "must_chunk": "sop_technical_support_v2::Bước 2 - Đọc trạng thái thật trong CSDL",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.54
+          },
+          {
+            "q": "Trước khi lấy lại dữ liệu cũ, cho tôi biết quy trình giữ một bản dự phòng của dữ liệu hiện tại.",
+            "must_chunk": "sop_technical_support_v2::Bước 4 - Sao lưu và khôi phục",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.55
+          },
+          {
+            "q": "Làm xong yêu cầu rồi thì bên bạn thử lại trang và báo cho tôi bằng cách nào?",
+            "must_chunk": "sop_technical_support_v2::Bước 5 - Kiểm tra lại và thông báo",
+            "candidate_rank": 7,
+            "rank": 7,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.51
+          }
+        ]
+      },
+      "nomic-embed-text:latest": {
+        "top10_hits": 18,
+        "valid_final_rankings": 28,
+        "top5_hits": 15,
+        "mrr_at5": 0.4196,
+        "warmup_ms": 4154.55,
+        "median_ms": 70.47,
+        "queries": [
+          {
+            "q": "Web báo hết chỗ lưu rồi, bên mình thấy không tải ảnh mới lên được. Đây là tình trạng gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 68.08
+          },
+          {
+            "q": "Bộ nhớ dành cho trang của tôi đã đầy, vì sao phải chuyển lên gói cao hơn?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 62.71
+          },
+          {
+            "q": "Trình duyệt báo kết nối riêng tư đã quá ngày hiệu lực. Trường hợp này cần cấp lại cái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": 4,
+            "rank": 4,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 67.63
+          },
+          {
+            "q": "Cái khóa HTTPS của trang báo không còn hiệu lực, bên kỹ thuật xếp lỗi này vào nhóm nào?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 65.99
+          },
+          {
+            "q": "Bấm chạy lại dịch vụ xong mà khách vẫn không mở trang được, trạng thái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::DOWN_AFTER_RESTART",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 72.15
+          },
+          {
+            "q": "Vừa gửi lệnh bật dịch vụ lại được một lát, liệu đã tới lúc kết luận web hỏng chưa?",
+            "must_chunk": "rules_diagnosis_codes_v1::IN_RESTART_WINDOW",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 68.82
+          },
+          {
+            "q": "Sáng nay trang này đã chạy lại một lần rồi. Chiều nay có được thực hiện thêm lần nữa không?",
+            "must_chunk": "rules_diagnosis_codes_v1::RESTART_COOLDOWN_ACTIVE",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 67.46
+          },
+          {
+            "q": "Trang vào được và danh mục vẫn đầy đủ. Có cần làm gì thêm với dịch vụ đang chạy không?",
+            "must_chunk": "rules_diagnosis_codes_v1::ALREADY_ACTIVE",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 68.02
+          },
+          {
+            "q": "Kỳ sử dụng đã qua ngày kết thúc, bộ phận kỹ thuật còn được thay đổi gì trên website không?",
+            "must_chunk": "rules_diagnosis_codes_v1::EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 74.93
+          },
+          {
+            "q": "Không tra ra giấy tờ thuê của trang này trong hồ sơ, nên chuyển cho ai kiểm tra?",
+            "must_chunk": "rules_diagnosis_codes_v1::UNKNOWN_CONTRACT",
+            "candidate_rank": 6,
+            "rank": 6,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 74.91
+          },
+          {
+            "q": "Nếu đưa nội dung cũ trở lại và thay thế dữ liệu đang hiển thị thì có cần xin phép trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 75.11
+          },
+          {
+            "q": "Có dùng lại quyết định của lần trước để phục hồi một bản khác trên cùng trang được không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 97.98
+          },
+          {
+            "q": "Thuê máy chủ ảo hoặc đăng ký tròn một năm thì ai phải đồng ý trước khi lập đơn?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 75.5
+          },
+          {
+            "q": "Giá hàng tháng của gói mới cao hơn trên hai triệu thì có phải trình nhân viên ký trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 2 - Nâng gói chênh lệch lớn",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 74.16
+          },
+          {
+            "q": "Tôi muốn kéo dài dịch vụ thêm hai năm. Trường hợp này có cần đồng ý trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 3 - Gia hạn dài hạn",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 61.42
+          },
+          {
+            "q": "Còn ít ngày là hết hợp đồng, tôi muốn chuyển sang cách trả tiền khác. Có phải xin phép và áp dụng ngay không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 5 - Đổi phương thức thanh toán",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 80.0
+          },
+          {
+            "q": "Từ lúc bên bạn bàn giao trang thì được đảm bảo hỗ trợ lỗi trong mấy tháng?",
+            "must_chunk": "rules_warranty_v1::Thời hạn bảo hành",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 60.5
+          },
+          {
+            "q": "Trang hỏng vì máy chủ bên dịch vụ gặp sự cố, khi nào lỗi như vậy thuộc diện sửa miễn phí?",
+            "must_chunk": "rules_warranty_v1::Điều kiện được bảo hành",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 71.97
+          },
+          {
+            "q": "Bên tôi lỡ xóa mất dữ liệu mà trước đó không giữ bản dự phòng. Chính sách có nhận trách nhiệm lấy lại không?",
+            "must_chunk": "rules_warranty_v1::Phạm vi không bao gồm",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 74.52
+          },
+          {
+            "q": "Mở phiếu bảo hành thì bên bạn có tối đa bao nhiêu ngày làm việc để xử lý?",
+            "must_chunk": "rules_warranty_v1::Thời gian xử lý",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 63.06
+          },
+          {
+            "q": "Tôi có vài trang đang thuê, lúc chuyển gói thì cần chỉ rõ trang nào hay hệ thống tự chọn?",
+            "must_chunk": "sop_order_purchase_v2::Bước 1 - Xác định loại đơn",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 75.24
+          },
+          {
+            "q": "Khi chuyển từ Basic lên Pro, mình lấy số tiền ở đâu và thu toàn bộ hay chỉ phần tăng thêm?",
+            "must_chunk": "sop_order_purchase_v2::Bước 2 - Đọc giá gói từ CSDL",
+            "candidate_rank": 10,
+            "rank": 10,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 59.46
+          },
+          {
+            "q": "Tôi nhắn là đã chuyển khoản rồi. Bên bạn cần thêm những gì mới kích hoạt được dịch vụ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 4 - Tạo đơn và chờ thanh toán",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 68.98
+          },
+          {
+            "q": "Đã trả tiền để lên gói cao hơn, trang web và tên miền cũ có được giữ chứ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 5 - Cấp website hoặc nâng quyền",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 73.33
+          },
+          {
+            "q": "Tôi báo trang trục trặc mà quên ghi địa chỉ trang. Nhân viên cần hỏi tôi thông tin gì?",
+            "must_chunk": "sop_technical_support_v2::Bước 1 - Nhận yêu cầu và xác định website",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 64.68
+          },
+          {
+            "q": "Khách khẳng định trang chết rồi, bên vận hành phải xem số liệu nào trước khi kết luận?",
+            "must_chunk": "sop_technical_support_v2::Bước 2 - Đọc trạng thái thật trong CSDL",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 73.19
+          },
+          {
+            "q": "Trước khi lấy lại dữ liệu cũ, cho tôi biết quy trình giữ một bản dự phòng của dữ liệu hiện tại.",
+            "must_chunk": "sop_technical_support_v2::Bước 4 - Sao lưu và khôi phục",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 85.22
+          },
+          {
+            "q": "Làm xong yêu cầu rồi thì bên bạn thử lại trang và báo cho tôi bằng cách nào?",
+            "must_chunk": "sop_technical_support_v2::Bước 5 - Kiểm tra lại và thông báo",
+            "candidate_rank": 6,
+            "rank": 6,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 56.07
+          }
+        ]
+      }
+    }
+  },
+  "eval_queries.json": {
+    "n": 19,
+    "results": {
+      "hash": {
+        "top10_hits": 19,
+        "valid_final_rankings": 19,
+        "top5_hits": 18,
+        "mrr_at5": 0.7939,
+        "warmup_ms": 4.29,
+        "median_ms": 0.48,
+        "queries": [
+          {
+            "q": "bảo hành dịch vụ hosting bao nhiêu tháng",
+            "must_process": "rules_warranty_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.51
+          },
+          {
+            "q": "bao lâu thì hết thời hạn bảo hành",
+            "must_process": "rules_warranty_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.47
+          },
+          {
+            "q": "điều kiện để được bảo hành là gì",
+            "must_process": "rules_warranty_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.46
+          },
+          {
+            "q": "nâng gói chênh lệch bao nhiêu thì cần người duyệt",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.51
+          },
+          {
+            "q": "gói VPS có phải duyệt không",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.42
+          },
+          {
+            "q": "gia hạn hợp đồng bao nhiêu tháng thì phải duyệt",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.5
+          },
+          {
+            "q": "khôi phục dữ liệu có cần người duyệt không",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.45
+          },
+          {
+            "q": "mã chẩn đoán QUOTA_EXCEEDED nghĩa là gì",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.43
+          },
+          {
+            "q": "chứng chỉ bảo mật hết hạn mã lỗi nào",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.48
+          },
+          {
+            "q": "đã restart rồi mà website vẫn không chạy",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 4,
+            "rank": 4,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.44
+          },
+          {
+            "q": "hết hạn hợp đồng thì có được thao tác không",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.47
+          },
+          {
+            "q": "nâng giá gói thì website có bị mất dữ liệu không",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.46
+          },
+          {
+            "q": "mua gói hosting mới giá bao nhiêu",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.47
+          },
+          {
+            "q": "đã thanh toán mà chưa được cấp website thì sao",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.57
+          },
+          {
+            "q": "khách có nhiều website nâng gói nào thì hỏi ra sao",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.53
+          },
+          {
+            "q": "khởi động lại website bị không truy cập được",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 6,
+            "rank": 6,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.5
+          },
+          {
+            "q": "khách báo website đầy dung lượng nên làm gì",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.52
+          },
+          {
+            "q": "sao lưu và khôi phục dữ liệu có an toàn không",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 3,
+            "rank": 3,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 0.81
+          },
+          {
+            "q": "kiểm tra lại trạng thái website sau khi xử lý",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 1.03
+          }
+        ]
+      },
+      "nomic-embed-text:latest": {
+        "top10_hits": 19,
+        "valid_final_rankings": 19,
+        "top5_hits": 18,
+        "mrr_at5": 0.7912,
+        "warmup_ms": 3188.26,
+        "median_ms": 47.52,
+        "queries": [
+          {
+            "q": "bảo hành dịch vụ hosting bao nhiêu tháng",
+            "must_process": "rules_warranty_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 40.83
+          },
+          {
+            "q": "bao lâu thì hết thời hạn bảo hành",
+            "must_process": "rules_warranty_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 40.64
+          },
+          {
+            "q": "điều kiện để được bảo hành là gì",
+            "must_process": "rules_warranty_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 48.06
+          },
+          {
+            "q": "nâng gói chênh lệch bao nhiêu thì cần người duyệt",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 52.12
+          },
+          {
+            "q": "gói VPS có phải duyệt không",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 40.07
+          },
+          {
+            "q": "gia hạn hợp đồng bao nhiêu tháng thì phải duyệt",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 47.52
+          },
+          {
+            "q": "khôi phục dữ liệu có cần người duyệt không",
+            "must_process": "rules_approval_thresholds_v1",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 47.99
+          },
+          {
+            "q": "mã chẩn đoán QUOTA_EXCEEDED nghĩa là gì",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 5,
+            "rank": 5,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 41.94
+          },
+          {
+            "q": "chứng chỉ bảo mật hết hạn mã lỗi nào",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 38.78
+          },
+          {
+            "q": "đã restart rồi mà website vẫn không chạy",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 40.45
+          },
+          {
+            "q": "hết hạn hợp đồng thì có được thao tác không",
+            "must_process": "rules_diagnosis_codes_v1",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 48.03
+          },
+          {
+            "q": "nâng giá gói thì website có bị mất dữ liệu không",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 47.27
+          },
+          {
+            "q": "mua gói hosting mới giá bao nhiêu",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 40.92
+          },
+          {
+            "q": "đã thanh toán mà chưa được cấp website thì sao",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 45.52
+          },
+          {
+            "q": "khách có nhiều website nâng gói nào thì hỏi ra sao",
+            "must_process": "sop_order_purchase_v2",
+            "candidate_rank": 2,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 50.03
+          },
+          {
+            "q": "khởi động lại website bị không truy cập được",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 6,
+            "rank": 6,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 47.9
+          },
+          {
+            "q": "khách báo website đầy dung lượng nên làm gì",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 47.7
+          },
+          {
+            "q": "sao lưu và khôi phục dữ liệu có an toàn không",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 3,
+            "rank": 3,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 49.95
+          },
+          {
+            "q": "kiểm tra lại trạng thái website sau khi xử lý",
+            "must_process": "sop_technical_support_v2",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "rrf"
+            },
+            "latency_ms": 48.55
+          }
+        ]
+      }
+    }
+  }
+}

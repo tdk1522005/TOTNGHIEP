@@ -1,0 +1,22 @@
+{
+ "n_items": 2000,
+ "dedup_removed": 1281,
+ "category": {
+  "support": 600,
+  "order": 600,
+  "multi": 300,
+  "oot": 200,
+  "stress_typo": 65,
+  "stress_missing_entity": 57,
+  "stress_mixed_scope": 64,
+  "stress_conflict": 58,
+  "stress_ambiguous_short": 56
+ },
+ "retrieval_eligible": 1744,
+ "splits": {
+  "train": 1399,
+  "eval": 300,
+  "test": 301
+ },
+ "note": "retrieval E0-E4 + intent accuracy chạy trên TEST split; oot/stress-thiếu-target loại khỏi retrieval (chỉ intent)."
+}

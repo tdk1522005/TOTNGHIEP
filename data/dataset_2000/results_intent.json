@@ -1,0 +1,888 @@
+{
+ "split": "test",
+ "n_items": 301,
+ "system": "P0 rules + P3 multi-intent (offline tất định)",
+ "exact_match": 0.8438538205980066,
+ "f1_mean": 0.9058693244739752,
+ "f1_ci95": [
+  0.876,
+  0.9336
+ ],
+ "exact_ci95": [
+  0.8007,
+  0.8837
+ ],
+ "clarify_ok": 1.0,
+ "per_category": {
+  "multi": {
+   "n": 45,
+   "exact": 0.7111111111111111,
+   "f1_mean": 0.9037037037037038
+  },
+  "oot": {
+   "n": 30,
+   "exact": 1.0,
+   "f1_mean": 1.0
+  },
+  "order": {
+   "n": 90,
+   "exact": 0.8444444444444444,
+   "f1_mean": 0.8444444444444444
+  },
+  "stress_ambiguous_short": {
+   "n": 8,
+   "exact": 0.375,
+   "f1_mean": 0.375
+  },
+  "stress_conflict": {
+   "n": 9,
+   "exact": 1.0,
+   "f1_mean": 1.0
+  },
+  "stress_missing_entity": {
+   "n": 9,
+   "exact": 1.0,
+   "f1_mean": 1.0
+  },
+  "stress_mixed_scope": {
+   "n": 10,
+   "exact": 0.0,
+   "f1_mean": 0.6666666666666667
+  },
+  "stress_typo": {
+   "n": 10,
+   "exact": 1.0,
+   "f1_mean": 1.0
+  },
+  "support": {
+   "n": 90,
+   "exact": 0.9444444444444444,
+   "f1_mean": 0.9814814814814814
+  }
+ },
+ "error_rows": [
+  {
+   "id": "D2K-0004",
+   "category": "support",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0137",
+   "category": "support",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0153",
+   "category": "support",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0358",
+   "category": "support",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0365",
+   "category": "support",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0614",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0621",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0770",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0777",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0784",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0831",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0899",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0939",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0946",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0980",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-0994",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1096",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1136",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1197",
+   "category": "order",
+   "expected": [
+    "order_purchase"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1224",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1238",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1275",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1302",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1310",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1314",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1349",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1359",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1371",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1402",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1414",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1441",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1473",
+   "category": "multi",
+   "expected": [
+    "order_purchase",
+    "tech_support"
+   ],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1707",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1737",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1772",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1819",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1824",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1826",
+   "category": "stress_ambiguous_short",
+   "expected": [],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1833",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1854",
+   "category": "stress_ambiguous_short",
+   "expected": [],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1868",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1881",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1914",
+   "category": "stress_ambiguous_short",
+   "expected": [],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1932",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1961",
+   "category": "stress_ambiguous_short",
+   "expected": [],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1970",
+   "category": "stress_ambiguous_short",
+   "expected": [],
+   "predicted": [
+    "tech_support"
+   ],
+   "exact": false,
+   "intent_recall": 0.0,
+   "intent_precision": 0.0,
+   "f1": 0.0,
+   "needs_clarify_expected": false,
+   "clarify_predicted": true,
+   "clarify_ok": true
+  },
+  {
+   "id": "D2K-1983",
+   "category": "stress_mixed_scope",
+   "expected": [
+    "out_of_scope",
+    "tech_support"
+   ],
+   "predicted": [
+    "out_of_scope"
+   ],
+   "exact": false,
+   "intent_recall": 0.5,
+   "intent_precision": 1.0,
+   "f1": 0.6666666666666666,
+   "needs_clarify_expected": false,
+   "clarify_predicted": false,
+   "clarify_ok": true
+  }
+ ],
+ "limitations": {
+  "kappa": "expected_intent do GENERATOR tạo (không phải nhãn người) -> kappa/rules-vs-Jev chỉ đo NẤT QUÁN trên label tổng hợp, KHÔNG phải độ đúng so với vàng người. Luận văn phải tự khai báo hạn chế này (gold standard = heuristics thiết kế).",
+  "self_consistency": "P0+P3 là rules tất định -> self-consistency = 1.0 (cùng input luôn cùng output, không có LLM). Với arm LLM (Jev/Ollama) khi có key: chạy 3 lần, đếm nhất trả intent rồi mới báo số - KHÔNG bỏ qua bước này.",
+  "llm_stress": "5 loại stress hiện chạy TẤT ĐỊNH (offline). Stress cần LLM (mơ hồ, lóng tiếng Việt) chỉ đo được khi Ollama/Jev chạy trên máy người dùng (tuần 13).",
+  "dense": "hash-proxy CHỨNG MINH CƠ CHẾ, KHÔNG phải số nghiên cứu. Số chính thức = --embed ollama (nomic-embed-text) + E3 Jev key."
+ }
+}

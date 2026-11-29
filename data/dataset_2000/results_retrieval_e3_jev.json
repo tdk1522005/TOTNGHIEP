@@ -1,0 +1,25 @@
+{
+  "arm": "E3",
+  "label": "E2+rerank Jev (THẬT)",
+  "available": true,
+  "recall_at5": {
+    "mean": 0.9505703422053232,
+    "ci95": [
+      0.9202,
+      0.9772
+    ],
+    "n": 263
+  },
+  "mrr": {
+    "mean": 0.7102661596958175,
+    "ci95": [
+      0.6703,
+      0.7482
+    ],
+    "n": 263
+  },
+  "fallback_ratio": 0.0,
+  "note": "0 = mọi query dùng điểm Jev thật; >0 = một phần query fallback weighted (Jev lỗi/trùng hợp) - số KHÔNG thuần Jev",
+  "source": "commit 6843c2c (P6 final, E3 Jev THAT) - file results_retrieval.json bi ghi de boi lan chay --no-jev sau do, nen tach rieng de KHONG mat so",
+  "reproduce": "python -m scripts.eval_p6 --n-bootstrap 1000  (bo --no-jev, can TYPESAFE_API_KEY)"
+}

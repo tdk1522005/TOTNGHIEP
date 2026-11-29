@@ -1,0 +1,722 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "customer_id": "KH-001",
+    "contract_id": "HD-001",
+    "amount": 346000,
+    "issue_date": "2025-07-29",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-002",
+    "customer_id": "KH-002",
+    "contract_id": "HD-002",
+    "amount": 4633000,
+    "issue_date": "2024-03-25",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-003",
+    "customer_id": "KH-003",
+    "contract_id": "HD-003",
+    "amount": 643000,
+    "issue_date": "2024-06-26",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-004",
+    "customer_id": "KH-004",
+    "contract_id": "HD-004",
+    "amount": 1242000,
+    "issue_date": "2024-01-10",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-005",
+    "customer_id": "KH-005",
+    "contract_id": "HD-005",
+    "amount": 2646000,
+    "issue_date": "2025-03-03",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-006",
+    "customer_id": "KH-006",
+    "contract_id": "HD-006",
+    "amount": 3297000,
+    "issue_date": "2024-04-30",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-007",
+    "customer_id": "KH-007",
+    "contract_id": "HD-007",
+    "amount": 3323000,
+    "issue_date": "2024-04-15",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-008",
+    "customer_id": "KH-008",
+    "contract_id": "HD-008",
+    "amount": 337000,
+    "issue_date": "2025-06-11",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-009",
+    "customer_id": "KH-009",
+    "contract_id": "HD-009",
+    "amount": 1728000,
+    "issue_date": "2025-07-12",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-010",
+    "customer_id": "KH-010",
+    "contract_id": "HD-010",
+    "amount": 2456000,
+    "issue_date": "2025-06-29",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-011",
+    "customer_id": "KH-011",
+    "contract_id": "HD-011",
+    "amount": 264000,
+    "issue_date": "2025-02-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-012",
+    "customer_id": "KH-012",
+    "contract_id": "HD-012",
+    "amount": 2694000,
+    "issue_date": "2024-06-25",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-013",
+    "customer_id": "KH-013",
+    "contract_id": "HD-013",
+    "amount": 4263000,
+    "issue_date": "2025-04-11",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-014",
+    "customer_id": "KH-014",
+    "contract_id": "HD-014",
+    "amount": 994000,
+    "issue_date": "2024-04-24",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-015",
+    "customer_id": "KH-015",
+    "contract_id": "HD-015",
+    "amount": 2233000,
+    "issue_date": "2024-09-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-016",
+    "customer_id": "KH-016",
+    "contract_id": "HD-016",
+    "amount": 2832000,
+    "issue_date": "2025-07-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-017",
+    "customer_id": "KH-017",
+    "contract_id": "HD-017",
+    "amount": 3913000,
+    "issue_date": "2024-06-08",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-018",
+    "customer_id": "KH-018",
+    "contract_id": "HD-018",
+    "amount": 4780000,
+    "issue_date": "2024-12-24",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-019",
+    "customer_id": "KH-019",
+    "contract_id": "HD-019",
+    "amount": 1276000,
+    "issue_date": "2024-08-30",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-020",
+    "customer_id": "KH-020",
+    "contract_id": "HD-020",
+    "amount": 2902000,
+    "issue_date": "2024-02-25",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-021",
+    "customer_id": "KH-021",
+    "contract_id": "HD-021",
+    "amount": 3732000,
+    "issue_date": "2024-07-09",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-022",
+    "customer_id": "KH-022",
+    "contract_id": "HD-022",
+    "amount": 161000,
+    "issue_date": "2024-08-28",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-023",
+    "customer_id": "KH-023",
+    "contract_id": "HD-023",
+    "amount": 666000,
+    "issue_date": "2024-05-16",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-024",
+    "customer_id": "KH-024",
+    "contract_id": "HD-024",
+    "amount": 195000,
+    "issue_date": "2025-03-11",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-025",
+    "customer_id": "KH-025",
+    "contract_id": "HD-025",
+    "amount": 3964000,
+    "issue_date": "2024-06-25",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-026",
+    "customer_id": "KH-026",
+    "contract_id": "HD-026",
+    "amount": 4729000,
+    "issue_date": "2024-11-29",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-027",
+    "customer_id": "KH-027",
+    "contract_id": "HD-027",
+    "amount": 263000,
+    "issue_date": "2024-02-21",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-028",
+    "customer_id": "KH-028",
+    "contract_id": "HD-028",
+    "amount": 1309000,
+    "issue_date": "2024-11-15",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-029",
+    "customer_id": "KH-029",
+    "contract_id": "HD-029",
+    "amount": 1155000,
+    "issue_date": "2025-06-04",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-030",
+    "customer_id": "KH-030",
+    "contract_id": "HD-030",
+    "amount": 2346000,
+    "issue_date": "2024-09-16",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-031",
+    "customer_id": "KH-031",
+    "contract_id": "HD-031",
+    "amount": 2575000,
+    "issue_date": "2025-02-04",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-032",
+    "customer_id": "KH-032",
+    "contract_id": "HD-032",
+    "amount": 1825000,
+    "issue_date": "2025-07-23",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-033",
+    "customer_id": "KH-033",
+    "contract_id": "HD-033",
+    "amount": 551000,
+    "issue_date": "2024-01-27",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-034",
+    "customer_id": "KH-034",
+    "contract_id": "HD-034",
+    "amount": 427000,
+    "issue_date": "2024-07-12",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-035",
+    "customer_id": "KH-035",
+    "contract_id": "HD-035",
+    "amount": 228000,
+    "issue_date": "2025-06-18",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-036",
+    "customer_id": "KH-036",
+    "contract_id": "HD-036",
+    "amount": 2102000,
+    "issue_date": "2025-08-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-037",
+    "customer_id": "KH-037",
+    "contract_id": "HD-037",
+    "amount": 3349000,
+    "issue_date": "2024-07-13",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-038",
+    "customer_id": "KH-038",
+    "contract_id": "HD-038",
+    "amount": 3420000,
+    "issue_date": "2024-11-24",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-039",
+    "customer_id": "KH-039",
+    "contract_id": "HD-039",
+    "amount": 2150000,
+    "issue_date": "2024-07-09",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-040",
+    "customer_id": "KH-040",
+    "contract_id": "HD-040",
+    "amount": 2089000,
+    "issue_date": "2024-05-17",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-041",
+    "customer_id": "KH-041",
+    "contract_id": "HD-041",
+    "amount": 3946000,
+    "issue_date": "2024-09-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-042",
+    "customer_id": "KH-042",
+    "contract_id": "HD-042",
+    "amount": 1784000,
+    "issue_date": "2024-11-17",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-043",
+    "customer_id": "KH-043",
+    "contract_id": "HD-043",
+    "amount": 3562000,
+    "issue_date": "2024-05-08",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-044",
+    "customer_id": "KH-044",
+    "contract_id": "HD-044",
+    "amount": 4396000,
+    "issue_date": "2025-08-12",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-045",
+    "customer_id": "KH-045",
+    "contract_id": "HD-045",
+    "amount": 1205000,
+    "issue_date": "2024-04-18",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-046",
+    "customer_id": "KH-046",
+    "contract_id": "HD-046",
+    "amount": 1745000,
+    "issue_date": "2024-11-13",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-047",
+    "customer_id": "KH-047",
+    "contract_id": "HD-047",
+    "amount": 4547000,
+    "issue_date": "2025-05-27",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-048",
+    "customer_id": "KH-048",
+    "contract_id": "HD-048",
+    "amount": 4166000,
+    "issue_date": "2025-07-17",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-049",
+    "customer_id": "KH-049",
+    "contract_id": "HD-049",
+    "amount": 1758000,
+    "issue_date": "2025-02-15",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-050",
+    "customer_id": "KH-050",
+    "contract_id": "HD-050",
+    "amount": 4199000,
+    "issue_date": "2025-04-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-051",
+    "customer_id": "KH-051",
+    "contract_id": "HD-051",
+    "amount": 1340000,
+    "issue_date": "2024-12-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-052",
+    "customer_id": "KH-052",
+    "contract_id": "HD-052",
+    "amount": 4015000,
+    "issue_date": "2024-02-28",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-053",
+    "customer_id": "KH-053",
+    "contract_id": "HD-053",
+    "amount": 4997000,
+    "issue_date": "2024-09-12",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-054",
+    "customer_id": "KH-054",
+    "contract_id": "HD-054",
+    "amount": 1322000,
+    "issue_date": "2025-05-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-055",
+    "customer_id": "KH-055",
+    "contract_id": "HD-055",
+    "amount": 2592000,
+    "issue_date": "2024-10-23",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-056",
+    "customer_id": "KH-056",
+    "contract_id": "HD-056",
+    "amount": 1220000,
+    "issue_date": "2024-08-13",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-057",
+    "customer_id": "KH-057",
+    "contract_id": "HD-057",
+    "amount": 1771000,
+    "issue_date": "2025-02-11",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-058",
+    "customer_id": "KH-058",
+    "contract_id": "HD-058",
+    "amount": 918000,
+    "issue_date": "2024-05-24",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-059",
+    "customer_id": "KH-059",
+    "contract_id": "HD-059",
+    "amount": 2493000,
+    "issue_date": "2025-01-13",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-060",
+    "customer_id": "KH-060",
+    "contract_id": "HD-060",
+    "amount": 409000,
+    "issue_date": "2024-03-19",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-061",
+    "customer_id": "KH-001",
+    "contract_id": "HD-061",
+    "amount": 256000,
+    "issue_date": "2024-06-22",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-062",
+    "customer_id": "KH-002",
+    "contract_id": "HD-062",
+    "amount": 1593000,
+    "issue_date": "2025-05-11",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-063",
+    "customer_id": "KH-003",
+    "contract_id": "HD-063",
+    "amount": 3517000,
+    "issue_date": "2025-01-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-064",
+    "customer_id": "KH-004",
+    "contract_id": "HD-064",
+    "amount": 2471000,
+    "issue_date": "2024-06-01",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-065",
+    "customer_id": "KH-005",
+    "contract_id": "HD-065",
+    "amount": 2869000,
+    "issue_date": "2024-05-29",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-066",
+    "customer_id": "KH-006",
+    "contract_id": "HD-066",
+    "amount": 1891000,
+    "issue_date": "2025-06-24",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-067",
+    "customer_id": "KH-007",
+    "contract_id": "HD-067",
+    "amount": 3500000,
+    "issue_date": "2025-08-16",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-068",
+    "customer_id": "KH-008",
+    "contract_id": "HD-068",
+    "amount": 3714000,
+    "issue_date": "2025-04-14",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-069",
+    "customer_id": "KH-009",
+    "contract_id": "HD-069",
+    "amount": 4174000,
+    "issue_date": "2025-01-31",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-070",
+    "customer_id": "KH-010",
+    "contract_id": "HD-070",
+    "amount": 1053000,
+    "issue_date": "2025-05-08",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-071",
+    "customer_id": "KH-011",
+    "contract_id": "HD-071",
+    "amount": 2429000,
+    "issue_date": "2025-03-09",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-072",
+    "customer_id": "KH-012",
+    "contract_id": "HD-072",
+    "amount": 4837000,
+    "issue_date": "2024-02-26",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-073",
+    "customer_id": "KH-013",
+    "contract_id": "HD-073",
+    "amount": 3081000,
+    "issue_date": "2024-05-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-074",
+    "customer_id": "KH-014",
+    "contract_id": "HD-074",
+    "amount": 4920000,
+    "issue_date": "2024-12-29",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-075",
+    "customer_id": "KH-015",
+    "contract_id": "HD-075",
+    "amount": 4912000,
+    "issue_date": "2025-05-22",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-076",
+    "customer_id": "KH-016",
+    "contract_id": "HD-076",
+    "amount": 2455000,
+    "issue_date": "2024-01-04",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-077",
+    "customer_id": "KH-017",
+    "contract_id": "HD-077",
+    "amount": 4604000,
+    "issue_date": "2025-07-06",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-078",
+    "customer_id": "KH-018",
+    "contract_id": "HD-078",
+    "amount": 3742000,
+    "issue_date": "2024-05-03",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-079",
+    "customer_id": "KH-019",
+    "contract_id": "HD-079",
+    "amount": 2888000,
+    "issue_date": "2024-01-28",
+    "status": "overdue"
+  },
+  {
+    "invoice_id": "INV-080",
+    "customer_id": "KH-020",
+    "contract_id": "HD-080",
+    "amount": 865000,
+    "issue_date": "2025-04-16",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-081",
+    "customer_id": "KH-021",
+    "contract_id": "HD-081",
+    "amount": 2809000,
+    "issue_date": "2024-12-19",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-082",
+    "customer_id": "KH-022",
+    "contract_id": "HD-082",
+    "amount": 2304000,
+    "issue_date": "2024-04-04",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-083",
+    "customer_id": "KH-023",
+    "contract_id": "HD-083",
+    "amount": 3669000,
+    "issue_date": "2025-02-25",
+    "status": "unpaid"
+  },
+  {
+    "invoice_id": "INV-084",
+    "customer_id": "KH-024",
+    "contract_id": "HD-084",
+    "amount": 2893000,
+    "issue_date": "2024-11-21",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-085",
+    "customer_id": "KH-025",
+    "contract_id": "HD-085",
+    "amount": 623000,
+    "issue_date": "2024-03-02",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-086",
+    "customer_id": "KH-026",
+    "contract_id": "HD-086",
+    "amount": 3665000,
+    "issue_date": "2025-01-20",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-087",
+    "customer_id": "KH-027",
+    "contract_id": "HD-087",
+    "amount": 638000,
+    "issue_date": "2024-10-26",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-088",
+    "customer_id": "KH-028",
+    "contract_id": "HD-088",
+    "amount": 4973000,
+    "issue_date": "2025-02-24",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-089",
+    "customer_id": "KH-029",
+    "contract_id": "HD-089",
+    "amount": 679000,
+    "issue_date": "2024-09-27",
+    "status": "paid"
+  },
+  {
+    "invoice_id": "INV-090",
+    "customer_id": "KH-030",
+    "contract_id": "HD-090",
+    "amount": 4686000,
+    "issue_date": "2024-06-11",
+    "status": "paid"
+  }
+]

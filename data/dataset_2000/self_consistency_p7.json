@@ -1,0 +1,980 @@
+{
+  "n_queries": 60,
+  "runs": 3,
+  "split": "test",
+  "cohen_kappa_rules_vs_jev": 0.7352941176470588,
+  "kappa_note": "Cohen's kappa giữa nhãn rules và nhãn Jev (majority vote). Kappa đo mức đỒNG THUẬN ngoài tình cờ: kappa ~0 = ngẫu nhiên, 1 = hoàn hảo. Đây là kappa NỘI BỘ giữa 2 hệ thống, KHÔNG phải kappa với gold người đánh (label của tập là label tổng hợp).",
+  "self_consistency_jev": 1.0,
+  "self_consistency_note": "tỷ lệ cặp lần chạy có CÙNG nhãn. 1.0 = Jev ổn định tuyệt đối; <1.0 = Jev dao động -> bằng chứng cho thiết kế 'rules quyết, LLM chỉ đọc/đối chiếu' (và là hạn chế khi dùng Jev làm arm chính).",
+  "agreement_rules_jev": 0.85,
+  "agreement_note": "nhãn Jev (majority vote) == nhãn rules. Đây là con số cho luận điểm 'LLM đọc, rules quyết' - KHÔNG phải accuracy.",
+  "accuracy_rules": 0.7666666666666667,
+  "accuracy_jev_majority": 0.7833333333333333,
+  "accuracy_jev_any_run": 0.7833333333333333,
+  "accuracy_note": "so nhãn 1-intent với expected_intent của tập (label tổng hợp, KHÔNG phải gold chuẩn người -> số này chỉ so sánh TƯƠNG ĐỐI giữa các arm, không phải độ đúng tuyệt đối).",
+  "per_query": [
+    {
+      "id": "D2K-1205",
+      "category": "multi",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1238",
+      "category": "multi",
+      "expected": [
+        "tech_support",
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1274",
+      "category": "multi",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1297",
+      "category": "multi",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1313",
+      "category": "multi",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1349",
+      "category": "multi",
+      "expected": [
+        "tech_support",
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1388",
+      "category": "multi",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1434",
+      "category": "multi",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1473",
+      "category": "multi",
+      "expected": [
+        "tech_support",
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1509",
+      "category": "oot",
+      "expected": [
+        "out_of_scope"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1528",
+      "category": "oot",
+      "expected": [
+        "out_of_scope"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1555",
+      "category": "oot",
+      "expected": [
+        "out_of_scope"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1584",
+      "category": "oot",
+      "expected": [
+        "out_of_scope"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1596",
+      "category": "oot",
+      "expected": [
+        "out_of_scope"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1646",
+      "category": "oot",
+      "expected": [
+        "out_of_scope"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-0600",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0621",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0660",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0700",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0743",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0770",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0796",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0831",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-0890",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0929",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0958",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0980",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1006",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1025",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1067",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1096",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1117",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1146",
+      "category": "order",
+      "expected": [
+        "order_purchase"
+      ],
+      "rules": "order_purchase",
+      "jev_runs": [
+        "order_purchase",
+        "order_purchase",
+        "order_purchase"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "order_purchase"
+    },
+    {
+      "id": "D2K-1826",
+      "category": "stress_ambiguous_short",
+      "expected": [],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1961",
+      "category": "stress_ambiguous_short",
+      "expected": [],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1791",
+      "category": "stress_conflict",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1946",
+      "category": "stress_conflict",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1832",
+      "category": "stress_missing_entity",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1963",
+      "category": "stress_missing_entity",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1824",
+      "category": "stress_mixed_scope",
+      "expected": [
+        "out_of_scope",
+        "tech_support"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1983",
+      "category": "stress_mixed_scope",
+      "expected": [
+        "out_of_scope",
+        "tech_support"
+      ],
+      "rules": "out_of_scope",
+      "jev_runs": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "out_of_scope"
+    },
+    {
+      "id": "D2K-1845",
+      "category": "stress_typo",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-1976",
+      "category": "stress_typo",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0037",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0098",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0119",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0135",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0153",
+      "category": "support",
+      "expected": [
+        "tech_support",
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0199",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0237",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0277",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0286",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0327",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0365",
+      "category": "support",
+      "expected": [
+        "tech_support",
+        "order_purchase"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0406",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0435",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0451",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0472",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0496",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    },
+    {
+      "id": "D2K-0542",
+      "category": "support",
+      "expected": [
+        "tech_support"
+      ],
+      "rules": "tech_support",
+      "jev_runs": [
+        "tech_support",
+        "tech_support",
+        "tech_support"
+      ],
+      "jev_usable": 3,
+      "self_consistency": 1.0,
+      "majority": "tech_support"
+    }
+  ]
+}

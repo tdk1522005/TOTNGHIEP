@@ -1,0 +1,758 @@
+{
+  "stage": "Jev Score after RRF",
+  "pool_size": 10,
+  "rrf_k": 60,
+  "eval_semantic_queries.json": {
+    "n": 28,
+    "results": {
+      "hash": {
+        "top10_hits": 18,
+        "valid_final_rankings": 28,
+        "top5_hits": 11,
+        "mrr_at5": 0.2244,
+        "warmup_ms": 3.43,
+        "median_ms": 278.42,
+        "queries": [
+          {
+            "q": "Web báo hết chỗ lưu rồi, bên mình thấy không tải ảnh mới lên được. Đây là tình trạng gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 600,
+              "fallback_reason": ""
+            },
+            "latency_ms": 1071.48
+          },
+          {
+            "q": "Bộ nhớ dành cho trang của tôi đã đầy, vì sao phải chuyển lên gói cao hơn?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 299,
+              "fallback_reason": ""
+            },
+            "latency_ms": 288.18
+          },
+          {
+            "q": "Trình duyệt báo kết nối riêng tư đã quá ngày hiệu lực. Trường hợp này cần cấp lại cái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": 1,
+            "rank": 4,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 282,
+              "fallback_reason": ""
+            },
+            "latency_ms": 282.89
+          },
+          {
+            "q": "Cái khóa HTTPS của trang báo không còn hiệu lực, bên kỹ thuật xếp lỗi này vào nhóm nào?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 249,
+              "fallback_reason": ""
+            },
+            "latency_ms": 253.3
+          },
+          {
+            "q": "Bấm chạy lại dịch vụ xong mà khách vẫn không mở trang được, trạng thái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::DOWN_AFTER_RESTART",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 300,
+              "fallback_reason": ""
+            },
+            "latency_ms": 297.46
+          },
+          {
+            "q": "Vừa gửi lệnh bật dịch vụ lại được một lát, liệu đã tới lúc kết luận web hỏng chưa?",
+            "must_chunk": "rules_diagnosis_codes_v1::IN_RESTART_WINDOW",
+            "candidate_rank": 1,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 285,
+              "fallback_reason": ""
+            },
+            "latency_ms": 285.2
+          },
+          {
+            "q": "Sáng nay trang này đã chạy lại một lần rồi. Chiều nay có được thực hiện thêm lần nữa không?",
+            "must_chunk": "rules_diagnosis_codes_v1::RESTART_COOLDOWN_ACTIVE",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 246,
+              "fallback_reason": ""
+            },
+            "latency_ms": 258.41
+          },
+          {
+            "q": "Trang vào được và danh mục vẫn đầy đủ. Có cần làm gì thêm với dịch vụ đang chạy không?",
+            "must_chunk": "rules_diagnosis_codes_v1::ALREADY_ACTIVE",
+            "candidate_rank": 2,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 283,
+              "fallback_reason": ""
+            },
+            "latency_ms": 278.05
+          },
+          {
+            "q": "Kỳ sử dụng đã qua ngày kết thúc, bộ phận kỹ thuật còn được thay đổi gì trên website không?",
+            "must_chunk": "rules_diagnosis_codes_v1::EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 297,
+              "fallback_reason": ""
+            },
+            "latency_ms": 295.28
+          },
+          {
+            "q": "Không tra ra giấy tờ thuê của trang này trong hồ sơ, nên chuyển cho ai kiểm tra?",
+            "must_chunk": "rules_diagnosis_codes_v1::UNKNOWN_CONTRACT",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 274,
+              "fallback_reason": ""
+            },
+            "latency_ms": 270.62
+          },
+          {
+            "q": "Nếu đưa nội dung cũ trở lại và thay thế dữ liệu đang hiển thị thì có cần xin phép trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 7,
+            "rank": 3,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 242,
+              "fallback_reason": ""
+            },
+            "latency_ms": 259.18
+          },
+          {
+            "q": "Có dùng lại quyết định của lần trước để phục hồi một bản khác trên cùng trang được không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 2,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 369,
+              "fallback_reason": ""
+            },
+            "latency_ms": 383.3
+          },
+          {
+            "q": "Thuê máy chủ ảo hoặc đăng ký tròn một năm thì ai phải đồng ý trước khi lập đơn?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 297,
+              "fallback_reason": ""
+            },
+            "latency_ms": 285.55
+          },
+          {
+            "q": "Giá hàng tháng của gói mới cao hơn trên hai triệu thì có phải trình nhân viên ký trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 2 - Nâng gói chênh lệch lớn",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 266,
+              "fallback_reason": ""
+            },
+            "latency_ms": 274.0
+          },
+          {
+            "q": "Tôi muốn kéo dài dịch vụ thêm hai năm. Trường hợp này có cần đồng ý trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 3 - Gia hạn dài hạn",
+            "candidate_rank": 1,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 269,
+              "fallback_reason": ""
+            },
+            "latency_ms": 267.86
+          },
+          {
+            "q": "Còn ít ngày là hết hợp đồng, tôi muốn chuyển sang cách trả tiền khác. Có phải xin phép và áp dụng ngay không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 5 - Đổi phương thức thanh toán",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 282,
+              "fallback_reason": ""
+            },
+            "latency_ms": 278.79
+          },
+          {
+            "q": "Từ lúc bên bạn bàn giao trang thì được đảm bảo hỗ trợ lỗi trong mấy tháng?",
+            "must_chunk": "rules_warranty_v1::Thời hạn bảo hành",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 280,
+              "fallback_reason": ""
+            },
+            "latency_ms": 292.7
+          },
+          {
+            "q": "Trang hỏng vì máy chủ bên dịch vụ gặp sự cố, khi nào lỗi như vậy thuộc diện sửa miễn phí?",
+            "must_chunk": "rules_warranty_v1::Điều kiện được bảo hành",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 266,
+              "fallback_reason": ""
+            },
+            "latency_ms": 256.68
+          },
+          {
+            "q": "Bên tôi lỡ xóa mất dữ liệu mà trước đó không giữ bản dự phòng. Chính sách có nhận trách nhiệm lấy lại không?",
+            "must_chunk": "rules_warranty_v1::Phạm vi không bao gồm",
+            "candidate_rank": 1,
+            "rank": 5,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 250,
+              "fallback_reason": ""
+            },
+            "latency_ms": 260.25
+          },
+          {
+            "q": "Mở phiếu bảo hành thì bên bạn có tối đa bao nhiêu ngày làm việc để xử lý?",
+            "must_chunk": "rules_warranty_v1::Thời gian xử lý",
+            "candidate_rank": 1,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 274,
+              "fallback_reason": ""
+            },
+            "latency_ms": 262.72
+          },
+          {
+            "q": "Tôi có vài trang đang thuê, lúc chuyển gói thì cần chỉ rõ trang nào hay hệ thống tự chọn?",
+            "must_chunk": "sop_order_purchase_v2::Bước 1 - Xác định loại đơn",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 298,
+              "fallback_reason": ""
+            },
+            "latency_ms": 315.73
+          },
+          {
+            "q": "Khi chuyển từ Basic lên Pro, mình lấy số tiền ở đâu và thu toàn bộ hay chỉ phần tăng thêm?",
+            "must_chunk": "sop_order_purchase_v2::Bước 2 - Đọc giá gói từ CSDL",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 290,
+              "fallback_reason": ""
+            },
+            "latency_ms": 292.32
+          },
+          {
+            "q": "Tôi nhắn là đã chuyển khoản rồi. Bên bạn cần thêm những gì mới kích hoạt được dịch vụ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 4 - Tạo đơn và chờ thanh toán",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 283,
+              "fallback_reason": ""
+            },
+            "latency_ms": 282.5
+          },
+          {
+            "q": "Đã trả tiền để lên gói cao hơn, trang web và tên miền cũ có được giữ chứ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 5 - Cấp website hoặc nâng quyền",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 249,
+              "fallback_reason": ""
+            },
+            "latency_ms": 263.69
+          },
+          {
+            "q": "Tôi báo trang trục trặc mà quên ghi địa chỉ trang. Nhân viên cần hỏi tôi thông tin gì?",
+            "must_chunk": "sop_technical_support_v2::Bước 1 - Nhận yêu cầu và xác định website",
+            "candidate_rank": 8,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 285,
+              "fallback_reason": ""
+            },
+            "latency_ms": 299.36
+          },
+          {
+            "q": "Khách khẳng định trang chết rồi, bên vận hành phải xem số liệu nào trước khi kết luận?",
+            "must_chunk": "sop_technical_support_v2::Bước 2 - Đọc trạng thái thật trong CSDL",
+            "candidate_rank": 1,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 261,
+              "fallback_reason": ""
+            },
+            "latency_ms": 261.94
+          },
+          {
+            "q": "Trước khi lấy lại dữ liệu cũ, cho tôi biết quy trình giữ một bản dự phòng của dữ liệu hiện tại.",
+            "must_chunk": "sop_technical_support_v2::Bước 4 - Sao lưu và khôi phục",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 271,
+              "fallback_reason": ""
+            },
+            "latency_ms": 264.56
+          },
+          {
+            "q": "Làm xong yêu cầu rồi thì bên bạn thử lại trang và báo cho tôi bằng cách nào?",
+            "must_chunk": "sop_technical_support_v2::Bước 5 - Kiểm tra lại và thông báo",
+            "candidate_rank": 7,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 267,
+              "fallback_reason": ""
+            },
+            "latency_ms": 261.98
+          }
+        ]
+      },
+      "nomic-embed-text:latest": {
+        "top10_hits": 18,
+        "valid_final_rankings": 28,
+        "top5_hits": 7,
+        "mrr_at5": 0.1262,
+        "warmup_ms": 3881.6,
+        "median_ms": 357.94,
+        "queries": [
+          {
+            "q": "Web báo hết chỗ lưu rồi, bên mình thấy không tải ảnh mới lên được. Đây là tình trạng gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 340,
+              "fallback_reason": ""
+            },
+            "latency_ms": 413.07
+          },
+          {
+            "q": "Bộ nhớ dành cho trang của tôi đã đầy, vì sao phải chuyển lên gói cao hơn?",
+            "must_chunk": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 261,
+              "fallback_reason": ""
+            },
+            "latency_ms": 349.35
+          },
+          {
+            "q": "Trình duyệt báo kết nối riêng tư đã quá ngày hiệu lực. Trường hợp này cần cấp lại cái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": 4,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 262,
+              "fallback_reason": ""
+            },
+            "latency_ms": 349.38
+          },
+          {
+            "q": "Cái khóa HTTPS của trang báo không còn hiệu lực, bên kỹ thuật xếp lỗi này vào nhóm nào?",
+            "must_chunk": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 258,
+              "fallback_reason": ""
+            },
+            "latency_ms": 357.7
+          },
+          {
+            "q": "Bấm chạy lại dịch vụ xong mà khách vẫn không mở trang được, trạng thái gì?",
+            "must_chunk": "rules_diagnosis_codes_v1::DOWN_AFTER_RESTART",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 241,
+              "fallback_reason": ""
+            },
+            "latency_ms": 339.93
+          },
+          {
+            "q": "Vừa gửi lệnh bật dịch vụ lại được một lát, liệu đã tới lúc kết luận web hỏng chưa?",
+            "must_chunk": "rules_diagnosis_codes_v1::IN_RESTART_WINDOW",
+            "candidate_rank": 1,
+            "rank": 2,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 256,
+              "fallback_reason": ""
+            },
+            "latency_ms": 349.58
+          },
+          {
+            "q": "Sáng nay trang này đã chạy lại một lần rồi. Chiều nay có được thực hiện thêm lần nữa không?",
+            "must_chunk": "rules_diagnosis_codes_v1::RESTART_COOLDOWN_ACTIVE",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 250,
+              "fallback_reason": ""
+            },
+            "latency_ms": 352.29
+          },
+          {
+            "q": "Trang vào được và danh mục vẫn đầy đủ. Có cần làm gì thêm với dịch vụ đang chạy không?",
+            "must_chunk": "rules_diagnosis_codes_v1::ALREADY_ACTIVE",
+            "candidate_rank": 2,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 264,
+              "fallback_reason": ""
+            },
+            "latency_ms": 359.93
+          },
+          {
+            "q": "Kỳ sử dụng đã qua ngày kết thúc, bộ phận kỹ thuật còn được thay đổi gì trên website không?",
+            "must_chunk": "rules_diagnosis_codes_v1::EXPIRED",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 264,
+              "fallback_reason": ""
+            },
+            "latency_ms": 363.88
+          },
+          {
+            "q": "Không tra ra giấy tờ thuê của trang này trong hồ sơ, nên chuyển cho ai kiểm tra?",
+            "must_chunk": "rules_diagnosis_codes_v1::UNKNOWN_CONTRACT",
+            "candidate_rank": 6,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 243,
+              "fallback_reason": ""
+            },
+            "latency_ms": 337.03
+          },
+          {
+            "q": "Nếu đưa nội dung cũ trở lại và thay thế dữ liệu đang hiển thị thì có cần xin phép trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 256,
+              "fallback_reason": ""
+            },
+            "latency_ms": 353.75
+          },
+          {
+            "q": "Có dùng lại quyết định của lần trước để phục hồi một bản khác trên cùng trang được không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+            "candidate_rank": 1,
+            "rank": 3,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 258,
+              "fallback_reason": ""
+            },
+            "latency_ms": 358.18
+          },
+          {
+            "q": "Thuê máy chủ ảo hoặc đăng ký tròn một năm thì ai phải đồng ý trước khi lập đơn?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 239,
+              "fallback_reason": ""
+            },
+            "latency_ms": 339.24
+          },
+          {
+            "q": "Giá hàng tháng của gói mới cao hơn trên hai triệu thì có phải trình nhân viên ký trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 2 - Nâng gói chênh lệch lớn",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 264,
+              "fallback_reason": ""
+            },
+            "latency_ms": 354.8
+          },
+          {
+            "q": "Tôi muốn kéo dài dịch vụ thêm hai năm. Trường hợp này có cần đồng ý trước không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 3 - Gia hạn dài hạn",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 275,
+              "fallback_reason": ""
+            },
+            "latency_ms": 366.62
+          },
+          {
+            "q": "Còn ít ngày là hết hợp đồng, tôi muốn chuyển sang cách trả tiền khác. Có phải xin phép và áp dụng ngay không?",
+            "must_chunk": "rules_approval_thresholds_v1::Ngưỡng 5 - Đổi phương thức thanh toán",
+            "candidate_rank": 1,
+            "rank": 4,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 324,
+              "fallback_reason": ""
+            },
+            "latency_ms": 442.3
+          },
+          {
+            "q": "Từ lúc bên bạn bàn giao trang thì được đảm bảo hỗ trợ lỗi trong mấy tháng?",
+            "must_chunk": "rules_warranty_v1::Thời hạn bảo hành",
+            "candidate_rank": 2,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 311,
+              "fallback_reason": ""
+            },
+            "latency_ms": 372.53
+          },
+          {
+            "q": "Trang hỏng vì máy chủ bên dịch vụ gặp sự cố, khi nào lỗi như vậy thuộc diện sửa miễn phí?",
+            "must_chunk": "rules_warranty_v1::Điều kiện được bảo hành",
+            "candidate_rank": 2,
+            "rank": 4,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 340,
+              "fallback_reason": ""
+            },
+            "latency_ms": 417.82
+          },
+          {
+            "q": "Bên tôi lỡ xóa mất dữ liệu mà trước đó không giữ bản dự phòng. Chính sách có nhận trách nhiệm lấy lại không?",
+            "must_chunk": "rules_warranty_v1::Phạm vi không bao gồm",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 288,
+              "fallback_reason": ""
+            },
+            "latency_ms": 387.81
+          },
+          {
+            "q": "Mở phiếu bảo hành thì bên bạn có tối đa bao nhiêu ngày làm việc để xử lý?",
+            "must_chunk": "rules_warranty_v1::Thời gian xử lý",
+            "candidate_rank": 1,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 252,
+              "fallback_reason": ""
+            },
+            "latency_ms": 342.28
+          },
+          {
+            "q": "Tôi có vài trang đang thuê, lúc chuyển gói thì cần chỉ rõ trang nào hay hệ thống tự chọn?",
+            "must_chunk": "sop_order_purchase_v2::Bước 1 - Xác định loại đơn",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 493,
+              "fallback_reason": ""
+            },
+            "latency_ms": 596.56
+          },
+          {
+            "q": "Khi chuyển từ Basic lên Pro, mình lấy số tiền ở đâu và thu toàn bộ hay chỉ phần tăng thêm?",
+            "must_chunk": "sop_order_purchase_v2::Bước 2 - Đọc giá gói từ CSDL",
+            "candidate_rank": 10,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 324,
+              "fallback_reason": ""
+            },
+            "latency_ms": 404.86
+          },
+          {
+            "q": "Tôi nhắn là đã chuyển khoản rồi. Bên bạn cần thêm những gì mới kích hoạt được dịch vụ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 4 - Tạo đơn và chờ thanh toán",
+            "candidate_rank": 2,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 260,
+              "fallback_reason": ""
+            },
+            "latency_ms": 360.56
+          },
+          {
+            "q": "Đã trả tiền để lên gói cao hơn, trang web và tên miền cũ có được giữ chứ?",
+            "must_chunk": "sop_order_purchase_v2::Bước 5 - Cấp website hoặc nâng quyền",
+            "candidate_rank": 1,
+            "rank": 5,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 265,
+              "fallback_reason": ""
+            },
+            "latency_ms": 357.12
+          },
+          {
+            "q": "Tôi báo trang trục trặc mà quên ghi địa chỉ trang. Nhân viên cần hỏi tôi thông tin gì?",
+            "must_chunk": "sop_technical_support_v2::Bước 1 - Nhận yêu cầu và xác định website",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 288,
+              "fallback_reason": ""
+            },
+            "latency_ms": 380.99
+          },
+          {
+            "q": "Khách khẳng định trang chết rồi, bên vận hành phải xem số liệu nào trước khi kết luận?",
+            "must_chunk": "sop_technical_support_v2::Bước 2 - Đọc trạng thái thật trong CSDL",
+            "candidate_rank": null,
+            "rank": null,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 260,
+              "fallback_reason": ""
+            },
+            "latency_ms": 361.17
+          },
+          {
+            "q": "Trước khi lấy lại dữ liệu cũ, cho tôi biết quy trình giữ một bản dự phòng của dữ liệu hiện tại.",
+            "must_chunk": "sop_technical_support_v2::Bước 4 - Sao lưu và khôi phục",
+            "candidate_rank": 2,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 264,
+              "fallback_reason": ""
+            },
+            "latency_ms": 357.65
+          },
+          {
+            "q": "Làm xong yêu cầu rồi thì bên bạn thử lại trang và báo cho tôi bằng cách nào?",
+            "must_chunk": "sop_technical_support_v2::Bước 5 - Kiểm tra lại và thông báo",
+            "candidate_rank": 6,
+            "rank": 1,
+            "rerank": {
+              "actual_arm": "jev",
+              "model": "jev-1.14.0",
+              "latency_ms": 261,
+              "fallback_reason": ""
+            },
+            "latency_ms": 352.83
+          }
+        ]
+      }
+    }
+  }
+}

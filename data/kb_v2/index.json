@@ -1,0 +1,466 @@
+{
+  "root": "data\\kb_v2",
+  "chunks": [
+    {
+      "chunk_id": "sop_order_purchase_v2::intro",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "intro",
+      "text": "# Quy trình mua gói / nâng gói / gia hạn hosting",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_order_purchase_v2::Bước 1 - Xác định loại đơn",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 1 - Xác định loại đơn",
+      "text": "Phân biệt order_type: new (mua gói mới), upgrade (nâng gói), renew (gia hạn),\npayment_change (đổi phương thức thanh toán). Với upgrade và renew, hệ thống\nphải biết khách đang ở gói nào. Nếu khách chỉ có một website thì đọc gói\nhiện tại từ CSDL; nếu khách có nhiều website thì phải hỏi khách, không được đoán.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_order_purchase_v2::Bước 2 - Đọc giá gói từ CSDL",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 2 - Đọc giá gói từ CSDL",
+      "text": "Giá gói LUÔN đọc từ bảng hosting_plans. LLM không được tự trả giá, tự suy\nngày hết hạn hay tự tính tiền. Nâng gói chỉ tính CHÊNH LỆCH giá tháng giữa\ngói cũ và gói mới, không tính trọn giá gói mới.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_order_purchase_v2::Bước 3 - Kiểm tra ngưỡng người duyệt",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 3 - Kiểm tra ngưỡng người duyệt",
+      "text": "Trước khi tạo đơn phải kiểm tra 5 ngưỡng người duyệt: gói VPS hoặc hợp\nđồng từ 12 tháng; nâng gói chênh lệch trên 2.000.000 đồng mỗi tháng; gia\nhạn từ 24 tháng; khôi phục dữ liệu ghi đè luôn phải duyệt; đổi phương thức\nthanh toán khi hợp đồng còn từ 30 ngày. Vượt ngưỡng thì DỪNG lại, tạo yêu\ncầu duyệt, chưa tạo đơn.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_order_purchase_v2::Bước 4 - Tạo đơn và chờ thanh toán",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 4 - Tạo đơn và chờ thanh toán",
+      "text": "Đơn được tạo ở trạng thái awaiting_payment. Hệ thống chỉ cấp website hoặc\nnâng quyền sau khi có sự kiện thanh toán hợp lệ, tức là có đủ mã đơn, số\ntiền khớp và mã giao dịch. Lời khách nói đã chuyển khoản không phải sự kiện\nthanh toán.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_order_purchase_v2::Bước 5 - Cấp website hoặc nâng quyền",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 5 - Cấp website hoặc nâng quyền",
+      "text": "Với đơn mới thì tạo website và hợp đồng mới. Với nâng gói thì GIỮ NGUYÊN\nwebsite cũ, đổi sang gói mới, tăng dung lượng và số website được phép; tên\nmiền không đổi. Với gia hạn thì kéo dài ngày hết hạn hợp đồng.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_order_purchase_v2::Bước 6 - Thông báo khách hàng",
+      "process_id": "sop_order_purchase_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 6 - Thông báo khách hàng",
+      "text": "Email phản hồi chỉ dùng sự thật đã kiểm chứng: mã đơn, số tiền, tên gói,\nngày hết hạn. Không tự thêm ưu đãi, không tự nêu hạn mức, không bịa số liệu.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "sop_technical_support_v2::intro",
+      "process_id": "sop_technical_support_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "intro",
+      "text": "# Quy trình hỗ trợ kỹ thuật hosting",
+      "related_process_ids": [
+        "sop_order_purchase_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": [
+        "sop_technical_support"
+      ]
+    },
+    {
+      "chunk_id": "sop_technical_support_v2::Bước 1 - Nhận yêu cầu và xác định website",
+      "process_id": "sop_technical_support_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 1 - Nhận yêu cầu và xác định website",
+      "text": "Xác định website của khách. Nếu khách có nhiều website mà email không chỉ rõ\nwebsite nào thì phải chờ khách chỉ định, không được đoán.",
+      "related_process_ids": [
+        "sop_order_purchase_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": [
+        "sop_technical_support"
+      ]
+    },
+    {
+      "chunk_id": "sop_technical_support_v2::Bước 2 - Đọc trạng thái thật trong CSDL",
+      "process_id": "sop_technical_support_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 2 - Đọc trạng thái thật trong CSDL",
+      "text": "Lời khách nói website đầy dung lượng hoặc không chạy chỉ là lời khách nói,\nchưa phải sự thật. Phải đọc dung lượng đã dùng, trạng thái website và ngày\nhết hạn chứng chỉ trong CSDL rồi mới kết luận. Chẩn đoán trả về mã lỗi cố\nđịnh, không trả về câu văn tự do.",
+      "related_process_ids": [
+        "sop_order_purchase_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": [
+        "sop_technical_support"
+      ]
+    },
+    {
+      "chunk_id": "sop_technical_support_v2::Bước 3 - Chọn nhánh xử lý theo mã chẩn đoán",
+      "process_id": "sop_technical_support_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 3 - Chọn nhánh xử lý theo mã chẩn đoán",
+      "text": "Ba mã QUOTA_EXCEEDED, SSL_EXPIRED và DOWN_AFTER_RESTART dẫn tới nhánh khởi\nđộng lại. Mã QUOTA_EXCEEDED còn sinh nhánh nâng gói nhưng chỉ khi đúng mã\nnày. Hai mã IN_RESTART_WINDOW và RESTART_COOLDOWN_ACTIVE nghĩa là đã có\nlệnh khởi động lại hoặc còn trong thời gian chờ, không được gửi thêm lệnh\nmới. Mã EXPIRED chặn mọi thao tác thay đổi dữ liệu và không thử lại lần nữa.",
+      "related_process_ids": [
+        "sop_order_purchase_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": [
+        "sop_technical_support"
+      ]
+    },
+    {
+      "chunk_id": "sop_technical_support_v2::Bước 4 - Sao lưu và khôi phục",
+      "process_id": "sop_technical_support_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 4 - Sao lưu và khôi phục",
+      "text": "Sao lưu chỉ tạo bản sao, không ghi đè dữ liệu đang chạy. Khôi phục là thao\ntác phá hủy nên LUÔN cần người duyệt trước, gắn cả chữ ký phiên bản và\nchữ ký tham số; chưa duyệt thì dữ liệu đang chạy không bị đụng tới.",
+      "related_process_ids": [
+        "sop_order_purchase_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": [
+        "sop_technical_support"
+      ]
+    },
+    {
+      "chunk_id": "sop_technical_support_v2::Bước 5 - Kiểm tra lại và thông báo",
+      "process_id": "sop_technical_support_v2",
+      "version": "v2",
+      "layer": "kb1",
+      "section": "Bước 5 - Kiểm tra lại và thông báo",
+      "text": "Sau mỗi nhánh xử lý phải kiểm tra lại trạng thái website. Email phản hồi chỉ\ndùng biên nhận thực thi, tức là bằng chứng đã hành động, không dùng lời của\nmô hình ngôn ngữ.",
+      "related_process_ids": [
+        "sop_order_purchase_v2"
+      ],
+      "effective_from": "2026-11-01",
+      "supersedes": [
+        "sop_technical_support"
+      ]
+    },
+    {
+      "chunk_id": "rules_warranty_v1::intro",
+      "process_id": "rules_warranty_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "intro",
+      "text": "# Chính sách bảo hành dịch vụ hosting",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-01-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_warranty_v1::Thời hạn bảo hành",
+      "process_id": "rules_warranty_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Thời hạn bảo hành",
+      "text": "Thời hạn bảo hành tiêu chuẩn của mọi gói dịch vụ hosting là 12 tháng kể từ\nngày cấp website. Khách được gia hạn bảo hành khi hợp đồng còn hiệu lực và\nđã thanh toán đầy đủ kỳ gia hạn.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-01-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_warranty_v1::Điều kiện được bảo hành",
+      "process_id": "rules_warranty_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Điều kiện được bảo hành",
+      "text": "Bảo hành chỉ áp dụng cho lỗi do nhà cung cấp gây ra: website không truy cập\nđược do lỗi máy chủ, lỗi cấu hình do bên nhà cung cấp, chứng chỉ bảo mật do\nbên nhà cung cấp cấp. Lỗi do khách sửa mã nguồn, khách tự thay đổi cấu\nhình, hoặc sự cố mạng phía khách không thuộc phạm vi bảo hành.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-01-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_warranty_v1::Phạm vi không bao gồm",
+      "process_id": "rules_warranty_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Phạm vi không bao gồm",
+      "text": "Bảo hành không bao gồm khôi phục dữ liệu do khách tự xóa, không bao gồm\nmất dữ liệu do khách không sao lưu, và không bao gồm phần cứng hỏng hóc\nngoài cam kết của nhà cung cấp.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-01-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_warranty_v1::Thời gian xử lý",
+      "process_id": "rules_warranty_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Thời gian xử lý",
+      "text": "Yêu cầu bảo hành được tiếp nhận trong giờ làm việc và xử lý trong tối đa 3\nngày làm việc. Trường hợp website không truy cập được, việc khôi phục tạm\nthời được ưu tiên theo quy trình hỗ trợ kỹ thuật.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-01-01",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::intro",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "intro",
+      "text": "# Ngưỡng thao tác phải có người duyệt",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Ngưỡng 1 - Gói VPS hoặc hợp đồng dài hạn",
+      "text": "Mọi đơn dùng gói VPS, hoặc hợp đồng có thời hạn từ 12 tháng trở lên, phải\nđược nhân viên duyệt trước khi tạo đơn. Trước khi có duyệt thì không được\ntạo đơn và không được ghi dữ liệu.",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::Ngưỡng 2 - Nâng gói chênh lệch lớn",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Ngưỡng 2 - Nâng gói chênh lệch lớn",
+      "text": "Nâng gói mà chênh lệch giá trên 2.000.000 đồng mỗi tháng phải được duyệt.\nMức chênh lệch này tính trên giá tháng, không tính trên tổng tiền của cả\nkỳ thanh toán.",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::Ngưỡng 3 - Gia hạn dài hạn",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Ngưỡng 3 - Gia hạn dài hạn",
+      "text": "Gia hạn hợp đồng từ 24 tháng trở lên phải được duyệt trước.",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Ngưỡng 4 - Khôi phục dữ liệu ghi đè",
+      "text": "Khôi phục dữ liệu ghi đè lên dữ liệu đang chạy LUÔN LUÔN phải được duyệt,\nkhông có ngoại lệ. Yêu cầu duyệt phải gắn với đúng website và đúng bản\nsao lưu; một yêu cầu duyệt cũ hoặc sai thông số không được dùng lại.",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::Ngưỡng 5 - Đổi phương thức thanh toán",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Ngưỡng 5 - Đổi phương thức thanh toán",
+      "text": "Đổi phương thức thanh toán khi hợp đồng còn từ 30 ngày trở lại phải được\nduyệt. Nếu hợp đồng còn dưới 30 ngày thì thay đổi chỉ áp dụng cho kỳ tiếp\ntheo, không phải kỳ đang chạy.",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_approval_thresholds_v1::Nguyên tắc chung",
+      "process_id": "rules_approval_thresholds_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "Nguyên tắc chung",
+      "text": "Nguyên tắc chung là duyệt trước, hành động sau. Chưa có duyệt thì không\ncó thao tác ghi dữ liệu nào được thực hiện, kể cả thao tác tạo đơn.",
+      "related_process_ids": [
+        "sop_order_purchase_v2",
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::intro",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "intro",
+      "text": "# Mã chẩn đoán trạng thái website",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::ALREADY_ACTIVE",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "ALREADY_ACTIVE",
+      "text": "Website đang chạy bình thường, đã có dữ liệu, không cần khởi động lại.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::QUOTA_EXCEEDED",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "QUOTA_EXCEEDED",
+      "text": "Dung lượng đã dùng vượt quá dung lượng của gói. Cần nâng gói. Đây là mã duy\nnhất được phép sinh nhánh nâng gói.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::SSL_EXPIRED",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "SSL_EXPIRED",
+      "text": "Chứng chỉ bảo mật đã hết hạn, cần cấp lại.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::DOWN_AFTER_RESTART",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "DOWN_AFTER_RESTART",
+      "text": "Sau khi khởi động lại, kiểm tra cho thấy website vẫn không hoạt động.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::IN_RESTART_WINDOW",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "IN_RESTART_WINDOW",
+      "text": "Lệnh khởi động lại đã gửi và chưa quá thời gian chờ, chưa thể kết luận.\nChưa biết khác với đã sai, nên phải chờ hết thời gian chờ rồi kiểm tra lại.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::RESTART_COOLDOWN_ACTIVE",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "RESTART_COOLDOWN_ACTIVE",
+      "text": "Đã khởi động lại trong vòng 24 giờ gần nhất, không được gửi thêm lệnh.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::EXPIRED",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "EXPIRED",
+      "text": "Hợp đồng đã hết hạn. Đây là trạng thái kết thúc, chặn mọi thao tác ghi và\nkhông được thử lại.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    },
+    {
+      "chunk_id": "rules_diagnosis_codes_v1::UNKNOWN_CONTRACT",
+      "process_id": "rules_diagnosis_codes_v1",
+      "version": "v1",
+      "layer": "kb2",
+      "section": "UNKNOWN_CONTRACT",
+      "text": "Không tìm thấy hợp đồng của website, cần nhân viên tra cứu thủ công.",
+      "related_process_ids": [
+        "sop_technical_support_v2"
+      ],
+      "effective_from": "2026-03-03",
+      "supersedes": []
+    }
+  ]
+}

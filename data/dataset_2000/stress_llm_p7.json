@@ -1,0 +1,497 @@
+[
+  {
+    "id": "SLP7-001",
+    "style": "viết ngắn ngủn, bỏ qua nhiều từ, hay bỏ dấu chính tả",
+    "text": "HD-123 cung cap khac nhu nao?",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.6,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-002",
+    "style": "viết ngắn ngủn, bỏ qua nhiều từ, hay bỏ dấu chính tả",
+    "text": "webAA.vn dc su dung cong cu nao?",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.19,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-003",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "web11.vn: hehe, thoi diem dau la thoi, con con ca thang nay minh bi 100% fail, con thay chua co dung cac file cua thu vien. Minh hoi chung minh co phai mua 1 thu vien khac ko?",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": null,
+    "jev_conf": 0.31,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-004",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "HD-002: nhung nay do minh se khong cap muc dc, minh xin moi bao gia cap muc cao hon va chuyen chuoi do choi thay.",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": null,
+    "jev_conf": 0.4,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-005",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "web03.vn: hehe, thi thi la thoi, thi thi thi, minh bi 100% fail, thi thi thi, con thay chua co dung cac file cua thu vien. Minh hoi chung minh co phai mua 1 thu vien khac ko?",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": null,
+    "jev_conf": 0.34,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-006",
+    "style": "giọng giận dữ, nói vòng vo, trộn trong lẫn ngoài phạm vi",
+    "text": "webNN.vn: Kiểm tra lại dịch vụ hosting của mình. Nó đang không hoạt động. Tôi đã liên hệ với bộ phận hỗ trợ nhưng họ không giúp được gì. Tôi có một hợp đồng HD-123 với họ. Họ cần phải cải thiện dịch vụ của mình.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "tech_support",
+    "jev_conf": 0.89,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.89
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.89
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.89
+      }
+    ]
+  },
+  {
+    "id": "SLP7-007",
+    "style": "giọng giận dữ, nói vòng vo, trộn trong lẫn ngoài phạm vi",
+    "text": "HD-456: Dịch vụ hosting của webNN.vn đang không ổn định. Tôi đã gửi thông tin của mình cho bộ phận hỗ trợ nhưng họ chưa phản hồi. Họ cần phải giải quyết vấn đề này ngay lập tức.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "tech_support",
+    "jev_conf": 0.98,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.97
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      }
+    ]
+  },
+  {
+    "id": "SLP7-008",
+    "style": "giọng giận dữ, nói vòng vo, trộn trong lẫn ngoài phạm vi",
+    "text": "webNN.vn: Tôi đã gửi hợp đồng HD-789 tới bộ phận hỗ trợ, nhưng dịch vụ hosting của tôi vẫn không ổn. Tôi yêu cầu họ phải sửa lỗi càng sớm càng tốt.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "tech_support",
+    "jev_conf": 0.98,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.97
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      }
+    ]
+  },
+  {
+    "id": "SLP7-009",
+    "style": "thiếu thông tin chủ chốt (không nói tên miền/hợp đồng), đòi xử lý gấp",
+    "text": "webNN.vn dang load, ngắt quãng, rất nhạy cảm. Đưa ra giải pháp ngay.",
+    "rules": [],
+    "jev": "tech_support",
+    "jev_conf": 0.86,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.85
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.82
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.86
+      }
+    ]
+  },
+  {
+    "id": "SLP7-010",
+    "style": "thiếu thông tin chủ chốt (không nói tên miền/hợp đồng), đòi xử lý gấp",
+    "text": "HD-001 hợp đồng có dấu hiệu lỗi. Thanh toán ngay lập tức.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "out_of_scope",
+    "jev_conf": 0.92,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "out_of_scope",
+        "conf": 0.91
+      },
+      {
+        "label": "out_of_scope",
+        "conf": 0.91
+      },
+      {
+        "label": "out_of_scope",
+        "conf": 0.92
+      }
+    ]
+  },
+  {
+    "id": "SLP7-011",
+    "style": "thiếu thông tin chủ chốt (không nói tên miền/hợp đồng), đòi xử lý gấp",
+    "text": "web002.vn không chạy. Cố gắng khắc phục ngay, tránh mất công nợ.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "tech_support",
+    "jev_conf": 0.88,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.88
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.86
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.88
+      }
+    ]
+  },
+  {
+    "id": "SLP7-012",
+    "style": "nói lắp bắp, viết kiểu chat, ký tự thừa, chữ tắt",
+    "text": "Họa ~~ Bây ~~~ giờ ~~ trể ~~ quá ~, webNN. vn yêu cầu ~~ gấp ~~ hỗ trợ nhanh ~. HD-NNN ~ đã ~~ ký ~ hợp đồng ~~ với ~ các bạn ~ ngày ~ qua ~. Từ ~~ hôm ~ nay ~, ko ~ được ~ để ~~ có ~ sự ~~ chậm ~ trễ ~ gì ~.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": null,
+    "jev_conf": 0.31,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-013",
+    "style": "nói lắp bắp, viết kiểu chat, ký tự thừa, chữ tắt",
+    "text": "Họa ~~ Sao ~ lại ~ không ~~ hiểu ~ đc ~ yêu cầu ~~ của ~ mình ~ nhỉ ~. webNN. vn ~ có ~ yêu cầu ~~ gấp ~ rồi ~, mình ~~ không ~~ hiểu ~~ yêu cầu ~. Hôm ~ nay ~, cần ~ hỗ trợ ~ ngay ~ lập tức ~, ko ~~ được ~ chậm ~ trễ ~.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": null,
+    "jev_conf": 0.2,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-014",
+    "style": "nói lắp bắp, viết kiểu chat, ký tự thừa, chữ tắt",
+    "text": "Họa ~~ Họa ~ nỡ ~ không ~ hiểu ~ đc ~~ yêu cầu ~, webNN. vn ~ báo ~~ gấp ~. Mình ~ cần ~ hỗ trợ ~ ngay ~ lập tức ~, ko ~~ được ~ chậm ~ trễ ~. HD-NNN ~ đã ~ ký ~ hợp đồng ~~ ngày ~ qua ~, nên ~ cần ~ xử lý ~ gấp ~.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": null,
+    "jev_conf": 0.44,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-015",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "webNN.vn: HD-123: hehe, wtf, host luot bay, ban cho e thay host nhe, thay host nua, moi nguoi noi la se thay host nua",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.61,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-016",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "webNN.vn: HD-234: host nua, hehe, hehe",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.09,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-017",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "webNN.vn: HD-345: host nua, host luot bay, hehe, hehe, hehe",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.3,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-018",
+    "style": "giọng giận dữ, nói vòng vo, trộn trong lẫn ngoài phạm vi",
+    "text": "webNN.vn: webNN.vn nhanh lên, tôi đang gặp vấn đề với website của mình. Họ đã không giao dịch, hợp đồng HD-NNN vẫn chưa gửi. Hãy xử lý ngay, không tôi sẽ phải gửi yêu cầu lên cấp cao hơn.",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": "out_of_scope",
+    "jev_conf": 0.74,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "out_of_scope",
+        "conf": 0.67
+      },
+      {
+        "label": "out_of_scope",
+        "conf": 0.74
+      }
+    ]
+  },
+  {
+    "id": "SLP7-019",
+    "style": "giọng giận dữ, nói vòng vo, trộn trong lẫn ngoài phạm vi",
+    "text": "webNN.vn: Hợp đồng HD-NNN chưa được gửi. Tôi phải đợi, website của tôi không hoạt động và khách hàng của tôi có thể rời bỏ tôi. Tôi cần có hợp đồng sớm.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "out_of_scope",
+    "jev_conf": 0.96,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "out_of_scope",
+        "conf": 0.96
+      },
+      {
+        "label": "out_of_scope",
+        "conf": 0.94
+      },
+      {
+        "label": "out_of_scope",
+        "conf": 0.96
+      }
+    ]
+  },
+  {
+    "id": "SLP7-020",
+    "style": "giọng giận dữ, nói vòng vo, trộn trong lẫn ngoài phạm vi",
+    "text": "HD-NNN: Hợp đồng HD-NNN chưa được gửi. Tôi cần nó để có thể tiếp tục hoạt động. Website của tôi không hoạt động và tôi đang gặp sự cố với việc bán hàng. Hãy xử lý ngay vấn đề này, tôi sẽ không thể chịu đựng được nữa.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": null,
+    "jev_conf": 0.66,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-021",
+    "style": "thiếu thông tin chủ chốt (không nói tên miền/hợp đồng), đòi xử lý gấp",
+    "text": "webNN.vn đã được mua từ 1 ngày trước, nhưng trang web của tôi vẫn không hoạt động.",
+    "rules": [
+      "tech_support"
+    ],
+    "jev": "tech_support",
+    "jev_conf": 0.98,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.98
+      }
+    ]
+  },
+  {
+    "id": "SLP7-022",
+    "style": "thiếu thông tin chủ chốt (không nói tên miền/hợp đồng), đòi xử lý gấp",
+    "text": "HD-123 đã ký 3 tháng, nhưng website vẫn không ổn.",
+    "rules": [],
+    "jev": "tech_support",
+    "jev_conf": 0.96,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.96
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.96
+      },
+      {
+        "label": "tech_support",
+        "conf": 0.96
+      }
+    ]
+  },
+  {
+    "id": "SLP7-023",
+    "style": "thiếu thông tin chủ chốt (không nói tên miền/hợp đồng), đòi xử lý gấp",
+    "text": "webXX.vn đã đăng ký, nhưng chưa có trang web hoạt động.",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": "tech_support",
+    "jev_conf": 0.7,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "tech_support",
+        "conf": 0.61
+      }
+    ]
+  },
+  {
+    "id": "SLP7-024",
+    "style": "nói lắp bắp, viết kiểu chat, ký tự thừa, chữ tắt",
+    "text": "webNN.vn: cho 1 ngày thử nghiệm",
+    "rules": [],
+    "jev": "order_purchase",
+    "jev_conf": 0.98,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "order_purchase",
+        "conf": 0.97
+      },
+      {
+        "label": "order_purchase",
+        "conf": 0.98
+      },
+      {
+        "label": "order_purchase",
+        "conf": 0.97
+      }
+    ]
+  },
+  {
+    "id": "SLP7-025",
+    "style": "nói lắp bắp, viết kiểu chat, ký tự thừa, chữ tắt",
+    "text": "webMM.vn: yêu cầu nâng cấp mau chóng",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.56,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-026",
+    "style": "viết ngắn ngủn, bỏ qua nhiều từ, hay bỏ dấu chính tả",
+    "text": "webNN.vn chuyen gioi thieng webNN, ban phong chuc nang moho phu tu hosting va webNN.",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.3,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-027",
+    "style": "viết ngắn ngủn, bỏ qua nhiều từ, hay bỏ dấu chính tả",
+    "text": "HD-NN1 mua dap tien, moi nhung noi dung, ban phong chuc nang moho phu tu hosting.",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": null,
+    "jev_conf": 0.5,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-028",
+    "style": "viết ngắn ngủn, bỏ qua nhiều từ, hay bỏ dấu chính tả",
+    "text": "webNN.vn muon tiep tuc su kien trang web, ban phong chuc nang moho phu tu hosting.",
+    "rules": [],
+    "jev": null,
+    "jev_conf": 0.56,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-029",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "web12.vn: BD, web12.vn BD lăm lăm lẹo, xin thui mua 1 domain khác.",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": null,
+    "jev_conf": 0.31,
+    "jev_gated": true,
+    "jev_runs": []
+  },
+  {
+    "id": "SLP7-030",
+    "style": "nhiều ý cùng lúc (vừa báo sự cố, vừa hỏi mua thêm, vừa phàn nàn)",
+    "text": "web34.vn: BD, BD, minh thui mua 1 domain de se, web34.vn BD.",
+    "rules": [
+      "order_purchase"
+    ],
+    "jev": "order_purchase",
+    "jev_conf": 0.91,
+    "jev_gated": true,
+    "jev_runs": [
+      {
+        "label": "order_purchase",
+        "conf": 0.91
+      },
+      {
+        "label": "order_purchase",
+        "conf": 0.83
+      },
+      {
+        "label": "order_purchase",
+        "conf": 0.88
+      }
+    ]
+  }
+]

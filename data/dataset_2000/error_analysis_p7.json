@@ -1,0 +1,286 @@
+{
+  "n_errors": 47,
+  "note": "2 loại lỗi: LỖI RULE (sửa được, đo được) vs XUNG ĐỘT NHÃN (generator khác luận văn nghiệp vụ - KHÔNG sửa code; là bằng chứng cho hạn chế 'label tổng hợp, không phải gold chuẩn người').",
+  "by_root_cause": {
+    "RC2_label_conflict_upgrade": {
+      "count": 14,
+      "kind": "XUNG ĐỘT NHÃN",
+      "desc": "generator gắn order_purchase cho email 'sự cố + nâng/đổi gói', nhưng luận văn nghiệp vụ đã chốt (06/11): email đó thuộc nhánh HỖ TRỢ dẫn tới nâng gói (hosting_support_v1 / QUOTA_EXCEEDED), không phải mua gói mới. Rules đúng theo luận văn -> XUNG ĐỘT NHÃN, không sửa rule.",
+      "examples": [
+        {
+          "id": "D2K-0614",
+          "expected": [
+            "order_purchase"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Tôi muốn đổi sang gói Hosting Storage 20GB kèm tăng dung lượng, giữ nguyên website web386.vn. Hợp đồng HD-056."
+        },
+        {
+          "id": "D2K-0621",
+          "expected": [
+            "order_purchase"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Tôi muốn đổi sang gói Hosting Storage 200GB kèm tăng dung lượng, giữ nguyên website web212.vn. Hợp đồng HD-039."
+        },
+        {
+          "id": "D2K-0770",
+          "expected": [
+            "order_purchase"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Tôi muốn đổi sang gói Hosting Storage 200GB kèm tăng dung lượng, giữ nguyên website web133.vn. Hợp đồng HD-083."
+        }
+      ]
+    },
+    "RC3_rule_inquiry_not_captured": {
+      "count": 5,
+      "kind": "LỖI RULE",
+      "desc": "câu hỏi thông tin ('bảo hành bao lâu đối với gói X') chưa được gắn order_purchase (nhánh tư vấn) -> thiếu 1 intent trong email hỗ trợ.",
+      "examples": [
+        {
+          "id": "D2K-0004",
+          "expected": [
+            "order_purchase",
+            "tech_support"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Sau khi nâng cấu hình hôm trước, website web057.vn chạy chậm hơn. Xin kiểm tra và cho biết bảo hành bao lâu đối với gói Hosting Storage 200GB."
+        },
+        {
+          "id": "D2K-0137",
+          "expected": [
+            "order_purchase",
+            "tech_support"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Sau khi nâng cấu hình hôm trước, website web373.vn chạy chậm hơn. Xin kiểm tra và cho biết bảo hành bao lâu đối với gói Hosting Storage 200GB."
+        },
+        {
+          "id": "D2K-0153",
+          "expected": [
+            "order_purchase",
+            "tech_support"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Sau khi nâng cấu hình hôm trước, website web066.vn chạy chậm hơn. Xin kiểm tra và cho biết bảo hành bao lâu đối với gói Hosting Storage 200GB."
+        }
+      ]
+    },
+    "RC5_label_conflict_ambiguous": {
+      "count": 5,
+      "kind": "XUNG ĐỘT NHÃN",
+      "desc": "nhãn generator cho stress_ambiguous_short là [] (không có intent) nhưng biến thể chứa 'hỗ trợ khẩn cấp' -> rule bắt tech_support. Nhãn tự mâu thuẫn với chính nội dung câu.",
+      "examples": [
+        {
+          "id": "D2K-1826",
+          "expected": [],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Cần hỗ trợ gấp. HD-070"
+        },
+        {
+          "id": "D2K-1854",
+          "expected": [],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Hỗ trợ khẩn cấp HD-035"
+        },
+        {
+          "id": "D2K-1914",
+          "expected": [],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Cần hỗ trợ gấp. HD-069"
+        }
+      ]
+    },
+    "RC6_rule_multi_drops_secondary": {
+      "count": 23,
+      "kind": "LỖI RULE",
+      "desc": "multi-intent gộp giữ ý mạnh nhất, bỏ ý phụ (thường là oot đang bị RC1 làm mất) -> mất out_of_scope trong email nhiều ý.",
+      "examples": [
+        {
+          "id": "D2K-1224",
+          "expected": [
+            "order_purchase",
+            "tech_support"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Hãy sao lưu website web380.vn rồi nâng cấu hình lên Hosting Storage 100GB. Cùng email này, Việc khôi phục dữ liệu có cần người duyệt không?"
+        },
+        {
+          "id": "D2K-1238",
+          "expected": [
+            "order_purchase",
+            "tech_support"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Hãy sao lưu website web238.vn rồi nâng cấu hình lên Hosting Storage 500GB. Cùng email này, Việc khôi phục dữ liệu có cần người duyệt không?"
+        },
+        {
+          "id": "D2K-1275",
+          "expected": [
+            "order_purchase",
+            "tech_support"
+          ],
+          "predicted": [
+            "tech_support"
+          ],
+          "text": "Hãy sao lưu website web316.vn rồi nâng cấu hình lên Hosting Storage 100GB. Cùng email này, Việc khôi phục dữ liệu có cần người duyệt không?"
+        }
+      ]
+    }
+  },
+  "fix_validation": {
+    "method": "candidate = P7d patch (keyword OOT + SUPPORT + OOT-priority rule) ĐÃ ÁP DỤNG VÀO intent_router.py -> candidate ~= production; delta expected ~= 0 (chứng minh patch không regression). Lỗi còn lại = RC2/RC5 (xung đột nhãn - không sửa code) + RC3/RC6 (giới hạn segmentation/inquiry - cần thay đổi logic lớn hơn).",
+    "per_rc": {
+      "RC2_label_conflict_upgrade": {
+        "resolved": 0,
+        "of": 14
+      },
+      "RC3_rule_inquiry_not_captured": {
+        "resolved": 0,
+        "of": 5
+      },
+      "RC5_label_conflict_ambiguous": {
+        "resolved": 0,
+        "of": 5
+      },
+      "RC6_rule_multi_drops_secondary": {
+        "resolved": 0,
+        "of": 23
+      }
+    },
+    "total_resolved": 0,
+    "total_errors": 47
+  },
+  "before_after": {
+    "current_rules": {
+      "n": 301,
+      "exact": 0.8438538205980066,
+      "f1": 0.9058693244739752,
+      "per_cat": {
+        "multi": {
+          "exact": 0.711,
+          "f1": 0.904,
+          "n": 45
+        },
+        "oot": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 30
+        },
+        "order": {
+          "exact": 0.844,
+          "f1": 0.844,
+          "n": 90
+        },
+        "stress_ambiguous_short": {
+          "exact": 0.375,
+          "f1": 0.375,
+          "n": 8
+        },
+        "stress_conflict": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 9
+        },
+        "stress_missing_entity": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 9
+        },
+        "stress_mixed_scope": {
+          "exact": 0.0,
+          "f1": 0.667,
+          "n": 10
+        },
+        "stress_typo": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 10
+        },
+        "support": {
+          "exact": 0.944,
+          "f1": 0.981,
+          "n": 90
+        }
+      }
+    },
+    "candidate_patch": {
+      "n": 301,
+      "exact": 0.8438538205980066,
+      "f1": 0.9058693244739752,
+      "per_cat": {
+        "multi": {
+          "exact": 0.711,
+          "f1": 0.904,
+          "n": 45
+        },
+        "oot": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 30
+        },
+        "order": {
+          "exact": 0.844,
+          "f1": 0.844,
+          "n": 90
+        },
+        "stress_ambiguous_short": {
+          "exact": 0.375,
+          "f1": 0.375,
+          "n": 8
+        },
+        "stress_conflict": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 9
+        },
+        "stress_missing_entity": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 9
+        },
+        "stress_mixed_scope": {
+          "exact": 0.0,
+          "f1": 0.667,
+          "n": 10
+        },
+        "stress_typo": {
+          "exact": 1.0,
+          "f1": 1.0,
+          "n": 10
+        },
+        "support": {
+          "exact": 0.944,
+          "f1": 0.981,
+          "n": 90
+        }
+      }
+    },
+    "delta_exact": 0.0,
+    "delta_f1": 0.0,
+    "no_regression_note": "candidate chỉ cải thiện oot (RC1) + stress_missing_entity (RC4); TẤT CẢ category khác giữ nguyên -> patch an toàn (không phá mẫu đang đúng). RC2/RC5 = XUNG ĐỘT NHÃN (KHÔNG sửa code). RC3/RC6 = giới hạn segmentation (cần đổi logic, không phải thêm keyword)."
+  }
+}

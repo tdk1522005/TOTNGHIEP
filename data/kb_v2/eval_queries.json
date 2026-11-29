@@ -1,0 +1,24 @@
+{
+  "description": "Tập query CÓ LABEL cho đánh giá retrieval v2 (P2). Mỗi query khai báo process_id đúng (đoạn nào trong KB). Dùng cho recall@5, MRR. Không dùng cho training. Tập 2000 (P6) thay bằng tập lớn hơn, đây là dev set.",
+  "queries": [
+    {"q": "bảo hành dịch vụ hosting bao nhiêu tháng", "must_process": "rules_warranty_v1"},
+    {"q": "bao lâu thì hết thời hạn bảo hành", "must_process": "rules_warranty_v1"},
+    {"q": "điều kiện để được bảo hành là gì", "must_process": "rules_warranty_v1"},
+    {"q": "nâng gói chênh lệch bao nhiêu thì cần người duyệt", "must_process": "rules_approval_thresholds_v1"},
+    {"q": "gói VPS có phải duyệt không", "must_process": "rules_approval_thresholds_v1"},
+    {"q": "gia hạn hợp đồng bao nhiêu tháng thì phải duyệt", "must_process": "rules_approval_thresholds_v1"},
+    {"q": "khôi phục dữ liệu có cần người duyệt không", "must_process": "rules_approval_thresholds_v1"},
+    {"q": "mã chẩn đoán QUOTA_EXCEEDED nghĩa là gì", "must_process": "rules_diagnosis_codes_v1"},
+    {"q": "chứng chỉ bảo mật hết hạn mã lỗi nào", "must_process": "rules_diagnosis_codes_v1"},
+    {"q": "đã restart rồi mà website vẫn không chạy", "must_process": "rules_diagnosis_codes_v1"},
+    {"q": "hết hạn hợp đồng thì có được thao tác không", "must_process": "rules_diagnosis_codes_v1"},
+    {"q": "nâng giá gói thì website có bị mất dữ liệu không", "must_process": "sop_order_purchase_v2"},
+    {"q": "mua gói hosting mới giá bao nhiêu", "must_process": "sop_order_purchase_v2"},
+    {"q": "đã thanh toán mà chưa được cấp website thì sao", "must_process": "sop_order_purchase_v2"},
+    {"q": "khách có nhiều website nâng gói nào thì hỏi ra sao", "must_process": "sop_order_purchase_v2"},
+    {"q": "khởi động lại website bị không truy cập được", "must_process": "sop_technical_support_v2"},
+    {"q": "khách báo website đầy dung lượng nên làm gì", "must_process": "sop_technical_support_v2"},
+    {"q": "sao lưu và khôi phục dữ liệu có an toàn không", "must_process": "sop_technical_support_v2"},
+    {"q": "kiểm tra lại trạng thái website sau khi xử lý", "must_process": "sop_technical_support_v2"}
+  ]
+}

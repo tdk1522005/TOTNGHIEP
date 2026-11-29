@@ -1,0 +1,19 @@
+{
+  "workflow": "order_purchase",
+  "title": "Quy trình mua gói / nâng gói / gia hạn hosting",
+  "version": "v2",
+  "effective_from": "2026-11-01",
+  "scope": "email yêu cầu MUA MỚI, NÂNG GÓI, GIA HẠN, ĐỔI PHƯƠNG THỨC THANH TOÁN. KHÔNG áp dụng cho sự cố kỹ thuật (đó là sop_technical_support_v2).",
+  "steps": [
+    {"step": 1, "name": "Xác định loại đơn", "description": "Phân biệt order_type: new (mua gói), upgrade (nâng gói), renew (gia hạn), payment_change (đổi phương thức). Upgrade/renew bắt buộc biết gói hiện có của khách."},
+    {"step": 2, "name": "Đọc gói từ catalog (KB-3)", "description": "Giá gói LUÔN đọc từ bảng hosting_plans, LLM KHÔNG được tự trả giá. Nâng gói chỉ tính CHÊNH LỆC so với gói đang dùng, không tính trọn gói mới."},
+    {"step": 3, "name": "Kiểm tra ngưỡng duyệt", "description": "Trước khi tạo đơn, kiểm tra 5 ngưỡng người duyệt: (1) gói VPS hoặc hợp đồng >= 12 tháng; (2) nâng gói chênh > 2.000.000 VND/tháng; (3) gia hạn >= 24 tháng; (4) khôi phục dữ liệu ghi đè (luôn duyệt); (5) đổi phương thức thanh toán khi hợp đồng còn >= 30 ngày. Vượt ngưỡng -> DỪNG, tạo approval, CHƯA tạo đơn."},
+    {"step": 4, "name": "Tạo đơn + chờ thanh toán", "description": "Đơn được tạo với trạng thái awaiting_payment. Hệ thống CHỈ cấp website/nâng quyền sau khi có event payment.paid HỢP LỆ (đối soát số tiền + transaction). Lời khách 'đã chuyển khoản rồi' KHÔNG tính."},
+    {"step": 5, "name": "Cấp / nâng quyền sau paid", "description": "Mới mua: tạo instance + hợp đồng mới. Nâng gói: GIỮ instance cũ (domain không đổi), đổi plan_id, tăng quota/site_limit. Gia hạn: kéo dài end_date hợp đồng."},
+    {"step": 6, "name": "Thông báo khách", "description": "Email phản hồi chỉ dùng SỰ THẬT ĐÃ KIỂM CHỨNG: số đơn, số tiền, gói, mốc thời hạn. Không tự thêm ưu đãi, không tự nêu hạn mức."}
+  ],
+  "required_fields": ["customer_id", "order_type", "plan_id"],
+  "approval_required": true,
+  "auto_approve_conditions": [],
+  "related_process_ids": ["sop_technical_support_v2"]
+}

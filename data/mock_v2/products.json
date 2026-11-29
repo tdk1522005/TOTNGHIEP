@@ -1,0 +1,74 @@
+[
+  {
+    "product_id": "HOST-001",
+    "name": "Hosting Storage 200GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 1407000,
+    "storage_gb": 200,
+    "site_limit": 1,
+    "active": true
+  },
+  {
+    "product_id": "HOST-002",
+    "name": "Hosting Storage 200GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 2673000,
+    "storage_gb": 200,
+    "site_limit": 1,
+    "active": true
+  },
+  {
+    "product_id": "HOST-003",
+    "name": "Hosting Storage 100GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 2007000,
+    "storage_gb": 100,
+    "site_limit": 5,
+    "active": true
+  },
+  {
+    "product_id": "HOST-004",
+    "name": "Hosting Storage 10GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 2550000,
+    "storage_gb": 10,
+    "site_limit": 5,
+    "active": true
+  },
+  {
+    "product_id": "HOST-005",
+    "name": "Hosting Storage 200GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 1465000,
+    "storage_gb": 200,
+    "site_limit": 1,
+    "active": true
+  },
+  {
+    "product_id": "HOST-006",
+    "name": "Hosting Storage 500GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 511000,
+    "storage_gb": 500,
+    "site_limit": 10,
+    "active": true
+  },
+  {
+    "product_id": "HOST-007",
+    "name": "Hosting Storage 20GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 1621000,
+    "storage_gb": 20,
+    "site_limit": 50,
+    "active": true
+  },
+  {
+    "product_id": "HOST-008",
+    "name": "Hosting Storage 500GB",
+    "service_type": "cloud_hosting",
+    "monthly_price_vnd": 295000,
+    "storage_gb": 500,
+    "site_limit": 1,
+    "active": true
+  }
+]

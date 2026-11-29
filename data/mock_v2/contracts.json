@@ -1,0 +1,1352 @@
+[
+  {
+    "contract_id": "HD-001",
+    "customer_id": "KH-001",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-11-15",
+    "end_date": "2025-02-13",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "06742033261263",
+      "account_holder": "BÙI ĐỨC THẮNG"
+    },
+    "monthly_fee": 346000
+  },
+  {
+    "contract_id": "HD-002",
+    "customer_id": "KH-002",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-07-23",
+    "end_date": "2024-10-21",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "00153250353543",
+      "account_holder": "LÝ TUẤN KIỆT"
+    },
+    "monthly_fee": 4633000
+  },
+  {
+    "contract_id": "HD-003",
+    "customer_id": "KH-003",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-12-28",
+    "end_date": "2025-12-28",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "02549894715561",
+      "account_holder": "BÙI THỊ MAI"
+    },
+    "monthly_fee": 643000
+  },
+  {
+    "contract_id": "HD-004",
+    "customer_id": "KH-004",
+    "service_type": "email",
+    "start_date": "2025-02-17",
+    "end_date": "2026-02-17",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "01261100879191",
+      "account_holder": "VŨ THỊ LAN"
+    },
+    "monthly_fee": 1242000
+  },
+  {
+    "contract_id": "HD-005",
+    "customer_id": "KH-005",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-07-17",
+    "end_date": "2024-10-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "09723293358494",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 2646000
+  },
+  {
+    "contract_id": "HD-006",
+    "customer_id": "KH-006",
+    "service_type": "domain",
+    "start_date": "2024-05-26",
+    "end_date": "2025-05-26",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "03696127324218",
+      "account_holder": "NGÔ TUẤN KIỆT"
+    },
+    "monthly_fee": 3297000
+  },
+  {
+    "contract_id": "HD-007",
+    "customer_id": "KH-007",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-07-16",
+    "end_date": "2025-07-16",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "03872787971553",
+      "account_holder": "VŨ QUỐC BẢO"
+    },
+    "monthly_fee": 3323000
+  },
+  {
+    "contract_id": "HD-008",
+    "customer_id": "KH-008",
+    "service_type": "ssl_certificate",
+    "start_date": "2025-02-20",
+    "end_date": "2026-02-20",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "06351095478207",
+      "account_holder": "PHAN THỊ MAI"
+    },
+    "monthly_fee": 337000
+  },
+  {
+    "contract_id": "HD-009",
+    "customer_id": "KH-009",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-09-12",
+    "end_date": "2026-09-12",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "00382686672249",
+      "account_holder": "DƯƠNG THANH HÀ"
+    },
+    "monthly_fee": 1728000
+  },
+  {
+    "contract_id": "HD-010",
+    "customer_id": "KH-010",
+    "service_type": "domain",
+    "start_date": "2024-02-25",
+    "end_date": "2024-05-25",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "07272045538340",
+      "account_holder": "ĐẶNG KHÁNH LINH"
+    },
+    "monthly_fee": 2456000
+  },
+  {
+    "contract_id": "HD-011",
+    "customer_id": "KH-011",
+    "service_type": "email",
+    "start_date": "2024-01-10",
+    "end_date": "2026-01-09",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "03925611599227",
+      "account_holder": "HỒ ĐỨC THẮNG"
+    },
+    "monthly_fee": 264000
+  },
+  {
+    "contract_id": "HD-012",
+    "customer_id": "KH-012",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-07-14",
+    "end_date": "2025-01-10",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "06773790648195",
+      "account_holder": "NGUYỄN QUỐC BẢO"
+    },
+    "monthly_fee": 2694000
+  },
+  {
+    "contract_id": "HD-013",
+    "customer_id": "KH-013",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-05-19",
+    "end_date": "2024-11-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "06578403089341",
+      "account_holder": "ĐINH THANH HÀ"
+    },
+    "monthly_fee": 4263000
+  },
+  {
+    "contract_id": "HD-014",
+    "customer_id": "KH-014",
+    "service_type": "domain",
+    "start_date": "2025-02-06",
+    "end_date": "2025-05-07",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "01271606462461",
+      "account_holder": "PHẠM THỊ MAI"
+    },
+    "monthly_fee": 994000
+  },
+  {
+    "contract_id": "HD-015",
+    "customer_id": "KH-015",
+    "service_type": "domain",
+    "start_date": "2024-06-21",
+    "end_date": "2025-06-21",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "06573956912320",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 2233000
+  },
+  {
+    "contract_id": "HD-016",
+    "customer_id": "KH-016",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-11-25",
+    "end_date": "2025-11-25",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "02480521855428",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 2832000
+  },
+  {
+    "contract_id": "HD-017",
+    "customer_id": "KH-017",
+    "service_type": "ssl_certificate",
+    "start_date": "2025-03-09",
+    "end_date": "2025-09-05",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "04356892865293",
+      "account_holder": "LÝ TUẤN KIỆT"
+    },
+    "monthly_fee": 3913000
+  },
+  {
+    "contract_id": "HD-018",
+    "customer_id": "KH-018",
+    "service_type": "email",
+    "start_date": "2024-04-13",
+    "end_date": "2025-04-13",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "06654861932162",
+      "account_holder": "ĐẶNG HỮU PHƯỚC"
+    },
+    "monthly_fee": 4780000
+  },
+  {
+    "contract_id": "HD-019",
+    "customer_id": "KH-019",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-12-30",
+    "end_date": "2025-12-30",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "07197567735464",
+      "account_holder": "NGUYỄN THỊ LAN"
+    },
+    "monthly_fee": 1276000
+  },
+  {
+    "contract_id": "HD-020",
+    "customer_id": "KH-020",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-12-10",
+    "end_date": "2025-06-08",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "04126496863484",
+      "account_holder": "PHAN TUẤN KIỆT"
+    },
+    "monthly_fee": 2902000
+  },
+  {
+    "contract_id": "HD-021",
+    "customer_id": "KH-021",
+    "service_type": "cloud_hosting",
+    "start_date": "2025-02-27",
+    "end_date": "2025-08-26",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "07069503693075",
+      "account_holder": "ĐỖ ĐỨC THẮNG"
+    },
+    "monthly_fee": 3732000
+  },
+  {
+    "contract_id": "HD-022",
+    "customer_id": "KH-022",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-08-17",
+    "end_date": "2026-08-17",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "00152972454569",
+      "account_holder": "PHAN QUỐC BẢO"
+    },
+    "monthly_fee": 161000
+  },
+  {
+    "contract_id": "HD-023",
+    "customer_id": "KH-023",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-06-13",
+    "end_date": "2024-12-10",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "02548496586189",
+      "account_holder": "TRẦN QUỐC BẢO"
+    },
+    "monthly_fee": 666000
+  },
+  {
+    "contract_id": "HD-024",
+    "customer_id": "KH-024",
+    "service_type": "domain",
+    "start_date": "2025-04-23",
+    "end_date": "2026-04-23",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "03620652119093",
+      "account_holder": "VŨ ĐỨC THẮNG"
+    },
+    "monthly_fee": 195000
+  },
+  {
+    "contract_id": "HD-025",
+    "customer_id": "KH-025",
+    "service_type": "email",
+    "start_date": "2024-12-17",
+    "end_date": "2025-06-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "05755772115807",
+      "account_holder": "VŨ VĂN MINH"
+    },
+    "monthly_fee": 3964000
+  },
+  {
+    "contract_id": "HD-026",
+    "customer_id": "KH-026",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-01-02",
+    "end_date": "2024-06-30",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "01291299608181",
+      "account_holder": "LÝ THU HÀ"
+    },
+    "monthly_fee": 4729000
+  },
+  {
+    "contract_id": "HD-027",
+    "customer_id": "KH-027",
+    "service_type": "domain",
+    "start_date": "2025-01-10",
+    "end_date": "2025-04-10",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "03579912822596",
+      "account_holder": "HOÀNG HOÀNG NAM"
+    },
+    "monthly_fee": 263000
+  },
+  {
+    "contract_id": "HD-028",
+    "customer_id": "KH-028",
+    "service_type": "email",
+    "start_date": "2024-02-27",
+    "end_date": "2025-02-26",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "04679374797332",
+      "account_holder": "ĐINH HỮU PHƯỚC"
+    },
+    "monthly_fee": 1309000
+  },
+  {
+    "contract_id": "HD-029",
+    "customer_id": "KH-029",
+    "service_type": "ssl_certificate",
+    "start_date": "2025-01-16",
+    "end_date": "2025-04-16",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "04012694193899",
+      "account_holder": "NGÔ ĐỨC THẮNG"
+    },
+    "monthly_fee": 1155000
+  },
+  {
+    "contract_id": "HD-030",
+    "customer_id": "KH-030",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-06-28",
+    "end_date": "2024-09-26",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "08670830390947",
+      "account_holder": "LÝ THU HÀ"
+    },
+    "monthly_fee": 2346000
+  },
+  {
+    "contract_id": "HD-031",
+    "customer_id": "KH-031",
+    "service_type": "email",
+    "start_date": "2025-03-02",
+    "end_date": "2025-05-31",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "06501396051131",
+      "account_holder": "NGÔ KHÁNH LINH"
+    },
+    "monthly_fee": 2575000
+  },
+  {
+    "contract_id": "HD-032",
+    "customer_id": "KH-032",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-09-11",
+    "end_date": "2025-03-10",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "00780810108352",
+      "account_holder": "LÊ THỊ MAI"
+    },
+    "monthly_fee": 1825000
+  },
+  {
+    "contract_id": "HD-033",
+    "customer_id": "KH-033",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-01-27",
+    "end_date": "2026-01-26",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "07191730957555",
+      "account_holder": "LÊ HỮU PHƯỚC"
+    },
+    "monthly_fee": 551000
+  },
+  {
+    "contract_id": "HD-034",
+    "customer_id": "KH-034",
+    "service_type": "domain",
+    "start_date": "2025-04-07",
+    "end_date": "2025-10-04",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "08697358505210",
+      "account_holder": "HOÀNG TUẤN KIỆT"
+    },
+    "monthly_fee": 427000
+  },
+  {
+    "contract_id": "HD-035",
+    "customer_id": "KH-035",
+    "service_type": "domain",
+    "start_date": "2024-01-03",
+    "end_date": "2024-07-01",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "04999392993651",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 228000
+  },
+  {
+    "contract_id": "HD-036",
+    "customer_id": "KH-036",
+    "service_type": "email",
+    "start_date": "2024-04-10",
+    "end_date": "2025-04-10",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "01314814032720",
+      "account_holder": "DƯƠNG VĂN MINH"
+    },
+    "monthly_fee": 2102000
+  },
+  {
+    "contract_id": "HD-037",
+    "customer_id": "KH-037",
+    "service_type": "email",
+    "start_date": "2024-10-03",
+    "end_date": "2026-10-03",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "06252730380772",
+      "account_holder": "VŨ HOÀNG NAM"
+    },
+    "monthly_fee": 3349000
+  },
+  {
+    "contract_id": "HD-038",
+    "customer_id": "KH-038",
+    "service_type": "email",
+    "start_date": "2024-10-11",
+    "end_date": "2025-01-09",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "05787175040394",
+      "account_holder": "LÊ THỊ LAN"
+    },
+    "monthly_fee": 3420000
+  },
+  {
+    "contract_id": "HD-039",
+    "customer_id": "KH-039",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-01-04",
+    "end_date": "2024-07-02",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "07806852937445",
+      "account_holder": "DƯƠNG THU HÀ"
+    },
+    "monthly_fee": 2150000
+  },
+  {
+    "contract_id": "HD-040",
+    "customer_id": "KH-040",
+    "service_type": "email",
+    "start_date": "2024-05-09",
+    "end_date": "2025-05-09",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "06037390047233",
+      "account_holder": "ĐỖ ĐỨC THẮNG"
+    },
+    "monthly_fee": 2089000
+  },
+  {
+    "contract_id": "HD-041",
+    "customer_id": "KH-041",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-11-25",
+    "end_date": "2025-11-25",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "02843257200417",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 3946000
+  },
+  {
+    "contract_id": "HD-042",
+    "customer_id": "KH-042",
+    "service_type": "domain",
+    "start_date": "2024-09-19",
+    "end_date": "2024-12-18",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "06682486328424",
+      "account_holder": "VŨ THU HÀ"
+    },
+    "monthly_fee": 1784000
+  },
+  {
+    "contract_id": "HD-043",
+    "customer_id": "KH-043",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-09-21",
+    "end_date": "2024-12-20",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "07042726911420",
+      "account_holder": "DƯƠNG TUẤN KIỆT"
+    },
+    "monthly_fee": 3562000
+  },
+  {
+    "contract_id": "HD-044",
+    "customer_id": "KH-044",
+    "service_type": "email",
+    "start_date": "2024-10-26",
+    "end_date": "2025-01-24",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "04774917292800",
+      "account_holder": "PHAN TUẤN KIỆT"
+    },
+    "monthly_fee": 4396000
+  },
+  {
+    "contract_id": "HD-045",
+    "customer_id": "KH-045",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-02-16",
+    "end_date": "2025-02-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "09646349793632",
+      "account_holder": "HỒ KHÁNH LINH"
+    },
+    "monthly_fee": 1205000
+  },
+  {
+    "contract_id": "HD-046",
+    "customer_id": "KH-046",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-04-14",
+    "end_date": "2026-04-14",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "06678438222967",
+      "account_holder": "HOÀNG THANH HÀ"
+    },
+    "monthly_fee": 1745000
+  },
+  {
+    "contract_id": "HD-047",
+    "customer_id": "KH-047",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-09-01",
+    "end_date": "2024-11-30",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "00847208606985",
+      "account_holder": "BÙI THỊ MAI"
+    },
+    "monthly_fee": 4547000
+  },
+  {
+    "contract_id": "HD-048",
+    "customer_id": "KH-048",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-06-15",
+    "end_date": "2024-09-13",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "07803282918045",
+      "account_holder": "HOÀNG THANH HÀ"
+    },
+    "monthly_fee": 4166000
+  },
+  {
+    "contract_id": "HD-049",
+    "customer_id": "KH-049",
+    "service_type": "ssl_certificate",
+    "start_date": "2025-01-26",
+    "end_date": "2026-01-26",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "05131792233880",
+      "account_holder": "LÊ THỊ MAI"
+    },
+    "monthly_fee": 1758000
+  },
+  {
+    "contract_id": "HD-050",
+    "customer_id": "KH-050",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-06-23",
+    "end_date": "2024-12-20",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "06386123724388",
+      "account_holder": "ĐẶNG TUẤN KIỆT"
+    },
+    "monthly_fee": 4199000
+  },
+  {
+    "contract_id": "HD-051",
+    "customer_id": "KH-051",
+    "service_type": "email",
+    "start_date": "2024-05-03",
+    "end_date": "2024-08-01",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "03942765208392",
+      "account_holder": "HOÀNG NGỌC ÁNH"
+    },
+    "monthly_fee": 1340000
+  },
+  {
+    "contract_id": "HD-052",
+    "customer_id": "KH-052",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-01-08",
+    "end_date": "2024-07-06",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "07548561949147",
+      "account_holder": "HỒ HOÀNG NAM"
+    },
+    "monthly_fee": 4015000
+  },
+  {
+    "contract_id": "HD-053",
+    "customer_id": "KH-053",
+    "service_type": "domain",
+    "start_date": "2025-01-17",
+    "end_date": "2026-01-17",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "03486351087494",
+      "account_holder": "BÙI KHÁNH LINH"
+    },
+    "monthly_fee": 4997000
+  },
+  {
+    "contract_id": "HD-054",
+    "customer_id": "KH-054",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-07-29",
+    "end_date": "2025-07-29",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "03047670368799",
+      "account_holder": "PHẠM ĐỨC THẮNG"
+    },
+    "monthly_fee": 1322000
+  },
+  {
+    "contract_id": "HD-055",
+    "customer_id": "KH-055",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-08-11",
+    "end_date": "2024-11-09",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "05029903721143",
+      "account_holder": "ĐINH THỊ LAN"
+    },
+    "monthly_fee": 2592000
+  },
+  {
+    "contract_id": "HD-056",
+    "customer_id": "KH-056",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-07-15",
+    "end_date": "2026-07-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "03443668244196",
+      "account_holder": "BÙI ĐỨC THẮNG"
+    },
+    "monthly_fee": 1220000
+  },
+  {
+    "contract_id": "HD-057",
+    "customer_id": "KH-057",
+    "service_type": "domain",
+    "start_date": "2025-04-03",
+    "end_date": "2027-04-03",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "04201663434634",
+      "account_holder": "LÊ NGỌC ÁNH"
+    },
+    "monthly_fee": 1771000
+  },
+  {
+    "contract_id": "HD-058",
+    "customer_id": "KH-058",
+    "service_type": "email",
+    "start_date": "2024-04-24",
+    "end_date": "2025-04-24",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "07616555380828",
+      "account_holder": "NGUYỄN ĐỨC THẮNG"
+    },
+    "monthly_fee": 918000
+  },
+  {
+    "contract_id": "HD-059",
+    "customer_id": "KH-059",
+    "service_type": "domain",
+    "start_date": "2024-07-15",
+    "end_date": "2025-07-15",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "03088219849618",
+      "account_holder": "PHAN QUỐC BẢO"
+    },
+    "monthly_fee": 2493000
+  },
+  {
+    "contract_id": "HD-060",
+    "customer_id": "KH-060",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-06-20",
+    "end_date": "2024-09-18",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "01327120284842",
+      "account_holder": "BÙI THU HÀ"
+    },
+    "monthly_fee": 409000
+  },
+  {
+    "contract_id": "HD-061",
+    "customer_id": "KH-001",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-03-12",
+    "end_date": "2024-06-10",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "05081768033689",
+      "account_holder": "BÙI ĐỨC THẮNG"
+    },
+    "monthly_fee": 256000
+  },
+  {
+    "contract_id": "HD-062",
+    "customer_id": "KH-002",
+    "service_type": "email",
+    "start_date": "2025-02-05",
+    "end_date": "2025-08-04",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "04074224675836",
+      "account_holder": "LÝ TUẤN KIỆT"
+    },
+    "monthly_fee": 1593000
+  },
+  {
+    "contract_id": "HD-063",
+    "customer_id": "KH-003",
+    "service_type": "email",
+    "start_date": "2024-05-14",
+    "end_date": "2024-11-10",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "04322142458487",
+      "account_holder": "BÙI THỊ MAI"
+    },
+    "monthly_fee": 3517000
+  },
+  {
+    "contract_id": "HD-064",
+    "customer_id": "KH-004",
+    "service_type": "domain",
+    "start_date": "2024-01-14",
+    "end_date": "2024-04-13",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "01260796839312",
+      "account_holder": "VŨ THỊ LAN"
+    },
+    "monthly_fee": 2471000
+  },
+  {
+    "contract_id": "HD-065",
+    "customer_id": "KH-005",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-04-25",
+    "end_date": "2025-04-25",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "07138874375328",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 2869000
+  },
+  {
+    "contract_id": "HD-066",
+    "customer_id": "KH-006",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-03-08",
+    "end_date": "2025-03-08",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "BIDV",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "03263410420758",
+      "account_holder": "NGÔ TUẤN KIỆT"
+    },
+    "monthly_fee": 1891000
+  },
+  {
+    "contract_id": "HD-067",
+    "customer_id": "KH-007",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-06-30",
+    "end_date": "2026-06-30",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "01145388066400",
+      "account_holder": "VŨ QUỐC BẢO"
+    },
+    "monthly_fee": 3500000
+  },
+  {
+    "contract_id": "HD-068",
+    "customer_id": "KH-008",
+    "service_type": "email",
+    "start_date": "2025-05-06",
+    "end_date": "2026-05-06",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "01748241666365",
+      "account_holder": "PHAN THỊ MAI"
+    },
+    "monthly_fee": 3714000
+  },
+  {
+    "contract_id": "HD-069",
+    "customer_id": "KH-009",
+    "service_type": "email",
+    "start_date": "2024-08-25",
+    "end_date": "2025-02-21",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "00884281893072",
+      "account_holder": "DƯƠNG THANH HÀ"
+    },
+    "monthly_fee": 4174000
+  },
+  {
+    "contract_id": "HD-070",
+    "customer_id": "KH-010",
+    "service_type": "ssl_certificate",
+    "start_date": "2025-01-26",
+    "end_date": "2026-01-26",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "05796516848991",
+      "account_holder": "ĐẶNG KHÁNH LINH"
+    },
+    "monthly_fee": 1053000
+  },
+  {
+    "contract_id": "HD-071",
+    "customer_id": "KH-011",
+    "service_type": "email",
+    "start_date": "2024-09-06",
+    "end_date": "2025-09-06",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "00240386776897",
+      "account_holder": "HỒ ĐỨC THẮNG"
+    },
+    "monthly_fee": 2429000
+  },
+  {
+    "contract_id": "HD-072",
+    "customer_id": "KH-012",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-12-11",
+    "end_date": "2025-12-11",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "01086223381875",
+      "account_holder": "NGUYỄN QUỐC BẢO"
+    },
+    "monthly_fee": 4837000
+  },
+  {
+    "contract_id": "HD-073",
+    "customer_id": "KH-013",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-06-01",
+    "end_date": "2025-06-01",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "04674356758782",
+      "account_holder": "ĐINH THANH HÀ"
+    },
+    "monthly_fee": 3081000
+  },
+  {
+    "contract_id": "HD-074",
+    "customer_id": "KH-014",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-08-08",
+    "end_date": "2026-08-08",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "06260215947119",
+      "account_holder": "PHẠM THỊ MAI"
+    },
+    "monthly_fee": 4920000
+  },
+  {
+    "contract_id": "HD-075",
+    "customer_id": "KH-015",
+    "service_type": "domain",
+    "start_date": "2025-02-18",
+    "end_date": "2027-02-18",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "02634825939275",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 4912000
+  },
+  {
+    "contract_id": "HD-076",
+    "customer_id": "KH-016",
+    "service_type": "domain",
+    "start_date": "2025-03-05",
+    "end_date": "2026-03-05",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "09945806527884",
+      "account_holder": "NGÔ THU HÀ"
+    },
+    "monthly_fee": 2455000
+  },
+  {
+    "contract_id": "HD-077",
+    "customer_id": "KH-017",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-05-14",
+    "end_date": "2026-05-14",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "07694404780702",
+      "account_holder": "LÝ TUẤN KIỆT"
+    },
+    "monthly_fee": 4604000
+  },
+  {
+    "contract_id": "HD-078",
+    "customer_id": "KH-018",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-08-02",
+    "end_date": "2025-08-02",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "02665786589032",
+      "account_holder": "ĐẶNG HỮU PHƯỚC"
+    },
+    "monthly_fee": 3742000
+  },
+  {
+    "contract_id": "HD-079",
+    "customer_id": "KH-019",
+    "service_type": "domain",
+    "start_date": "2024-12-04",
+    "end_date": "2025-06-02",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "02361240030121",
+      "account_holder": "NGUYỄN THỊ LAN"
+    },
+    "monthly_fee": 2888000
+  },
+  {
+    "contract_id": "HD-080",
+    "customer_id": "KH-020",
+    "service_type": "email",
+    "start_date": "2024-06-10",
+    "end_date": "2024-12-07",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "06723457586938",
+      "account_holder": "PHAN TUẤN KIỆT"
+    },
+    "monthly_fee": 865000
+  },
+  {
+    "contract_id": "HD-081",
+    "customer_id": "KH-021",
+    "service_type": "cloud_hosting",
+    "start_date": "2025-01-03",
+    "end_date": "2026-01-03",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "01901132630231",
+      "account_holder": "ĐỖ ĐỨC THẮNG"
+    },
+    "monthly_fee": 2809000
+  },
+  {
+    "contract_id": "HD-082",
+    "customer_id": "KH-022",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-11-02",
+    "end_date": "2025-01-31",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "01135340875594",
+      "account_holder": "PHAN QUỐC BẢO"
+    },
+    "monthly_fee": 2304000
+  },
+  {
+    "contract_id": "HD-083",
+    "customer_id": "KH-023",
+    "service_type": "domain",
+    "start_date": "2024-01-29",
+    "end_date": "2025-01-28",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "Vietcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "08696840044079",
+      "account_holder": "TRẦN QUỐC BẢO"
+    },
+    "monthly_fee": 3669000
+  },
+  {
+    "contract_id": "HD-084",
+    "customer_id": "KH-024",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-02-26",
+    "end_date": "2026-02-25",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "00255141209607",
+      "account_holder": "VŨ ĐỨC THẮNG"
+    },
+    "monthly_fee": 2893000
+  },
+  {
+    "contract_id": "HD-085",
+    "customer_id": "KH-025",
+    "service_type": "ssl_certificate",
+    "start_date": "2024-03-03",
+    "end_date": "2024-06-01",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "Agribank",
+      "branch": "Chi nhánh Cần Thơ",
+      "account_number": "08174888218324",
+      "account_holder": "VŨ VĂN MINH"
+    },
+    "monthly_fee": 623000
+  },
+  {
+    "contract_id": "HD-086",
+    "customer_id": "KH-026",
+    "service_type": "domain",
+    "start_date": "2025-04-12",
+    "end_date": "2027-04-12",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "TPBank",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "00921538101672",
+      "account_holder": "LÝ THU HÀ"
+    },
+    "monthly_fee": 3665000
+  },
+  {
+    "contract_id": "HD-087",
+    "customer_id": "KH-027",
+    "service_type": "email",
+    "start_date": "2024-05-03",
+    "end_date": "2024-08-01",
+    "status": "terminated",
+    "payment_info": {
+      "bank_name": "Techcombank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "09533922067379",
+      "account_holder": "HOÀNG HOÀNG NAM"
+    },
+    "monthly_fee": 638000
+  },
+  {
+    "contract_id": "HD-088",
+    "customer_id": "KH-028",
+    "service_type": "ssl_certificate",
+    "start_date": "2025-01-06",
+    "end_date": "2025-04-06",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "VietinBank",
+      "branch": "Chi nhánh Hà Nội",
+      "account_number": "08458326154307",
+      "account_holder": "ĐINH HỮU PHƯỚC"
+    },
+    "monthly_fee": 4973000
+  },
+  {
+    "contract_id": "HD-089",
+    "customer_id": "KH-029",
+    "service_type": "email",
+    "start_date": "2024-08-26",
+    "end_date": "2025-08-26",
+    "status": "expired",
+    "payment_info": {
+      "bank_name": "ACB",
+      "branch": "Chi nhánh Đà Nẵng",
+      "account_number": "03144327442159",
+      "account_holder": "NGÔ ĐỨC THẮNG"
+    },
+    "monthly_fee": 679000
+  },
+  {
+    "contract_id": "HD-090",
+    "customer_id": "KH-030",
+    "service_type": "cloud_hosting",
+    "start_date": "2024-01-29",
+    "end_date": "2024-04-28",
+    "status": "active",
+    "payment_info": {
+      "bank_name": "MB Bank",
+      "branch": "Chi nhánh TP.HCM",
+      "account_number": "09348258205161",
+      "account_holder": "LÝ THU HÀ"
+    },
+    "monthly_fee": 4686000
+  }
+]

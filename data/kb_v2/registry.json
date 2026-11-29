@@ -1,0 +1,59 @@
+{
+  "processes": [
+    {
+      "process_id": "sop_order_purchase_v2",
+      "path": "sops/sop_order_purchase_v2.md",
+      "title": "Quy trình mua gói / nâng gói / gia hạn hosting",
+      "version": "v2",
+      "effective_from": "2026-11-01",
+      "active": true,
+      "layer": "kb1",
+      "related_process_ids": ["sop_technical_support_v2"],
+      "supersedes": []
+    },
+    {
+      "process_id": "sop_technical_support_v2",
+      "path": "sops/sop_technical_support_v2.md",
+      "title": "Quy trình hỗ trợ kỹ thuật hosting",
+      "version": "v2",
+      "effective_from": "2026-11-01",
+      "active": true,
+      "layer": "kb1",
+      "related_process_ids": ["sop_order_purchase_v2"],
+      "supersedes": ["sop_technical_support"]
+    },
+    {
+      "process_id": "rules_warranty_v1",
+      "path": "rules/rules_warranty_v1.md",
+      "title": "Chính sách bảo hành dịch vụ hosting",
+      "version": "v1",
+      "effective_from": "2026-01-01",
+      "active": true,
+      "layer": "kb2",
+      "related_process_ids": ["sop_technical_support_v2"],
+      "supersedes": []
+    },
+    {
+      "process_id": "rules_approval_thresholds_v1",
+      "path": "rules/rules_approval_thresholds_v1.md",
+      "title": "Ngưỡng thao tác phải có người duyệt",
+      "version": "v1",
+      "effective_from": "2026-03-03",
+      "active": true,
+      "layer": "kb2",
+      "related_process_ids": ["sop_order_purchase_v2", "sop_technical_support_v2"],
+      "supersedes": []
+    },
+    {
+      "process_id": "rules_diagnosis_codes_v1",
+      "path": "rules/rules_diagnosis_codes_v1.md",
+      "title": "Mã chẩn đoán trạng thái website",
+      "version": "v1",
+      "effective_from": "2026-03-03",
+      "active": true,
+      "layer": "kb2",
+      "related_process_ids": ["sop_technical_support_v2"],
+      "supersedes": []
+    }
+  ]
+}

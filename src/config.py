@@ -113,6 +113,8 @@ class Settings:
         not in ("0", "false", "no"))
     jev_multi_enabled: bool = field(default_factory=lambda: _env("DATN_JEV_MULTI_ENABLED", "0").lower() in ("1", "true", "yes"))
 
+    require_jev_routing: bool = False
+
     # --- retrieval ---
     retrieval_candidates_per_branch: int = 20
     retrieval_rerank_pool: int = 10
@@ -129,6 +131,7 @@ class Settings:
     retry_delay_seconds: int = 60
     payment_timeout_seconds: int = 24 * 3600
     approval_timeout_seconds: int = 24 * 3600
+    restart_probe_seconds: int = field(default_factory=lambda: int(_env("DATN_RESTART_PROBE_SECONDS", "0")))
     challenge_timeout_seconds: int = 600
 
     # --- clock ---

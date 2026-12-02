@@ -136,7 +136,8 @@ class KBRetrieverV2:
 
     # -------------------------------------------------------------- search
     def search(self, query: str, *, top_k: Optional[int] = None,
-               arm: Optional[str] = None) -> List[ScoredChunk]:
+               arm: Optional[str] = None,
+               candidate_ids: Optional[set[str]] = None) -> List[ScoredChunk]:
         """arm: None = cấu hình hiện tại; 'bm25'|'dense'|'rrf' ép 1 arm
         (để chạy ablation E0/E1/E2 trên cùng tập query)."""
         k = top_k or self.top_k
@@ -162,7 +163,9 @@ class KBRetrieverV2:
             hits = self._lex.search(query, top_k=len(self.chunks) or 1,
                                     expand=False)
             for h in hits:
-                bm25_rank[h.chunk_id] = h.bm25_rank
+                if candidate_ids is not None and h.chunk_id not in candidate_ids:
+                    continue
+                bm25_rank[h.chunk_id] = len(bm25_rank) + 1
                 bm25_score[h.chunk_id] = h.score
 
         # ---- T2: dense
@@ -170,8 +173,9 @@ class KBRetrieverV2:
         dense_score: Dict[str, float] = {}
         if use_dense:
             scores = self._dense_scores(query)
-            order = sorted(range(len(self.chunks)),
-                           key=lambda i: (-scores[i], i))
+            eligible = (i for i, chunk in enumerate(self.chunks)
+                        if candidate_ids is None or chunk["chunk_id"] in candidate_ids)
+            order = sorted(eligible, key=lambda i: (-scores[i], i))
             for rank, i in enumerate(order[: max(self.pool_k, k)], 1):
                 if scores[i] <= 0:
                     continue
@@ -233,7 +237,7 @@ class KBRetrieverV2:
         top = pool[:k]
 
         # ---- graph expansion (P1) -> bổ sung sau top-k
-        if self.expand and top:
+        if self.expand and top and candidate_ids is None:
             top = self._expand(top, k)
         return top
 

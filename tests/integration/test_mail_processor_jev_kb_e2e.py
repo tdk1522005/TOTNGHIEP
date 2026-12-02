@@ -138,6 +138,142 @@ def test_jev_multi_recovers_separate_read_only_quote(db, body):
     assert trace["needs_confirmation"] == []
 
 
+
+@pytest.mark.parametrize("prefer_check", [True, False])
+def test_required_jev_ranking_controls_support_plan_and_multi_adds_quote(db, prefer_check):
+    class RankedJev(FakeJev):
+        def rerank(self, query, passages, *, request_id=""):
+            scores = {}
+            for i, passage in enumerate(passages):
+                is_check = "Chẩn đoán trả về mã lỗi" in passage
+                scores[str(i)] = 9.0 if is_check == prefer_check else 1.0
+            return Decision(available=True, scores=scores, model="fake-jev")
+
+    db.settings.require_jev_routing = True
+    mp, inbox = _processor(db, RankedJev(),
+                           multi=FakeJevMulti("tech_support", "order_purchase"))
+    msg = EmailMessage("ranked-jev", "minhanh@example.vn",
+                       "Website shop-minh.vn đang lỗi cần hỗ trợ và gói Hosting Pro giá bao nhiêu?")
+    inbox.enqueue(msg)
+    rec = mp.process_one(msg)
+
+    assert rec.status == "processed"
+    tasks = db.store.get_tasks(rec.case_id)
+    assert any(task["handler"] == "hosting.plan.lookup" for task in tasks)
+    assert any(task["handler"] == "hosting.site.check" for task in tasks)
+    assert any(task["handler"] == "hosting.service.restart" for task in tasks) is not prefer_check
+    goals = db.store.get_goals(rec.case_id)
+    support = next(goal for goal in goals if goal["intent"] == "tech_support")
+    routing = next(row for row in rec.retrieval_trace["retrieval"]
+                   if row["goal_id"] == support["goal_id"])
+    assert routing["rerank"]["actual_arm"] == "jev"
+    assert routing["routing"]["operation"] == ("site_check" if prefer_check else "support")
+    assert routing["hits"][0]["rrf_score"] > 0
+    assert rec.retrieval_trace["intent_multi"]["added_goals"][0]["action"] == "inquiry"
+    assert "Hosting Pro" in rec.email
+    assert db.store.connect().execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("failed_component", ["jev_multi_intent", "jev_score"])
+def test_required_jev_defers_before_registering_or_processing(db, failed_component):
+    db.settings.require_jev_routing = True
+    model = FakeJev(score=failed_component != "jev_score")
+    review = FakeJevMulti("order_purchase",
+                          reason="unavailable" if failed_component == "jev_multi_intent" else "")
+    mp, inbox = _processor(db, model, multi=review)
+    msg = EmailMessage("retry-jev", "new-customer@example.net", "Gói Hosting Pro giá bao nhiêu?")
+    inbox.enqueue(msg)
+
+    deferred = mp.process_one(msg)
+    assert deferred.status == "model_deferred"
+    assert deferred.retrieval_trace["failed_component"] == failed_component
+    assert inbox.case_for(msg.msg_id) is None
+    assert db.store.connect().execute("SELECT COUNT(*) FROM cases").fetchone()[0] == 0
+    assert mp._resolve_customer(msg.sender) is None
+
+    review.reason = ""
+    model.score = True
+    recovered = mp.process_one(msg)
+    assert recovered.status == "processed"
+    assert mp.process_one(msg).status == "dedup"
+
+
+
+def test_required_jev_keeps_wrapped_restart_and_its_website_together(db):
+    db.settings.require_jev_routing = True
+    mp, inbox = _processor(db, FakeJev(), multi=FakeJevMulti("tech_support", "out_of_scope"))
+    msg = EmailMessage(
+        "wrapped-restart", "minhanh@example.vn",
+        "Chào anh chị, website shop-chau.vn của tôi không truy cập được. Nhờ anh chị\r\n"
+        "khởi động lại giúp tôi. Cảm ơn anh chị.",
+    )
+    inbox.enqueue(msg)
+    rec = mp.process_one(msg)
+
+    assert rec.status == "processed" and rec.goals == 1 and rec.state == "waiting"
+    goal, = db.store.get_goals(rec.case_id)
+    assert json.loads(goal["entities"])["unmatched_domains"] == ["shop-chau.vn"]
+    assert "Tên miền shop-chau.vn không thuộc tài khoản" in rec.email
+    assert "có nhiều website" not in rec.email
+    assert sum(task["wait_reason"] == "customer_info"
+               for task in db.store.get_tasks(rec.case_id)) == 1
+    assert not db.store.get_receipts(rec.case_id)
+
+
+@pytest.mark.parametrize("body", [
+    "web shop-chau.vn khong khoi hoat dong, xuat cho toi hoa don ngay 2/12/2006",
+    "Xuất cho tôi hóa đơn ngày 2/12/2006; website shop-chau.vn không hoạt động.",
+])
+def test_required_jev_preserves_website_issue_alongside_invoice(db, body):
+    db.settings.require_jev_routing = True
+    mp, inbox = _processor(db, FakeJev(), multi=FakeJevMulti(
+        "order_purchase", "tech_support", "out_of_scope"))
+    msg = EmailMessage("issue-and-invoice", "minhanh@example.vn", body)
+    inbox.enqueue(msg)
+    rec = mp.process_one(msg)
+
+    assert rec.status == "processed" and rec.state == "waiting"
+    assert {goal["intent"] for goal in db.store.get_goals(rec.case_id)} == {
+        "tech_support", "out_of_scope",
+    }
+    assert "Tên miền shop-chau.vn không thuộc tài khoản" in rec.email
+    assert "Yêu cầu về hóa đơn" in rec.email
+    assert rec.retrieval_trace["intent_multi"]["needs_confirmation"] == []
+    escalation, = db.store.open_escalations(rec.case_id)
+    assert escalation["reason_code"] == "OUT_OF_SCOPE"
+    assert not db.store.get_receipts(rec.case_id)
+
+
+def test_required_retrieval_keeps_restore_approval_and_separate_check(db):
+    db.settings.require_jev_routing = True
+    mp, inbox = _processor(db, FakeJev(),
+                           multi=FakeJevMulti("tech_support", "order_purchase"))
+    msg = EmailMessage(
+        "required-restore", "minhanh@example.vn",
+        "Khôi phục dữ liệu web shop-minh.vn từ bản sao bkp-seed-h1 "
+        "và kiểm tra trạng thái web shop-minh-vps.vn và cho tôi biết giá các gói hosting.",
+    )
+    inbox.enqueue(msg)
+    rec = mp.process_one(msg)
+
+    assert rec.status == "processed"
+    added, = rec.retrieval_trace["intent_multi"]["added_goals"]
+    assert added["action"] == "site_check" and added["source"] == "rules"
+    assert {row["routing"]["operation"] for row in rec.retrieval_trace["retrieval"]} == {
+        "restore", "site_check", "inquiry",
+    }
+    tasks = db.store.get_tasks(rec.case_id)
+    restore = next(task for task in tasks if task["handler"] == "hosting.backup.restore")
+    assert restore["state"] == "waiting" and restore["wait_reason"] == "approval"
+    assert any(task["handler"] == "hosting.site.check"
+               and task["goal_id"] != restore["goal_id"] and task["state"] == "succeeded"
+               for task in tasks)
+    assert any(task["handler"] == "hosting.plan.lookup" and task["state"] == "succeeded"
+               for task in tasks)
+    assert not any(r.action_type == "hosting.backup.restore"
+                   for r in db.store.build_case_view(rec.case_id).business_results)
+
+
 def test_rule_based_support_and_quote_keep_plan_on_quote_goal(db):
     multi = FakeJevMulti("tech_support", "order_purchase")
     mp, inbox = _processor(db, FakeJev(), multi=multi)

@@ -42,11 +42,13 @@ class GmailAdapter(Inbox):
 
     def __init__(self, access_token: Optional[str],
                  processed_label: str = "DN-TXT-PROCESSED",
-                 http: Optional[str] = None, timeout: int = 20):
+                 http: Optional[str] = None, timeout: int = 20, *,
+                 received_after: Optional[int] = None):
         self._token = access_token
         self._label = processed_label
         self._http = http                     # "gmail/v1" (mặc định)
         self._timeout = timeout
+        self._received_after = received_after
         self._client = None                   # lazy
         self._case_map: dict = {}
         self._label_id_cache: Optional[str] = None   # (14/11) cache ID label
@@ -127,42 +129,28 @@ class GmailAdapter(Inbox):
         # (16/11) Fix thuc te: thuc to Gmail la 'label:NAME' (CO dau ':"),
         # khong phai 'label_NAME' (cu). Query cui '-label_NAME' khop duoc
         # EMAIL NAO -> list_unread bao giu cung tra lai tung xuong.
+        query = f"in:inbox -label:{self._label}"
+        if self._received_after is not None:
+            query += f" after:{self._received_after}"
         res = self._exec(client.users().messages().list(
-            userId="me", q=f"-label:{self._label}",
+            userId="me", q=query,
             maxResults=max_results))
         out: List[EmailMessage] = []
         skipped = 0
         for it in res.get("messages", []):
-            # (14/11) Lọc email do HE THONG gui (marker X-Datn-AutoReply):
-            # chi doc headers (re: r) -> neu co marker -> BOP (khong
-            # process, khong "cho" reply chinh minh).
-            md = self._exec(client.users().messages().get(
-                userId="me", id=it["id"], format="metadata",
-                metadataHeaders=["X-Datn-AutoReply", "Subject"]))
-            hdrs = md.get("payload", {}).get("headers", [])
-            msub = next((h.get("value") for h in hdrs
-                         if h.get("name") == "Subject"), "") or ""
-            if (any(h.get("name") == "X-Datn-AutoReply" for h in hdrs)
-                    or msub.startswith("Tra loi yeu cau case")):
-                # Marker (email gui sau 14/11) HOAC subject OOT cua he thong
-                # (email gui truoc khi co marker - legacy, vi mark_processed
-                # sot nen van nam trong inbox).
+            full = self._exec(client.users().messages().get(userId="me", id=it["id"], format="full"))
+            payload = full.get("payload", {})
+            headers = {h["name"].lower(): h.get("value", "") for h in payload.get("headers", [])}
+            subject = headers.get("subject", "")
+            if "x-datn-autoreply" in headers or subject.startswith("Tra loi yeu cau case"):
                 skipped += 1
                 continue
-            # LÃu (11/11): Gmail API messages().get() dung 'id', KHONG phai
-            # 'messageId' (loaii tham so cua message resource).
-            full = self._exec(client.users().messages().get(
-                userId="me", id=it["id"]))
-            subj = next((h["value"] for h in full.get("payload", {}).get("headers", [])
-                         if h.get("name") == "Subject"), "")
-            raw_sender = next((h["value"] for h in
-                               full.get("payload", {}).get("headers", [])
-                               if h.get("name") == "From"), "")
-            sender = self._parse_sender(raw_sender)   # email tran (RFC)
-            body = self._decode_body(full.get("payload", {}))
             out.append(EmailMessage(
-                msg_id=it["id"], sender=sender, body=body, subject=subj,
-                received_at=full.get("internalDate", "")))
+                msg_id=it["id"], sender=self._parse_sender(headers.get("from", "")),
+                body=self._decode_body(payload), subject=subject,
+                received_at=full.get("internalDate", ""), in_reply_to=headers.get("in-reply-to"),
+                thread_id=full.get("threadId") or it.get("threadId"),
+            ))
         # (17/11) Chi in khi so luong loi BIEN DOI (truoc: in lai moi tick
         # -> terminal bi no). Lan dau in dien giai, cac lan sau im lang.
         if skipped:
@@ -229,6 +217,13 @@ class GmailAdapter(Inbox):
           sent_at trong DB khi thật sự chưa gửi (bất biến 1: số phải truy
           được về code).
         """
+        return self._send(to, subject, body, thread_id=thread_id).get("id", "")
+
+    def send_case_email(self, to: str, subject: str, body: str, outbox_id: str) -> dict:
+        return self._send(to, subject, body, message_id=f"<{outbox_id}@totnghiep.local>")
+
+    def _send(self, to: str, subject: str, body: str, *, thread_id: Optional[str] = None,
+              message_id: Optional[str] = None) -> dict:
         import base64
         from email.message import EmailMessage as Mime
         self._require_cred()
@@ -237,6 +232,8 @@ class GmailAdapter(Inbox):
         msg = Mime()
         msg["To"] = to
         msg["Subject"] = subject or "(no subject)"
+        if message_id:
+            msg["Message-ID"] = message_id
         # (14/11) MARKER auto-reply: header can biet email do HE THONG gui
         # -> list_unread LOI email co header nay (chen huyen 'cho' - system
         # tra loi chinh email cua no, vi send + read dung cung mot inbox).
@@ -248,9 +245,7 @@ class GmailAdapter(Inbox):
         if thread_id:
             payload["threadId"] = thread_id
         client = self._get_client()
-        res = self._exec(client.users().messages().send(
-            userId="me", body=payload))
-        return res.get("id", "")
+        return self._exec(client.users().messages().send(userId="me", body=payload))
 
     # ------------------------------------------------------------- helper
     @staticmethod
@@ -351,7 +346,9 @@ def make_gmail_from_env(processed_label: str = "DN-TXT-PROCESSED",
             # thanh cong, hoac cache ton tai) - de lan chay sau tranh refresh
             # thu dua. Neu refresh that bai + co cache: giu cache (da in bao).
             _write_env("GMAIL_ACCESS_TOKEN", access)
-    return GmailAdapter(access, processed_label=processed_label)
+    cutoff = _env_var("DATN_GMAIL_RECEIVED_AFTER")
+    return GmailAdapter(access, processed_label=processed_label,
+                        received_after=int(cutoff) if cutoff else None)
 
 
 def _write_env(name: str, value: str) -> None:

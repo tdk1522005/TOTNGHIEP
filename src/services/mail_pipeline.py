@@ -22,35 +22,32 @@ NGUYÊN TẮC:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import hashlib
 import json
 import math
+import re
 from typing import Any, Dict, Optional
 
 from ..business.hosting import HostingService
-from ..models.v2 import CaseState, ExtractedGoal, IntentGroup
+from ..models.v2 import CaseState, ExtractedGoal, InboundMessage, IntentGroup
 from ..storage.sqlite_store import SQLiteStore, new_id
 from ..workflows.engine import OrchestrationEngine
 from .decisions import JevArm
 from .inbox import EmailMessage, Inbox
 from .intent_router import has_out_of_scope_signal
 from .email_entities import (
-    attach_to_goals, extract_entities, mentioned_plan_ids, resolve_owned_instance, unquoted_body,
+    extract_entities, mentioned_plan_ids, resolve_owned_instance, restore_selection, unquoted_body,
 )
 from .email_skills import compose_email, load_skills, plan_email_response
 from .jev_multi import INTENT_ORDER, JevMultiArm
+from .knowledge_routing import routing_candidates, route_from_ranking
 from .multi_intent import (
-    classify_segments, explicit_price_inquiry, is_inquiry, merge_goals, separate_order_request,
-    site_check_evidence,
+    classify_segments, explicit_price_inquiry, merge_goals, separate_order_request,
+    site_check_evidence, catalog_inquiry, website_operation,
 )
 from .outbox_dispatcher import OutboxDispatcher
 from pathlib import Path
 
-
-_NEGATED_RESTART = (
-    "không khởi động lại", "khong khoi dong lai", "không restart",
-    "khong restart", "đừng restart", "dung restart", "đừng khởi động lại",
-    "dung khoi dong lai",
-)
 
 _INTENT_CLARIFICATIONS = {
     "order_purchase": "Nếu Quý khách cần tư vấn gói hosting, vui lòng cho biết tên gói và Quý khách muốn hỏi giá hay đăng ký.",
@@ -67,29 +64,18 @@ def _is_automated_sender(sender: str) -> bool:
             and ("noreply" in local or "no-reply" in local))
 
 
-def _explicit_restart_negated(text: str) -> bool:
-    """Return true when the customer explicitly forbids a restart.
-
-    This is intentionally narrow: only phrases immediately expressing a
-    prohibition are recognized; generic "website không chạy" remains a
-    legitimate incident signal.
-    """
-    low = " ".join(text.lower().split())
-    return any(marker in low for marker in _NEGATED_RESTART)
-
-
 @dataclass
 class ProcessRecord:
     msg_id: str
     case_id: Optional[str]
-    status: str                     # processed | dedup | unknown_sender | no_goal
+    status: str                     # includes model_deferred for a retryable intake failure
     email: str = ""
     state: str = ""
     grounded: bool = True
     goals: int = 0
     jev: Optional[Dict[str, Any]] = None   # {label, agreement, reason}
     outbox_id: Optional[str] = None         # id outbox đã ghi draft
-    retrieval_trace: list = field(default_factory=list)
+    retrieval_trace: dict = field(default_factory=dict)
 
     def as_record(self) -> Dict[str, Any]:
         return {k: v for k, v in self.__dict__.items()}
@@ -108,6 +94,7 @@ class MailProcessor:
         self.jev_enabled = jev_enabled
         self.jev_multi = jev_multi
         self.settings = settings or getattr(engine, "settings", None)
+        self.require_jev_routing = getattr(self.settings, "require_jev_routing", False)
         self.draft_mode = str(getattr(self.settings, "draft_mode", "template")).lower()
         self.draft_llm = None
         self.draft_provider_reason = "template_configured"
@@ -166,8 +153,8 @@ class MailProcessor:
                      sorted((goal.entities or {}).items()) if value is not None)
         return " ".join(part for part in parts if part).strip() or body[:500]
 
-    def _retrieve_for_goals(self, goals, body: str) -> list:
-        """Retrieve supporting SOP/rule chunks; DB facts remain SQL-only."""
+    def _retrieve_for_goals(self, goals, body: str, *, select_route: bool = False) -> list:
+        """Find SOP evidence for each goal; customer facts remain SQL-only."""
         self._retrieval_trace = []
         if self.kb_retriever is None:
             self._retrieval_trace.append({
@@ -178,8 +165,12 @@ class MailProcessor:
         hits = []
         for goal in goals:
             query = self._goal_query(goal, body)
+            candidates = routing_candidates(goal) if self.require_jev_routing else None
+            if candidates is not None:
+                query = f"{query} {candidates[0]}"
             try:
-                rows = self.kb_retriever.search(query)
+                rows = (self.kb_retriever.search(query, candidate_ids=set(candidates[1]))
+                        if candidates is not None else self.kb_retriever.search(query))
             except Exception as exc:
                 self._retrieval_trace.append({
                     "goal_id": goal.goal_id, "query": query,
@@ -193,15 +184,43 @@ class MailProcessor:
                 record["query"] = query
                 hit_records.append(record)
                 hits.append(row)
+            rerank = self._kb_rerank_trace()
+            routing = None
+            if candidates is not None and rerank.get("actual_arm") == "jev":
+                routing = route_from_ranking(goal, candidates[1], rows, apply=select_route)
             self._retrieval_trace.append({
                 "goal_id": goal.goal_id, "query": query,
                 "status": "retrieved", "hits": hit_records,
                 "embedding": self._embedding_details,
-                "rerank": self._kb_rerank_trace(),
+                "rerank": rerank,
+                "routing": routing,
                 "fallback_reasons": sorted({h.jev_reason for h in rows
                                              if h.jev_reason}),
             })
         return hits
+
+    def _routing_deferred(self, msg, goals, review) -> Optional[ProcessRecord]:
+        if not self.require_jev_routing:
+            return None
+        if not review.get("available") or review.get("branch_failures"):
+            component = "jev_multi_intent"
+        else:
+            evidence = {row.get("goal_id"): row for row in self._retrieval_trace}
+            actionable = (goal for goal in goals if goal.intent in
+                          (IntentGroup.TECH_SUPPORT, IntentGroup.ORDER_PURCHASE))
+            for goal in actionable:
+                result = evidence.get(goal.goal_id, {})
+                if (result.get("rerank", {}).get("actual_arm") != "jev"
+                        or (routing_candidates(goal) is not None and not result.get("routing"))):
+                    component = "jev_score"
+                    break
+            else:
+                return None
+        return ProcessRecord(msg_id=msg.msg_id, case_id=None, status="model_deferred",
+                             grounded=False, retrieval_trace={
+                                 "failed_component": component, "intent_multi": review,
+                                 "retrieval": self._retrieval_trace,
+                             })
 
     def _persist_trace(self, case_id: str, msg_id: str, trace: dict) -> None:
         """Persist safe trace; never store credentials or provider payloads."""
@@ -350,10 +369,12 @@ class MailProcessor:
                 return trace, None
 
         evidence = explicit_price_inquiry(body)
-        if evidence is None:
+        catalog = next((part for part in body.splitlines() if catalog_inquiry(part)
+                        and not website_operation(part)), None)
+        if evidence is None and catalog is None:
             return trace, None
-        plan_id, excerpt = evidence
-        if HostingService(self.store).lookup_plan(plan_id) is None:
+        plan_id, excerpt = evidence or (None, catalog)
+        if plan_id and HostingService(self.store).lookup_plan(plan_id) is None:
             return trace, None
         goal = ExtractedGoal(goal_id=new_id("g"), intent=IntentGroup.ORDER_PURCHASE,
                              requested_action="inquiry",
@@ -474,9 +495,110 @@ class MailProcessor:
                             status="new_customer_support", email=email,
                             grounded=False, outbox_id=outbox_id)
 
+    def _remember_message(self, msg: EmailMessage, case_id: str, body: str) -> None:
+        provider = self.engine.settings.email_backend
+        sender = msg.sender.strip().lower()
+        self.store.insert_message(InboundMessage(
+            message_id=new_id("msg"), provider=provider, external_message_id=msg.msg_id,
+            external_thread_id=msg.thread_id, in_reply_to=msg.in_reply_to,
+            sender=sender, subject=msg.subject, raw_body=msg.body, normalized_body=body,
+            received_at=self.engine.clock.now(), content_hash=hashlib.sha256(body.encode()).hexdigest(),
+        ))
+        row = self.store.find_message_by_external(provider, sender, msg.msg_id)
+        if row:
+            self.store.link_case_message(case_id, row["message_id"])
+
+    def _reply_case(self, msg: EmailMessage, customer_id: str) -> Optional[str]:
+        if not msg.in_reply_to:
+            return None
+        conn = self.store.connect()
+        sender = msg.sender.strip().lower()
+        outgoing = re.fullmatch(r"\s*<([^<>@]+)@totnghiep\.local>\s*", msg.in_reply_to)
+        if outgoing:
+            rows = conn.execute(
+                "SELECT DISTINCT c.case_id FROM outbox o JOIN cases c USING(case_id)"
+                " WHERE o.outbox_id=? AND o.status='sent' AND lower(c.sender)=? AND c.customer_id=?",
+                (outgoing[1], sender, customer_id),
+            ).fetchall()
+            return rows[0][0] if len(rows) == 1 else None
+
+        rows = conn.execute(
+            "SELECT DISTINCT c.case_id FROM messages m JOIN case_messages cm USING(message_id)"
+            " JOIN cases c USING(case_id) WHERE m.provider=? AND m.external_message_id=?"
+            " AND m.sender=? AND c.customer_id=?",
+            (self.engine.settings.email_backend, msg.in_reply_to, sender, customer_id),
+        ).fetchall()
+        if rows:
+            return rows[0][0] if len(rows) == 1 else None
+        if not msg.thread_id:
+            return None
+        rows = conn.execute(
+            "SELECT DISTINCT c.case_id FROM outbox o JOIN cases c USING(case_id)"
+            " WHERE o.gmail_thread_id=? AND o.status='sent' AND lower(c.sender)=? AND c.customer_id=?",
+            (msg.thread_id, sender, customer_id),
+        ).fetchall()
+        return rows[0][0] if len(rows) == 1 else None
+
+    def _resume_reply(self, msg: EmailMessage, case_id: str, customer_id: str, body: str) -> Optional[ProcessRecord]:
+        rows = self.store.get_goals(case_id)
+        goals = [ExtractedGoal(
+            goal_id=row["goal_id"], intent=IntentGroup(row["intent"]),
+            requested_action=row["requested_action"], entities=json.loads(row["entities"]),
+        ) for row in rows]
+        waits = [t for t in self.store.get_tasks(case_id)
+                 if t["state"] == "waiting" and t["wait_reason"] == "customer_info"
+                 and t["handler"] in ("hosting.site.check", "hosting.backup.select")]
+        if len(waits) != 1:
+            return None
+        wait = waits[0]
+        goal = next(g for g in goals if g.goal_id == wait["goal_id"])
+        if wait["handler"] == "hosting.site.check":
+            text = body
+            suggested = goal.entities.get("suggested_domain")
+            if suggested and body.strip().lower().rstrip(".!") in ("đúng", "đúng rồi", "vâng", "xác nhận"):
+                text = suggested
+            entities = extract_entities(text, self.store, customer_id)["tech_support"]
+            if not entities.keys() & {"instance_id", "unmatched_domains", "ambiguous_domains"}:
+                entities = {}
+            else:
+                entities["suggested_domain"] = entities.get("suggested_domain", "")
+                for key in ("unmatched_domains", "ambiguous_domains"):
+                    entities.setdefault(key, [])
+                if goal.entities.get("requested_operation") == "restore":
+                    entities["restore_domains"] = restore_selection(text).get("restore_domains", [])
+        else:
+            selection = restore_selection(body)
+            keys = ("backup_id", "backup_before", "backup_date", "backup_latest", "backup_before_last_restore")
+            entities = {key: selection.get(key, "") for key in keys}
+            entities["backup_selection_ambiguous"] = bool(selection.get("backup_selection_ambiguous"))
+            entities["backup_reference_invalid"] = not any(entities.values())
+        if entities:
+            goal.entities.update(entities)
+        review, _ = self._review_intents(goals, body, body)
+        deferred = self._routing_deferred(msg, [], review)
+        if deferred:
+            return deferred
+        hits = self._retrieve_for_goals(goals, body)
+        deferred = self._routing_deferred(msg, goals, review)
+        if deferred:
+            return deferred
+        if entities:
+            self.engine.resume_with_customer_info(case_id, goal.goal_id, entities)
+            self.engine.run_due(case_id)
+        intent_trace = self._intent_advisory(goals, body)
+        return self._respond_to_case(msg, case_id, goals, body, review, [], hits, intent_trace)
+
     def process_one(self, msg: EmailMessage) -> ProcessRecord:
         # 1) DEDUP idempotent
         existing = self.inbox.case_for(msg.msg_id)
+        if not existing:
+            stored = self.store.find_message_by_external(
+                self.engine.settings.email_backend, msg.sender.strip().lower(), msg.msg_id)
+            if stored:
+                link = self.store.connect().execute(
+                    "SELECT case_id FROM case_messages WHERE message_id=?", (stored["message_id"],)
+                ).fetchone()
+                existing = link[0] if link else None
         if existing == "__unknown__":
             # (16/11) email unknown_sender đã duoc 'da xu ly' -> skip an toan.
             return ProcessRecord(msg_id=msg.msg_id, case_id=None,
@@ -500,41 +622,35 @@ class MailProcessor:
                                 status="unknown_sender", grounded=False)
 
         # 2) resolve khách (không đoán)
+        self._retrieval_trace = []
         cust = self._resolve_customer(msg.sender)
         current_body = unquoted_body(msg.body)
+        if cust:
+            case_id = self._reply_case(msg, cust)
+            if case_id:
+                resumed = self._resume_reply(msg, case_id, cust, current_body)
+                if resumed:
+                    return resumed
         # Keep a verified, line-wrapped price question together for segmentation.
         if "\n" in current_body:
             price_evidence = explicit_price_inquiry(current_body)
             if price_evidence:
                 _, price_excerpt = price_evidence
                 current_body = current_body.replace(price_excerpt, " ".join(price_excerpt.split()), 1)
-        current_text = "\n".join(filter(None, (msg.subject, current_body)))
-        goals = None
-        if cust is None:
-            # (17/11) KHÁCH MỚI (email chưa có trong customers):
-            # - intent MUA/TƯ VẤN gói -> TỰ ĐĂNG KÝ tài khoản theo email
-            #   người gửi rồi xử lý đơn như khách thường (dịch vụ thật:
-            #   ai cũng có thể mua, không cần --register trước).
-            # - intent HỖ TRỢ KỸ THUẬT -> KHÔNG bịa instance của người
-            #   không tồn tại: trả email hướng dẫn (mua gói hoặc dùng
-            #   email đã đăng ký), vẫn tạo case + escalation để trace.
-            res_probe = classify_segments(current_text)
-            probe = [g for g in merge_goals(res_probe.segments, new_id)
-                     if g.intent.value != "unknown"]
-            if any(g.intent.value == "order_purchase" for g in probe):
-                cust = self._auto_register_customer(msg.sender)
-                goals, res = probe, res_probe
-            else:
-                return self._handle_new_customer_support(msg, probe)
-
-        # 3) P3: multi-intent (email -> N goal) + entity (tra DB, không bịa)
-        if goals is None:
-            res = classify_segments(current_text)
-            goals = merge_goals(res.segments, new_id)
-        goals = [g for g in goals if g.intent.value != "unknown"]
+        subject_signal = "" if msg.in_reply_to or re.match(r"^\s*re\s*:", msg.subject, re.I) else msg.subject
+        current_text = "\n".join(filter(None, (subject_signal, current_body)))
+        res = classify_segments(current_text)
+        goals = [goal for goal in merge_goals(res.segments, new_id)
+                 if goal.intent is not IntentGroup.UNKNOWN]
         review, quote_goal = self._review_intents(goals, current_text, current_body)
+        deferred = self._routing_deferred(msg, [], review)
+        if deferred:
+            return deferred
+        if cust is None and quote_goal is None and not any(
+                goal.intent is IntentGroup.ORDER_PURCHASE for goal in goals):
+            return self._handle_new_customer_support(msg, goals)
         check_goal = None
-        if not goals and quote_goal is None:
+        if cust is not None and not goals and quote_goal is None:
             check_goal = self._site_check_goal(current_text, cust, review)
         questions = [_INTENT_CLARIFICATIONS[name] for name in review["needs_confirmation"]]
         if not goals and quote_goal is None and check_goal is None:
@@ -581,81 +697,60 @@ class MailProcessor:
             return ProcessRecord(msg_id=msg.msg_id, case_id=case_id,
                                  status="no_goal", email=oot_email,
                                  outbox_id=outbox_id)
-        ent = extract_entities(current_body, self.store, cust, subject=msg.subject)
-        if "order_purchase" in review["extra_intents"] and "tech_support" in ent:
-            if quote_goal is not None:
-                quote_text = quote_goal.entities["source_texts"][0]
-                other_plans = mentioned_plan_ids(current_body.replace(quote_text, ""))
-                ent["tech_support"].pop("plan_id", None)
-                if other_plans:
-                    ent["tech_support"]["plan_id"] = other_plans[0]
-            elif is_inquiry(current_body):
-                ent["tech_support"].pop("plan_id", None)
-        attach_to_goals(goals, ent)
-        hosting_goals = [g for g in goals
-                         if g.intent in (IntentGroup.TECH_SUPPORT, IntentGroup.ORDER_PURCHASE)]
-        if len(hosting_goals) > 1:
-            for goal in hosting_goals:
-                if "plan_id" in goal.entities:
-                    plans = mentioned_plan_ids(" ".join(goal.entities["source_texts"]))
-                    goal.entities.pop("plan_id")
+        for goal in goals:
+            segment = "\n".join(goal.entities["source_texts"])
+            if goal.intent is IntentGroup.TECH_SUPPORT:
+                entities = extract_entities(segment, self.store, cust).get("tech_support", {})
+                if len(goals) == 1 and not any(k in entities for k in
+                                               ("instance_id", "unmatched_domains", "ambiguous_domains")):
+                    entities = extract_entities(current_body, self.store, cust,
+                                                subject=subject_signal).get("tech_support", {})
+                if quote_goal is not None:
+                    excerpt = quote_goal.entities["source_texts"][0]
+                    plans = mentioned_plan_ids(segment.replace(excerpt, ""))
+                    entities.pop("plan_id", None)
                     if plans:
-                        goal.entities["plan_id"] = plans[0]
+                        entities["plan_id"] = plans[0]
+                goal.entities.update(entities)
+                operation = goal.entities.get("requested_operation") or website_operation(segment)
+                if not operation and len(goals) == 1 and website_operation(current_body) == "site_check":
+                    operation = "site_check"
+                if operation:
+                    goal.entities["requested_operation"] = operation
+                if operation == "site_check":
+                    goal.requested_action = "site_check"
+                if goal.requested_action == "site_check" and entities.get("instance_id"):
+                    review["added_goals"].append({
+                        "goal_id": goal.goal_id, "intent": "tech_support", "action": "site_check",
+                        "instance_id": entities["instance_id"], "source": "rules",
+                    })
+                if operation == "restore":
+                    supplements = [s.text for s in res.segments if s.intent is IntentGroup.UNKNOWN]
+                    if sum(g.entities.get("requested_operation") == "restore" for g in goals) == 1:
+                        segment = "\n".join([segment, *supplements])
+                    goal.entities.update(restore_selection(segment))
+                if goal.entities.get("plan_id") and not operation:
+                    goal.conditions.append("diagnosis_is=QUOTA_EXCEEDED")
+            elif goal.intent is IntentGroup.ORDER_PURCHASE:
+                plans = mentioned_plan_ids(segment)
+                if plans and not catalog_inquiry(segment):
+                    goal.entities["plan_id"] = plans[0]
         if quote_goal is not None:
             goals.append(quote_goal)
         if check_goal is not None:
             goals.append(check_goal)
-        # (15/11 V2) Khách NÊU RÕ hành động trong email (khởi động lại /
-        # khôi phục dữ liệu) -> ghi requested_operation để template chọn đúng
-        # nhánh (restart không gate; restore = ghi đè chờ duyệt). Không nêu
-        # rõ -> giữ "support" (engine tự chẩn đoán + tự quyết, không tự restart).
-        low = current_body.lower()
-        # Phủ định tường minh: khách CẤM restart ("đừng khởi động lại...")
-        # -> KHÔNG gắn requested_operation=restart. Engine sẽ chỉ chẩn đoán
-        # (site.check), không sinh nhánh restart (an toàn, không mutation).
-        restart_forbidden = _explicit_restart_negated(current_body)
-        for g in goals:
-            if g.intent.value == "tech_support" and not g.entities.get("requested_operation"):
-                if "khôi phục" in low or "khophuc" in low or "restore" in low:
-                    g.entities["requested_operation"] = "restore"
-                elif "sao lưu" in low or "sao luu" in low or "backup" in low:
-                    g.entities["requested_operation"] = "backup"
-                elif (not restart_forbidden
-                      and ("khởi động" in low or "khoi dong" in low
-                           or "khoidong" in low or "restart" in low)):
-                    g.entities["requested_operation"] = "restart"
-                elif "đổi mật khẩu" in low or "doi mat khau" in low or "change password" in low:
-                    g.entities["requested_operation"] = "change_password"
-        # Chẩn đoán QUOTA chỉ là điều kiện cho nhánh nâng gói tự suy diễn.
-        # Nếu khách yêu cầu restart/restore/backup rõ ràng, không được gắn
-        # điều kiện quota làm skip hành động mà khách đã yêu cầu.
-        for g in goals:
-            if (g.intent.value == "tech_support" and g.entities.get("plan_id")
-                    and not g.entities.get("requested_operation")):
-                g.conditions.append("diagnosis_is=QUOTA_EXCEEDED")
-        for g in goals:
-            if g.intent.value != "tech_support":
-                continue
-            if not g.entities.get("requested_operation"):
-                if "khôi phục" in low or "khophuc" in low or "restore" in low:
-                    g.entities["requested_operation"] = "restore"
-                elif "sao lưu" in low or "sao luu" in low or "backup" in low:
-                    g.entities["requested_operation"] = "backup"
-                elif (not restart_forbidden
-                      and ("khởi động" in low or "khoi dong" in low
-                           or "khoidong" in low or "restart" in low)):
-                    g.entities["requested_operation"] = "restart"
-                elif "đổi mật khẩu" in low or "doi mat khau" in low or "change password" in low:
-                    g.entities["requested_operation"] = "change_password"
 
-        from .email_entities import restore_selection
-        for g in goals:
-            if g.entities.get("requested_operation") == "restore":
-                g.entities.update(restore_selection(current_body))
-
-        # 4) Retrieve SOP/rules context before orchestration. Retrieval never
-        # supplies customer facts; facts still come only from DB and receipts.
-        kb_hits = self._retrieve_for_goals(goals, current_body)
+        # 4) Rank compatible SOP evidence before handing goals to the Compiler.
+        kb_hits = self._retrieve_for_goals(goals, current_body, select_route=True)
+        deferred = self._routing_deferred(msg, goals, review)
+        if deferred:
+            return deferred
+        if cust is None:
+            cust = self._auto_register_customer(msg.sender)
+            for goal in goals:
+                if goal.intent is IntentGroup.TECH_SUPPORT:
+                    segment = "\n".join(goal.entities["source_texts"])
+                    goal.entities.update(extract_entities(segment, self.store, cust)["tech_support"])
         intent_trace = self._intent_advisory(goals, current_text)
 
         # 5) engine (compile + run due)
@@ -663,13 +758,17 @@ class MailProcessor:
         self.store.create_case(case_id, msg.sender, customer_id=cust)
         self.engine.compile_and_store(case_id, goals)
         self.engine.run_due(case_id)
+        return self._respond_to_case(msg, case_id, goals, current_body, review, questions, kb_hits, intent_trace)
+
+    def _respond_to_case(self, msg, case_id, goals, body, review, questions, kb_hits, intent_trace):
         view = self.store.build_case_view(case_id)
 
         # 6) P4: draft + deterministic grounding (fact pool từ receipts/DB).
         #    Arm LLM (DATN_DRAFT_MODE=llm + provider) là TUỲ CHỌN: lỗi/vi phạm
         #    grounding -> template tất định. Trace ghi actual draft arm + lý do.
-        combined_result = (view.processing_state is CaseState.COMPLETED
-                           and (len(goals) > 1 or bool(questions)))
+        combined_result = (view.processing_state is CaseState.PARTIAL or
+                           (view.processing_state is CaseState.COMPLETED
+                            and (len(goals) > 1 or bool(questions))))
         draft = plan_email_response(case_id, goals, view, view.business_results,
                                     self.skills, llm=self.draft_llm,
                                     draft_mode=self.draft_mode, clarification=questions,
@@ -700,8 +799,7 @@ class MailProcessor:
                     f"goal {g.goal_id} ngoài phạm vi hosting tự động",
                     trace_refs=[], goal_id=g.goal_id,
                     next_step="nhân viên định tuyến thủ công (hoá đơn, pháp lý, nhân sự...)")
-        if not view.tasks and view.processing_state is CaseState.REJECTED:
-            self.store.update_case(case_id, processing_state=view.processing_state)
+        self.store.update_case(case_id, processing_state=view.processing_state)
 
         # 5b) GHI DRAFT VÀO OUTBOX (mảnh 3/3 Gmail) - để OutboxDispatcher
         #      dispatch về sau. Dedup idempotent: UNIQUE(case,kind,hash) ->
@@ -709,7 +807,7 @@ class MailProcessor:
         outbox_id = new_id("out")
         revision = self.store.build_case_view(case_id).plan_revision
         ohash = OutboxDispatcher.outcome_hash(
-            case_id, revision, notification_kind, draft.email)
+            case_id, revision, notification_kind, draft.email + "\n" + msg.msg_id)
         # (19/11) Subject tra loi: "Re: <subject khach san that>" - khong lo
         # id case noi bo. Neu khach khong gui subject -> neu chung, van an.
         default_subject = "Tra loi yeu cau hoi cho"
@@ -723,7 +821,8 @@ class MailProcessor:
             self.persist_case_trace(case_id, draft_trace, key="result_draft")
 
         # 6) Jev decision arm (tùy bật; chỉ đối chiếu, không quyết định)
-        jev_rec = self._jev_record(current_text)
+        jev_rec = self._jev_record(body)
+        self._remember_message(msg, case_id, body)
         self._persist_trace(case_id, msg.msg_id, trace)
         self.persist_case_trace(case_id, trace)
 
@@ -741,7 +840,7 @@ class MailProcessor:
         'Re: [Khach hang] minhanh.vn su coc'). Chi loai dau, giu phan
         van an."""
         import re
-        return re.sub(r"^\s*(\[[^\]]*\]\s*)+", "", subject)
+        return re.sub(r"^\s*(?:(?:re\s*:|\[[^\]]*\])\s*)+", "", subject, flags=re.I)
 
     def _draft_oot_only(self) -> str:
         from .email_skills import draft_section, out_of_scope_facts

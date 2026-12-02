@@ -139,15 +139,16 @@ class OrchestrationEngine:
         cond = task.condition
         if cond.startswith("diagnosis_is="):
             expected = cond.split("=", 1)[1]
-            # Lấy kết quả chẩn đoán gần nhất trong case. ƯU TIÊN nhóm hosting
-            # (site.check) nếu goal nói về hosting, ngược lại lấy activation.diagnose.
+            # A case can contain different websites. Use only the diagnosis
+            # produced by a task for the same goal.
             case_id = task_case_id(self, task)
             row = conn.execute(
-                "SELECT outputs FROM action_receipts WHERE case_id = ?"
-                " AND action_type IN ('hosting.site.check','activation.diagnose')"
-                " AND status = 'succeeded'"
-                " ORDER BY created_at DESC LIMIT 1",
-                (case_id,),
+                "SELECT r.outputs FROM action_receipts r JOIN tasks t ON t.task_id = r.task_id"
+                " WHERE r.case_id = ? AND t.goal_id = ?"
+                " AND r.action_type IN ('hosting.site.check','activation.diagnose')"
+                " AND r.status = 'succeeded'"
+                " ORDER BY r.created_at DESC, r.rowid DESC LIMIT 1",
+                (case_id, task.goal_id),
             ).fetchone()
             if row is None:
                 return None  # chưa chẩn đoán -> chờ
@@ -200,8 +201,7 @@ class OrchestrationEngine:
         conn = self.store.connect()
         all_traces: List[Dict] = []
         for _ in range(max_passes):
-            open_states = (TaskState.PENDING.value, TaskState.READY.value,
-                           TaskState.RETRY_SCHEDULED.value)
+            open_states = (TaskState.PENDING.value, TaskState.READY.value)
             # Task đang WAITING có next_attempt_at đã tới hạn (vd hết cửa sổ
             # SLA restart) -> chạy lại để hậu điều kiện. Đây là cơ chế
             # "chờ có hẹn giờ", khác với retry (lỗi tạm thời).
@@ -210,7 +210,7 @@ class OrchestrationEngine:
             _now = now_iso or self.clock.now().isoformat()
             conn.execute(
                 "UPDATE tasks SET state='ready', next_attempt_at=NULL, version=version+1"
-                " WHERE state='running' AND handler='hosting.backup.restore'"
+                " WHERE state='running' AND handler IN ('hosting.backup.restore','hosting.service.restart')"
                 " AND next_attempt_at IS NOT NULL AND next_attempt_at<=?"
                 " AND (? IS NULL OR case_id=?)",
                 (_now, case_id, case_id),
@@ -232,7 +232,9 @@ class OrchestrationEngine:
                      if case_id is None
                      else [r for r in conn.execute(
                              "SELECT * FROM tasks WHERE case_id = ?", (case_id,)).fetchall()
-                           if r["state"] in open_states])
+                           if r["state"] in open_states or
+                           (r["state"] == "retry_scheduled" and r["next_attempt_at"]
+                            and r["next_attempt_at"] <= _now)])
             if not tasks:
                 break
             progress = False
@@ -257,7 +259,7 @@ class OrchestrationEngine:
         if not can_transition(task.state, TaskState.READY):
             return {"task_id": task.task_id, "skipped": f"state {task.state.value}"}
         recover_at = (self.clock.now() + timedelta(minutes=2)
-                      if task.handler == "hosting.backup.restore" else None)
+                      if task.handler in ("hosting.backup.restore", "hosting.service.restart") else None)
         if not self.store.claim_task(task, recover_at):
             return {"task_id": task.task_id, "skipped": "đã được worker khác xử lý"}
 
@@ -274,6 +276,7 @@ class OrchestrationEngine:
                 wait_detail="điều kiện không thỏa / phụ thuộc đã skip: "
                             + (task.condition or ""))
             self._sync_goal(case_id, task, conn, "skipped")
+            self._rearm_dependents(case_id, task.task_id, conn)
             self._log_event(case_id, "task.skipped", {"task_id": task.task_id,
                                                         "condition": task.condition})
             return {"task_id": task.task_id, "status": "skipped_condition"}
@@ -352,6 +355,7 @@ class OrchestrationEngine:
             actor=None, goal=goal, results=prior_results, now=now,
             hosting_svc=hosting_svc, backend=backend,
             approval_timeout_seconds=getattr(self.settings, "approval_timeout_seconds", 24 * 3600),
+            restart_probe_seconds=getattr(self.settings, "restart_probe_seconds", 0),
         )
 
     def _apply_outcome(self, case_id: str, task: WorkflowTask,
@@ -404,6 +408,7 @@ class OrchestrationEngine:
                 task.task_id, TaskState.SKIPPED,
                 wait_detail=outcome.wait_detail or "không tạo (nguyên tắc)")
             self._sync_goal(case_id, task, conn, "skipped")
+            self._rearm_dependents(case_id, task.task_id, conn)
             self._log_event(case_id, "action.skipped",
                             {"task_id": task.task_id, "detail": outcome.wait_detail})
             base.update(skipped=True)
@@ -483,19 +488,8 @@ class OrchestrationEngine:
         conn.execute("UPDATE goals SET state = ? WHERE goal_id = ?",
                      (new_state, task.goal_id))
         if open_tasks == 0:
-            rows = conn.execute(
-                "SELECT state FROM tasks WHERE case_id = ?", (case_id,)
-            ).fetchall()
-            states = {r["state"] for r in rows}
-            if "failed" in states:
-                case_state = "failed"
-            elif "rejected" in states:
-                case_state = "rejected"
-            elif states and states <= {"succeeded", "skipped"}:
-                case_state = "completed"
-            else:
-                case_state = "processing"
-            self.store.update_case(case_id, processing_state=case_state)
+            view = self.store.build_case_view(case_id)
+            self.store.update_case(case_id, processing_state=view.processing_state)
 
     # ------------------------------------------------------------- resume
     def resume_from_event(self, event: DomainEvent) -> Dict:

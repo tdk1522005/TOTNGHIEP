@@ -53,42 +53,87 @@ pre{max-height:150px;overflow:auto;background:#f7f9fc;padding:8px;border-radius:
 .case:hover{background:#f7faff}.case.active{border-color:#2f6fed;background:#f2f6ff}
 .case .top{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:13px}
 .credbox .case{cursor:default}
+
+:root{--ink:#142333;--muted:#526577;--line:#dde5eb;--paper:#f2f6f8;--nav:#122a3b;--accent:#006c64}
+body{font:15px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--nav);padding:22px max(24px,calc((100vw - 1500px)/2));align-items:center;gap:16px}
+header h1{font-size:25px;margin:0;line-height:1.15;font-weight:650}
+header a{color:#c2f7e9}
+main{grid-template-columns:minmax(310px,365px) minmax(0,1fr);gap:18px;padding:20px;max-width:1540px;align-items:start}
+.column{min-width:0}.card{border-color:var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:white}
+.card h2{font-size:16px;border-bottom:0;padding:0;margin:0 0 12px;color:var(--ink)}
+#casebox h2#ch{font-size:22px;overflow-wrap:anywhere;margin-bottom:8px}
+#cbody section{margin-top:19px}#cbody h3{font-size:15px;margin:0 0 8px}
+#casebox .case-summary{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#filters{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 12px}
+.filter{padding:5px 8px;color:var(--muted);background:#f4f8fa;border:1px solid var(--line);border-radius:6px;font-weight:600}
+.filter[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.filter .count{font-variant-numeric:tabular-nums;margin-left:3px}
+#cases{max-height:min(54vh,640px);overflow:auto;padding:0 3px 0 0}
+#cases .case{display:block;width:100%;text-align:left;background:white;color:var(--ink);padding:9px 10px;font-size:13px}
+#cases .case.active{background:#edf8f5;border-color:#389b8b;box-shadow:inset 3px 0 #168372}
+.case .top{align-items:start;gap:6px;flex-wrap:wrap}
+.case .top span:first-child{overflow-wrap:anywhere}
+.kv,.muted{color:var(--muted)}.tag{font-size:11px;max-width:100%;white-space:normal}
+.goal-box{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;background:#fbfdfe}
+.goal-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.goal-head strong{font-size:15px}.step{min-width:126px;max-width:260px}
+.goal-box .kv{margin-bottom:7px}.pipe{gap:6px;margin:7px 0 0}
+.approval{border:1px solid #ecd6a3;background:#fffbf0;border-radius:8px;margin-top:10px;padding:9px}
+.approval .row{margin-top:7px}.receipt-list{padding:0;margin:0;list-style:none}
+.receipt-list li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.receipt-list li:last-child{border:0}.receipt-list span{overflow-wrap:anywhere}
+details{border-radius:8px}pre{max-height:320px;white-space:pre-wrap;overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.small-action{padding:5px 8px}.secondary>summary{font-weight:650;cursor:pointer}
+#hosting .case{margin-bottom:7px}#hosting a{color:#006c64}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px}header{padding:16px}#cases{max-height:38vh}}
+
 </style>
 </head>
 <body>
+
 <header>
-  <b>Điều phối nhân viên — Dịch vụ Hosting</b>
-  <span>agent chạy song song · dữ liệu cập nhật 5s · <a href="#" onclick="refresh();return false" style="color:#9fc0ff">cập nhật ngay</a></span>
+  <h1>Điều phối dịch vụ hosting</h1>
+  <a href="#" onclick="refresh();return false">Cập nhật ngay</a>
 </header>
 <main>
-  <div>
-    <div class="card"><h2>Việc cần làm (human-in-the-loop)</h2><div id="todo"></div></div>
-    <div class="card"><h2>Khách bị chặn (chưa trả lời được)</h2><div id="blocked"></div></div>
-    <div class="card"><h2>Tên miền hosting (giả lập) · cập nhật 5s</h2><div id="hosting" class="empty">Đang tải…</div></div>
-    <div class="card"><h2>Sự kiện</h2><div id="log"></div></div>
-  </div>
-  <div id="detail">
-    <div class="card"><h2>Case (yêu cầu)</h2><div id="cases" class="empty">Đang tải…</div></div>
+  <aside class="column" aria-label="Danh sách công việc">
+    <div class="card">
+      <h2>Yêu cầu từ Gmail</h2>
+      <div id="filters" role="group" aria-label="Lọc theo trạng thái"></div>
+      <div id="cases" class="empty">Đang tải…</div>
+    </div>
+    <details class="card secondary"><summary>Việc cần nhân viên xử lý</summary><div id="todo"></div></details>
+    <details class="card secondary"><summary>Website trên localhost</summary><div id="hosting" class="empty">Đang tải…</div></details>
+    <details class="card secondary"><summary>Thư bị chặn</summary><div id="blocked"></div></details>
+  </aside>
+  <div id="detail" class="column">
     <div class="card" id="casebox" style="display:none"><h2 id="ch">—</h2><div id="cbody"></div></div>
-    <div class="card" id="credbox" style="display:none"><h2>Tài khoản quản trị (mật khẩu)</h2><div id="credbody"></div></div>
+    <div class="card empty" id="case-empty">Chọn một yêu cầu để xem quy trình điều phối.</div>
+    <div class="card" id="credbox" style="display:none"><h2>Tài khoản quản trị</h2><div id="credbody"></div></div>
+    <details class="card secondary"><summary>Nhật ký thao tác nhân viên</summary><div id="log"></div></details>
   </div>
 </main>
 <script>
-let sel=null;
+let sel=null, caseFilter='all', allCases=[], refreshing=false;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
 async function J(url,opt){const r=await fetch(url,opt);if(!r.ok)throw new Error((await r.text()).slice(0,300));return r.json()}
 function log(m){const d=$('log'),p=document.createElement('div');p.textContent=m;d.appendChild(p);d.scrollTop=d.scrollHeight}
-function stTag(s){const c={'completed':'ok','waiting':'wait','failed':'fail','rejected':'fail','partial':'wait','processing':'info','running':'info','in_progress':'wait'}[s]||'';return `<span class="tag ${c}">${esc(s)}</span>`}
+const CASE_STATES={processing:['Đang xử lý','info'],running:['Đang thực thi','info'],in_progress:['Đang xử lý','info'],waiting:['Đang chờ','wait'],completed:['Hoàn tất','ok'],partial:['Hoàn tất một phần','wait'],failed:['Xử lý thất bại','fail'],rejected:['Đã kết thúc','fail'],cancelled:['Đã hủy','fail'],approval:['Chờ nhân viên duyệt','wait'],customer_info:['Chờ khách bổ sung','wait'],payment:['Chờ thanh toán','wait'],forwarded:['Chuyển nhân viên','info']};
+function stTag(s){const [label,tone]=CASE_STATES[s]||[s,'info'];return '<span class="tag '+tone+'">'+esc(label)+'</span>'}
+
 function localTime(value){return value?new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—'}
 function approvalDetails(a){
   const t=a.context||{};
   const target=t.backup_id?`${t.domain||t.instance_id} · Bản ${t.backup_id}${t.content_version?' · '+t.content_version:''} · ${localTime(t.backup_created_at)} · `:'';
   return `<div class="kv">${esc(target+'Kế hoạch '+a.plan_revision+' · Hạn '+localTime(a.expires_at))}</div>`;
 }
-const WAIT_VI={payment:'chờ THANH TOÁN',approval:'chờ NHÂN VIÊN DUYỆT',customer_info:'chờ THÔNG TIN KHÁCH',dependency:'chờ SLA / phụ thuộc'};
+const WAIT_VI={payment:'chờ THANH TOÁN',approval:'chờ NHÂN VIÊN DUYỆT',customer_info:'chờ THÔNG TIN KHÁCH',dependency:'Chờ tác vụ liên quan'};
 function waitPill(w){const t=WAIT_VI[w.wait_reason]||('chờ '+(w.wait_reason||''));
   return `<span class="wait-pill">⏸ ${esc(t)}${w.detail?` — ${esc(w.detail.split(',')[0].slice(0,50))}`:''}</span>`}
+const HANDLERS={'hosting.site.check':'Kiểm tra website','hosting.service.restart':'Khởi động lại','hosting.backup.take':'Sao lưu dữ liệu','hosting.backup.select':'Chọn bản sao cần khôi phục','hosting.backup.restore':'Khôi phục (cần duyệt)','hosting.order.create':'Tạo đơn mua/nâng gói','hosting.site.issue':'Cấp website','hosting.plan.lookup':'Tra giá gói','hosting.postcondition.verify':'Kiểm chứng hậu điều kiện','hosting.account.change_password':'Đổi mật khẩu','hosting.account.verify':'Kiểm tra tài khoản'};
 function pipeline(d){
   const raw=[...d.tasks];
   if(!raw.length)return '<div class="empty">Chưa có task</div>';
@@ -100,10 +145,10 @@ function pipeline(d){
     if(!ready.length){ ts.push(...raw.filter(t=>left.has(t.task_id))); break; }
     ready.forEach(t=>{ts.push(t);left.delete(t.task_id);});
   }
-  const H_VI={'hosting.site.check':'Kiểm tra website','hosting.service.restart':'Khởi động lại (chờ SLA)','hosting.backup.take':'Sao lưu dữ liệu','hosting.backup.select':'Chọn bản sao cần khôi phục','hosting.backup.restore':'Khôi phục (cần duyệt)','hosting.order.create':'Tạo đơn mua/nâng gói','hosting.site.issue':'Cấp website','hosting.plan.lookup':'Tra giá gói','hosting.postcondition.verify':'Kiểm chứng hậu điều kiện','hosting.account.change_password':'Đổi mật khẩu','hosting.account.verify':'Kiểm tra tài khoản'};
+
   let h='<div class="pipe">';
   ts.forEach((t,i)=>{
-    const name=H_VI[t.handler]||t.handler;
+    const name=HANDLERS[t.handler]||t.handler;
     h+=`<div class="step ${t.state}"><div class="h">${i+1}. ${esc(name)}</div>
         <div class="st ${t.state}">${esc(t.state==='succeeded'?'✓ hoàn tất':t.state==='waiting'?'⏸ đang chờ':t.state==='failed'?'✗ thất bại':t.state==='rejected'?'✗ từ chối':t.state==='skipped'?'⤼ bỏ qua':t.state)}</div>
         ${t.wait_reason?`<div class="wd">${esc(t.wait_detail||WAIT_VI[t.wait_reason]||t.wait_reason)}</div>`:''}</div>`;
@@ -118,16 +163,49 @@ function outboxThread(d,openSections){
   if(!d.outbox||!d.outbox.length)return '<div class="empty">Chưa gửi email nào</div>';
   return d.outbox.map(o=>{
     const cls=o.status==='sent'?'sent':o.status==='blocked'?'blocked':o.status==='pending'?'pending':'skipped';
-    const lbl={'sent':'ĐÃ GỬI','blocked':'CHẶN (khách chưa trong allowlist)','pending':'CHỜ GỬI','skipped-dup':'BỎ (trùng)'}[o.status]||o.status;
+    const lbl={sent:'Đã gửi','sent-sim':'Đã gửi mô phỏng',failed:'Gửi thất bại',blocked:'Bị chặn',pending:'Chờ gửi','skipped-dup':'Bỏ qua thư trùng'}[o.status]||o.status;
     return `<div class="mail ${cls}"><div class="row" style="justify-content:space-between"><span class="subj">${esc(o.subject||'(không subject)')}</span><span class="tag ${o.status==='sent'?'ok':o.status==='blocked'?'fail':'wait'}">${lbl}</span></div>
       <div class="muted">→ ${esc(o.recipient||'-')} · ${esc(o.notification_kind)}</div>
       ${caseDisclosure('mail-'+o.outbox_id,'Nội dung email',`<div class="body">${esc(o.body||'')}</div>`,openSections)}</div>`;
   }).join('');
 }
-function goalLabel(goal,detailed=false){
-  if(goal.intent==='out_of_scope')return 'Ngoài phạm vi';
-  if(detailed&&goal.requested_action)return `${goal.intent}→${goal.requested_action}`;
-  return goal.requested_action||goal.intent;
+
+const GOAL_ACTIONS={site_check:'Kiểm tra website',restart:'Khởi động lại',restore:'Khôi phục dữ liệu',backup:'Sao lưu dữ liệu',support:'Hỗ trợ website',inquiry:'Tra giá hosting',out_of_scope:'Ngoài phạm vi tự động',change_password:'Đổi mật khẩu'};
+function goalLabel(goal) {
+  if(goal.intent==='out_of_scope')return GOAL_ACTIONS.out_of_scope;
+  const entities=typeof goal.entities==='string'?JSON.parse(goal.entities||'{}'):(goal.entities||{});
+  const name=entities.requested_operation||goal.requested_action||goal.intent;
+  return GOAL_ACTIONS[name]||name;
+}
+const GOAL_OUTCOMES={succeeded:['Đã xử lý','ok'],partial:['Một phần','wait'],in_progress:['Đang xử lý','info'],pending:['Chờ xử lý','wait'],rejected:['Chuyển nhân viên','info'],failed:['Xử lý thất bại','fail'],skipped:['Bỏ qua','info']};
+function displayReceipt(r){
+  const o=r.outputs||{};
+  const status=o.live_check?.http_status;
+  const price=o.plan?.price_vnd;
+  const parts=[o.domain||o.instance_id,Number.isFinite(status)?(status===0?'Mất kết nối':'HTTP '+status):null,o.content_version,o.backup_id,
+               o.verdict==='SUCCESS'?'Hậu kiểm đạt':o.verdict,
+               Number.isFinite(price)?Number(price).toLocaleString('vi')+' ₫/tháng':null,
+               o.catalog?.length?o.catalog.length+' gói':null,o.backup_notice,
+               o.restarted_at?'Đã gửi lệnh':o.settled_at?'Đã hậu kiểm':null].filter(Boolean);
+  return '<li><strong>'+esc(HANDLERS[r.action_type]||r.action_type)+'</strong><span class="muted">'+esc(parts.join(' · ')||r.status)+'</span></li>';
+}
+function goalBox(d,g){
+  const outcome=(d.goal_outcomes||[]).find(o=>o.goal_id===g.goal_id);
+  const tasks=(d.tasks||[]).filter(t=>t.goal_id===g.goal_id);
+  const waiting=tasks.find(t=>t.state==='waiting'&&['customer_info','approval','payment'].includes(t.wait_reason))
+             ||tasks.find(t=>t.state==='waiting'&&t.next_attempt_at);
+  let [label,tone]=GOAL_OUTCOMES[outcome?.status]||GOAL_OUTCOMES.pending;
+  if(waiting){label=WAIT_VI[waiting.wait_reason]||label;tone='wait';}
+  const rec=(d.receipts||[]).find(r=>r.goal_id===g.goal_id&&r.outputs?.instance);
+  const entities=JSON.parse(g.entities||'{}');
+  const target=rec?.outputs?.instance?.domain||entities.restore_domains?.[0]||entities.unmatched_domains?.[0]||'';
+  const escItem=(d.escalations||[]).find(x=>x.goal_id===g.goal_id);
+  const approval=(d.approvals||[]).filter(a=>a.actionable&&tasks.some(t=>t.task_id===a.task_id));
+  const ap=approval.map(a=>'<div class="approval"><strong>Phiếu duyệt khôi phục</strong>'+approvalDetails(a)+'<div class="row"><button class="yes" onclick="decide(\''+esc(a.approval_id)+'\',\'approve\')">Duyệt</button><button class="no" onclick="decide(\''+esc(a.approval_id)+'\',\'reject\')">Từ chối</button></div></div>').join('');
+  return '<div class="goal-box"><div class="goal-head"><strong>'+esc(goalLabel(g))+(target?' · '+esc(target):'')+'</strong><span class="tag '+tone+'">'+esc(label)+'</span></div>'
+    +(waiting?.wait_detail?'<div class="kv">'+esc(waiting.wait_detail)+'</div>':'')
+    +(escItem?'<div class="kv">Phiếu '+esc(escItem.reason_code)+' đang mở</div>':'')
+    +(tasks.length?pipeline({tasks}):'')+ap+'</div>';
 }
 async function openCase(id){
   sel=id;
@@ -140,35 +218,18 @@ async function openCase(id){
     ?new Set(Array.from(body.querySelectorAll('details[data-disclosure][open]'),section=>section.dataset.disclosure))
     :new Set();
   $('casebox').style.display='block';
-  const goals=(d.goals||[]).map(g=>goalLabel(g,true)).join(', ')||'—';
-  $('ch').textContent=`${d.case.sender} · ${id}`;
-  let h=`<div class="kv">Trạng thái: ${stTag(d.view)} · khách <span class="mono">${esc(d.case.customer_id)}</span> · ý định: <span class="tag info">${esc(goals)}</span></div>`;
-  h+=`<h2 style="margin-top:12px">Quy trình điều phối (pipeline)</h2>${pipeline(d)}`;
-  const wa=(d.view_waits||d.waits||[]);
-  if(d.view!=='completed'&&d.view!=='failed'&&d.view!=='rejected'){
-    const wts=(d.tasks||[]).filter(t=>t.state==='waiting');
-    h+=`<h2 style="margin-top:12px">Đang chờ</h2><div class="waits">${wts.map(t=>waitPill({wait_reason:t.wait_reason,detail:t.wait_detail})).join('')||'<span class="muted">—</span>'}</div>`;
-  }
-  // approvals + payment cho case này
-  const ap=(d.approvals||[]).filter(a=>a.actionable);
-  if(ap.length){h+=`<h2 style="margin-top:12px">Cần duyệt (case này)</h2>`+ap.map(a=>`<div class="row" style="margin:6px 0"><span class="mono">${esc(a.action||a.approval_id.slice(0,16))}</span><span class="tag wait">chờ duyệt</span><button class="yes" style="padding:4px 10px" onclick="decide('${a.approval_id}','approve')">DUYỆT</button><button class="no" style="padding:4px 10px" onclick="decide('${a.approval_id}','reject')">TỪ CHỐI</button></div>${approvalDetails(a)}`).join('');}
-  h+=`<h2 style="margin-top:12px">Email gửi khách (thread)</h2>${outboxThread(d,openSections)}`;
-  // Gom 2 receipts hosting.service.restart (request -> settlement SLA)
-  // thanh 1 dong, khong hien thi nhu 2 buoc rieng.
-  const rr=(d.receipts||[]).map(r=>({act:r.action_type,st:r.status,o:r.outputs}));
-  const rg=[];
-  rr.forEach(x=>{
-    const p=rg[rg.length-1];
-    if(p&&p.act==='hosting.service.restart'&&x.act==='hosting.service.restart'){
-      p.st=(x.st==='succeeded'?'succeeded':(p.st==='succeeded'?x.st:p.st));
-      p.o=Object.assign({},p.o,x.o);
-      p.o._restart_phases='request -> settlement (SLA '+((x.o&&x.o.sla_minutes)||5)+'p)';
-    } else rg.push(x);
-  });
-  h+=`<h2 style="margin-top:12px">Bằng chứng (receipts — fact đã kiểm chứng)</h2>`;
-  h+=rg.length
-    ?caseDisclosure('receipts',`Xem ${rg.length} biên nhận`,`<pre>${esc(JSON.stringify(rg,null,1))}</pre>`,openSections)
-    :'<div class="empty">Chưa có biên nhận cho ca này</div>';
+  $('case-empty').hidden=true;
+  $('ch').textContent=d.case.sender||id;
+  const reasons=(d.tasks||[]).filter(t=>t.state==='waiting').map(t=>t.wait_reason).join(',');
+  let h='<div class="case-summary">'+stTag(caseStatus({processing_state:d.view,wait_reasons:reasons,goals:d.goals}))
+    +'<span class="mono">'+esc(id)+'</span><span class="muted">'+esc(localTime(d.case.created_at))+'</span></div>';
+  h+='<section><h3>Mục tiêu và quy trình</h3>'+((d.goals||[]).map(g=>goalBox(d,g)).join('')||'<div class="empty">Chưa có mục tiêu</div>')+'</section>';
+  const receipts=d.receipts||[];
+  h+='<section><h3>Bằng chứng</h3>'+(receipts.length?
+       '<ul class="receipt-list">'+receipts.map(displayReceipt).join('')+'</ul>'
+        +caseDisclosure('receipts','Xem biên nhận chi tiết','<pre>'+esc(JSON.stringify(receipts.map(r=>({act:r.action_type,st:r.status,o:r.outputs})),null,2))+'</pre>',openSections)
+        :'<div class="muted">Chưa có biên nhận</div>')+'</section>';
+  h+='<section><h3>Thư gửi khách</h3>'+outboxThread(d,openSections)+'</section>';
   body.innerHTML=h;
   body.dataset.caseId=id;
   const creds=(await J('/api/credentials')).credentials.filter(c=>!d.case.customer_id||c.customer_id===d.case.customer_id||c.email===d.case.sender);
@@ -176,28 +237,51 @@ async function openCase(id){
   $('credbox').style.display=creds.length?'block':'none';
   $('credbody').innerHTML=creds.map(c=>`<div class="case"><div class="row" style="justify-content:space-between"><span class="mono">${esc(c.credential_id)} · ${esc(c.email)}</span><span class="tag ok">đổi ${c.change_count} lần</span></div><div class="row" style="margin-top:6px"><button class="no" style="padding:4px 10px" onclick="rotateCred('${esc(c.credential_id)}')">RESET MẬT KHẨU (gửi khách)</button></div></div>`).join('')||'';
 }
-function caseRow(x,showWait){
-  const wait=showWait&&x.n_waiting?`⏸ chờ ${esc(x.waiting_on||'')}`:x.processing_state==='completed'?'✓ hoàn tất':x.done?'đã kết thúc':'đang theo dõi';
-  return `<div class="case ${x.case_id===sel?'active':''}" data-id="${x.case_id}" onclick="openCase('${x.case_id}')">
-    <div class="top"><span>${esc(x.sender)}</span>${stTag(x.processing_state)}</div>
-    <div class="kv">${esc(localTime(x.created_at))} · ${x.n_tasks} task · ${wait}${x.goals?.length?' · '+x.goals.map(g=>esc(goalLabel(g))).join(', '):''}</div>
-    </div>`;
+function caseStatus(x){
+  const waits=(x.wait_reasons||'').split(',');
+  if(waits.includes('approval'))return 'approval';
+  if(waits.includes('customer_info'))return 'customer_info';
+  if(waits.includes('payment'))return 'payment';
+  if(x.processing_state==='rejected'&&x.goals?.some(g=>g.intent==='out_of_scope'))return 'forwarded';
+  return x.processing_state;
+}
+const FILTERS=[['all','Tất cả'],['working','Đang xử lý'],['customer_info','Chờ khách'],
+               ['approval','Chờ duyệt'],['partial','Một phần'],['completed','Hoàn tất'],
+               ['forwarded','Chuyển nhân viên'],['other','Khác']];
+function matches(x,filter){
+  const status=caseStatus(x);
+  if(filter==='all')return true;
+  if(filter==='working')return ['processing','running','in_progress','waiting'].includes(status);
+  if(filter==='other')return ['failed','rejected','cancelled','payment'].includes(status);
+  return status===filter;
+}
+function caseRow(x){
+  const subject=(x.subject||'').trim();
+  const label=subject||x.goals?.map(g=>goalLabel(g)).join(' · ')||'Yêu cầu hỗ trợ';
+  return '<button type="button" class="case '+(x.case_id===sel?'active':'')+'" data-id="'+esc(x.case_id)+'" onclick="openCase(this.dataset.id)">'
+    +'<span class="top"><span>'+esc(label)+'</span>'+stTag(caseStatus(x))+'</span>'
+    +'<span class="kv">'+esc(x.sender)+' · '+esc(localTime(x.created_at))+'</span></button>';
+}
+function renderCases(){
+  $('filters').innerHTML=FILTERS.map(([key,name])=>'<button type="button" class="filter" data-filter="'+key
+    +'" aria-pressed="'+(key===caseFilter)+'" onclick="caseFilter=this.dataset.filter;renderCases()">'+name
+    +' <span class="count">'+allCases.filter(x=>matches(x,key)).length+'</span></button>').join('');
+  $('cases').classList.remove('empty');
+  $('cases').innerHTML=allCases.filter(x=>matches(x,caseFilter)).map(caseRow).join('')
+    ||'<div class="empty">Chưa có yêu cầu trong nhóm này</div>';
 }
 async function refresh(){
-  const all=(await J('/api/cases')).cases;
-  // (27/11) TOA case HOAN TAT rieng (nhan vien de nhap dung): case chua co
-  // task (OOT / khach moi) hoac khong con task mo = da ket thuc.
-  const active=all.filter(x=>!x.done), done=all.filter(x=>x.done);
-  $('cases').innerHTML=
-    `<div class="kv" style="margin-bottom:6px"><b>Đang xử lý</b> (${active.length})</div>`
-    +(active.map(x=>caseRow(x,true)).join('')||'<div class="empty">Không có case đang chạy</div>')
-    +`<div class="kv" style="margin:10px 0 6px"><b>Đã kết thúc</b> (${done.length})</div>`
-    +(done.map(x=>caseRow(x,false)).join('')||'<div class="empty">Chưa có case hoàn tất — gửi email cho agent</div>');
-  if(sel)openCase(sel);
+  if(refreshing)return;
+  refreshing=true;
+  try{
+  const [cases,approvals,orders,dash,hosting]=await Promise.all(
+    ['/api/cases','/api/approvals','/api/orders','/api/dashboard','/api/instances'].map(url=>J(url)));
+  allCases=cases.cases;
+  renderCases();
+  if(sel)await openCase(sel);
   // todo
-  const ap=(await J('/api/approvals')).pending;
-  const ords=(await J('/api/orders')).orders;
-  const dash=(await J('/api/dashboard'));
+  const ap=approvals.pending;
+  const ords=orders.orders;
   $('todo').innerHTML=
     (ap.length?`<div class="kv"><b>${ap.length}</b> approval chờ:</div>`:'')
     + ap.map(a=>`<div class="row" style="margin:6px 0"><span class="mono" style="width:auto">${esc((a.action||'').slice(0,22))||a.approval_id.slice(0,14)}</span><span class="muted">${esc(a.sender)}</span><button class="yes" style="padding:4px 10px" onclick="decide('${a.approval_id}','approve')">✓</button><button class="no" style="padding:4px 10px" onclick="decide('${a.approval_id}','reject')">✗</button></div>${approvalDetails(a)}`).join('')
@@ -205,9 +289,10 @@ async function refresh(){
     + ords.map(o=>`<div class="row" style="margin:6px 0"><span class="mono" style="width:auto">${o.order_id.slice(0,16)} · ${Number(o.amount_vnd).toLocaleString('vi')}₫</span><span class="muted">${esc(o.email)}</span><input id="ref-${esc(o.order_id)}" placeholder="mã CK" style="width:110px"><button class="yes" style="padding:4px 10px" onclick="pay('${esc(o.order_id)}')">✓</button></div>`).join('')
     || '<div class="empty">Không có việc chờ</div>';
   $('blocked').innerHTML=(dash.blocked_emails&&dash.blocked_emails.length)?dash.blocked_emails.map(b=>`<div class="mail blocked"><div class="row" style="justify-content:space-between"><span class="subj">${esc(b.recipient||b.sender||'-')}</span><span class="tag fail">CHẶN</span></div><div class="muted">${esc(b.last_error||'chưa trong allowlist')}</div><div class="row" style="margin-top:5px"><button class="gray" style="padding:3px 9px" onclick="showBlocked('${b.outbox_id}')">xem nội dung</button></div><div class="body" id="bb-${b.outbox_id}" style="display:none"></div></div>`).join('')+`<div class="muted" style="margin-top:6px">Mở khóa: thêm khách vào allowlist <span class="mono">.env DATN_EMAIL_TEST_RECIPIENTS</span> (hoặc Utilisateurs test của Gmail) rồi chạy lại agent.</div>`:'<div class="empty">Không có email bị chặn</div>';
-  const inst=(await J('/api/instances')).instances||[];
+  const inst=hosting.instances||[];
   const statusVi={active:'ĐANG HOẠT ĐỘNG',down:'ĐANG DOWN',restarting:'ĐANG KHỞI ĐỘNG',maintenance:'BẢO TRÌ'};
   $('hosting').innerHTML=inst.length?inst.map(i=>`<div class="case" style="cursor:default"><div class="top"><span><span class="mono">${esc(i.domain)}</span></span><span class="tag ${i.status==='active'?'ok':i.status==='down'?'fail':'wait'}">${esc(statusVi[i.status]||i.status)}</span></div><div class="kv">${esc(i.instance_id)} · gói ${esc(i.plan_id||'-')} · quota ${esc(i.quota_used_pct)}% · uptime 90 ngày ${esc(i.uptime_90d_pct)}%<br>khách: ${esc(i.customer_email||'-')}<br><a href="${esc(i.frontend_url)}" target="_blank" rel="noopener" style="color:#2a63c7;font-size:12px">Mở frontend: ${esc(i.frontend_url)}</a></div></div>`).join(''):'<div class="empty">Chưa có instance hosting</div>';
+  } catch(e){log('Lỗi cập nhật '+e.message)} finally {refreshing=false}
 }
 async function showBlocked(id){
   const b=await J('/api/blocked_emails/'+id);

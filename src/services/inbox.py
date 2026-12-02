@@ -23,6 +23,7 @@ class EmailMessage:
     received_at: str = ""       # ISO 8601
     in_reply_to: Optional[str] = None
     attachments: List[str] = field(default_factory=list)
+    thread_id: Optional[str] = None
 
     def text(self) -> str:
         """Văn bản đầy đủ để layer understanding đọc (subject + body)."""

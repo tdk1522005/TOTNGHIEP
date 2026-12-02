@@ -55,6 +55,7 @@ _GMAIL_QWEN_MODEL = "qwen2.5:3b"
 _GMAIL_MODELS = {
     "jev_enabled": True,
     "jev_multi_enabled": True,
+    "require_jev_routing": True,
     "reranker_mode": "jev",
     "llm_provider": "ollama",
     "llm_model": _GMAIL_QWEN_MODEL,
@@ -66,6 +67,8 @@ def _check_gmail_models(settings: Settings) -> None:
     """Check local model prerequisites before opening the DB or polling Gmail."""
     if not (settings.jev_api_key or "").strip():
         raise RuntimeError("Thieu TYPESAFE_API_KEY hoac DATN_JEV_API_KEY.")
+    if not (settings.kb_dir / "index.json").is_file():
+        raise RuntimeError("Thieu chi muc kho tri thuc index.json.")
     try:
         from typesafe_sdk import Choice, Noul, Score, TypeSafeClient
     except ImportError as exc:
@@ -134,10 +137,12 @@ class OrchestrationAgent:
             " WHERE c.processing_state IN ('processing','running','waiting')"
             " AND EXISTS (SELECT 1 FROM tasks t WHERE t.case_id = c.case_id"
             " AND t.state IN ('pending','ready','running','waiting',"
-            " 'retry_scheduled'))").fetchall()
+            " 'retry_scheduled')) OR EXISTS (SELECT 1 FROM outbox o WHERE o.case_id=c.case_id"
+            " AND o.status IN ('pending','failed'))").fetchall()
         self._seen_cases: set = {r["case_id"] for r in open_rows}
         # Message IDs đã xem trong process; outbox.inbound_msg_id là lớp bền vững.
         self._ingested: set = set()
+        self._model_retry_at: dict[str, float] = {}
 
     def _is_already_ingested(self, m) -> bool:
         """Dedup BEN VUNG qua outbox.inbound_msg_id (1 email = 1 luong).
@@ -170,10 +175,18 @@ class OrchestrationAgent:
                   file=sys.stderr)
             unread = []
         for m in unread:
-            if self._is_already_ingested(m):
+            if (self._model_retry_at.get(m.msg_id, 0) > time.monotonic()
+                    or self._is_already_ingested(m)):
                 out["skipped"] += 1
                 continue
+            print(f"  [inbox] da doc thu tu {m.sender}, dang phan tich", flush=True)
             rec = self.mp.process_one(m)
+            if rec.status == "model_deferred":
+                self._model_retry_at[m.msg_id] = time.monotonic() + self.settings.retry_delay_seconds
+                print(f"  [ingest] chờ thử lại: {rec.retrieval_trace['failed_component']}",
+                      file=sys.stderr, flush=True)
+                continue
+            self._model_retry_at.pop(m.msg_id, None)
             out["ingested"] += 1
             # (case_id: inbox.case_for; unknown_sender khong co case)
             cid = rec.case_id or self.inbox.case_for(m.msg_id)
@@ -270,9 +283,7 @@ class OrchestrationAgent:
             revision = view.plan_revision or 1
             ohash = OutboxDispatcher.outcome_hash(
                 cid, revision, "result", draft.email)
-            # (19/11) Subject result: KHONG lo id case noi bo (case_id la
-            # thu noi bo he thong). Neu chung theo noi dung: ket qua xu ly
-            # yeu cau da gui (khach nhan duoc 2 mail: Re: ... + Ket qua...).
+            # Keep internal case IDs out of the result subject.
             subject = ("Ket qua xu ly: yeu cau duoc dieu phoi hoan tat"
                        if view.processing_state.value == "completed"
                        else "Cap nhat xu ly yeu cau hosting")
@@ -284,11 +295,26 @@ class OrchestrationAgent:
             with self.store.transaction() as write_conn:
                 if write_conn.execute(result_query, (cid,)).fetchone():
                     continue
-                added = self.store.enqueue_outbox(
+                # A fast task can finish before this tick dispatches the acknowledgement.
+                # Preserve pending questions, which are specific to the inbound message.
+                pending = write_conn.execute(
+                    "SELECT o.outbox_id FROM outbox o JOIN processing_traces t"
+                    " ON t.case_id=o.case_id AND t.inbound_msg_id=o.inbound_msg_id"
+                    " WHERE o.case_id=? AND o.recipient=? AND o.notification_kind='reply'"
+                    " AND o.status='pending' AND o.attempts=0 AND o.last_error IS NULL"
+                    " AND COALESCE(json_array_length(t.trace_json,"
+                    " '$.intent_multi.needs_confirmation'), 0)=0",
+                    (cid, recipient),
+                ).fetchall()
+                promoted = len(pending) == 1 and self.store.promote_pending_reply(
+                    pending[0]["outbox_id"], subject, draft.email, ohash)
+                added = promoted or self.store.enqueue_outbox(
                     new_id("out"), cid, recipient, subject, draft.email,
                     "result", ohash, inbound_msg_id=None)
                 if added:
                     draft_trace = self.mp.draft_arm_trace(draft)
+                    if promoted:
+                        draft_trace["replaced_pending_reply"] = True
                     self.mp.persist_case_trace(cid, draft_trace, key="result_draft")
                     if self.settings.email_backend == "gmail":
                         self._save_model_check(cid, "result", _gmail_model_check(draft_trace))

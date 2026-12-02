@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from src.business.vps_backend import LocalWebHostingBackend
 from src.clock import Clock
 from src.config import Settings
 from src.runtime import agent as agent_module
@@ -35,7 +36,7 @@ def test_gmail_cli_enforces_required_models_despite_old_environment(monkeypatch,
     assert agent_module.main(["--mode", "gmail", "--check-models", "--db", str(db)]) == 0
 
     settings, = checked
-    assert settings.jev_enabled and settings.jev_multi_enabled
+    assert settings.jev_enabled and settings.jev_multi_enabled and settings.require_jev_routing
     assert settings.reranker_mode == "jev"
     assert (settings.llm_provider, settings.llm_model, settings.draft_mode) == (
         "ollama", "qwen2.5:3b", "llm")
@@ -195,6 +196,9 @@ def test_agent_closed_loop_restart_result_email(tmp_path, mixed_request):
     agent.clock.advance(6 * 60)
     out2 = agent.tick()
     assert out2["traces"] >= 1 and out2["results"] == 1
+    expected_state = "partial" if mixed_request else "completed"
+    assert agent.store.get_case(cid)["processing_state"] == expected_state
+    assert agent.store.build_case_view(cid).processing_state.value == expected_state
 
     rows = agent.store.get_outbox(cid)
     results = [r for r in rows if r["notification_kind"] == "result"]
@@ -218,6 +222,81 @@ def test_agent_closed_loop_restart_result_email(tmp_path, mixed_request):
     rows = agent.store.get_outbox(cid)
     assert sum(1 for r in rows if r["notification_kind"] == "result") == 1
     agent.stop()
+
+
+def test_agent_sends_only_result_when_restart_finishes_before_dispatch(tmp_path, monkeypatch):
+    settings = _env(tmp_path, register=["minh@example.vn:fast-restart.vn:down"])
+    msg = EmailMessage(
+        "fast-restart", "minh@example.vn",
+        "Website fast-restart.vn đang không chạy, vui lòng khởi động lại."
+        " Ngoài ra cho tôi hỏi giá gói Hosting VPS."
+        " Tiện thể gửi lại hóa đơn VAT đã phát hành.",
+    )
+    inbox = MockInbox([msg])
+    agent = OrchestrationAgent(settings, inbox, skills_dir=Path("data/skills"))
+    process_one = agent.mp.process_one
+
+    def process_and_finish_before_dispatch(message):
+        record = process_one(message)
+        assert record.state == "waiting"
+        agent.clock.advance(6 * 60)
+        return record
+
+    monkeypatch.setattr(agent.mp, "process_one", process_and_finish_before_dispatch)
+    try:
+        tick = agent.tick()
+        assert tick["results"] == tick["sent"] == 1
+        case_id = inbox.case_for(msg.msg_id)
+        result, = agent.store.get_outbox(case_id)
+        assert result["notification_kind"] == "result"
+        assert result["inbound_msg_id"] == msg.msg_id
+        assert result["status"] == "sent-sim"
+        assert "đang hoạt động bình thường" in result["body"]
+        assert "Hosting VPS (3,500,000 đồng/tháng)" in result["body"]
+        assert "Yêu cầu về hóa đơn VAT" in result["body"]
+        assert agent.store.get_case(case_id)["processing_state"] == "partial"
+        assert agent.tick()["sent"] == 0
+    finally:
+        agent.stop()
+
+
+@pytest.mark.parametrize("http_status", [200, 503])
+def test_restart_cooldown_result_reports_observed_website_status(tmp_path, monkeypatch, http_status):
+    settings = _env(tmp_path, register=["minh@example.vn:cooldown.vn:active"])
+    settings.vps_backend = "localweb"
+    monkeypatch.setattr(LocalWebHostingBackend, "check_live", lambda *_: {
+        "live": http_status == 200, "http_status": http_status,
+    })
+    msg = EmailMessage(
+        "restart-cooldown", "minh@example.vn",
+        "Website cooldown.vn cần được khởi động lại, vui lòng hỗ trợ.\r\n"
+        "Ngoài ra cho tôi hỏi giá gói Hosting VPS.\r\n"
+        "Tiện thể, vui lòng gửi lại hóa đơn VAT đã phát hành.",
+    )
+    inbox = MockInbox([msg])
+    agent = OrchestrationAgent(settings, inbox, skills_dir=Path("data/skills"))
+    try:
+        agent.store.connect().execute(
+            "UPDATE site_instances SET last_restart_at=? WHERE domain=?",
+            (agent.clock.now().isoformat(), "cooldown.vn"),
+        )
+        tick = agent.tick()
+        assert tick["results"] == tick["sent"] == 1
+        case_id = inbox.case_for(msg.msg_id)
+        result, = agent.store.get_outbox(case_id)
+        assert result["notification_kind"] == "result"
+        status = ("Website truy cập được" if http_status == 200
+                  else "Website không truy cập được")
+        assert status + " tại thời điểm kiểm tra." in result["body"]
+        assert "chưa thực hiện thêm lần khởi động lại" in result["body"]
+        assert "Hosting VPS (3,500,000 đồng/tháng)" in result["body"]
+        assert "Yêu cầu về hóa đơn VAT" in result["body"]
+        assert "đang tiến hành kiểm tra" not in result["body"]
+        assert not any(row["action_type"] == "hosting.service.restart"
+                       for row in agent.store.get_receipts(case_id))
+        assert agent.tick()["sent"] == 0
+    finally:
+        agent.stop()
 
 
 def test_agent_reject_no_mutation_and_reports_decision(tmp_path):

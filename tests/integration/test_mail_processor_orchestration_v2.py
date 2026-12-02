@@ -21,6 +21,44 @@ def _processor(db):
     return MailProcessor(db.store, db.engine, inbox, skills_dir=Path("data/skills")), inbox
 
 
+@pytest.mark.parametrize("use_reference", [True, False])
+def test_gmail_reply_continues_its_original_website_check(db, use_reference):
+    mp, inbox = _processor(db)
+    sender = "minhanh@example.vn"
+    original = EmailMessage("missing-domain", sender, "Website của tôi thỉnh thoảng lỗi. Nhờ kiểm tra giúp tôi.")
+    inbox.enqueue(original)
+    first = mp.process_one(original)
+    assert first.state == "waiting"
+    db.store.update_outbox(first.outbox_id, "sent", gmail_thread_id="thread1")
+    reference = f"<{first.outbox_id}@totnghiep.local>" if use_reference else "<google@example.vn>"
+    followup = EmailMessage("followup", sender, "Tên miền của tôi là shop-minh.vn.",
+                            subject="Re: Tra loi yeu cau hoi cho", in_reply_to=reference, thread_id="thread1")
+    inbox.enqueue(followup)
+    continued = mp.process_one(followup)
+    assert continued.case_id == first.case_id
+    assert continued.state == "completed"
+    assert [row["handler"] for row in db.store.get_tasks(first.case_id)] == ["hosting.site.check"]
+    assert len(db.store.get_outbox(first.case_id)) == 2
+
+
+def test_single_email_can_restore_one_site_check_another_and_quote_catalog(db):
+    mp, inbox = _processor(db)
+    message = EmailMessage(
+        "two-sites", "minhanh@example.vn",
+        "Khôi phục lại dữ liệu web shop-minh.vn và kiểm tra trạng thái web shop-minh-vps.vn "
+        "và cho tôi biết giá các gói hosting.",
+    )
+    inbox.enqueue(message)
+    rec = mp.process_one(message)
+    assert rec.goals == 3 and rec.state == "waiting"
+    receipts = db.store.get_receipts(rec.case_id)
+    assert {json.loads(row["outputs"])["instance_id"] for row in receipts
+            if row["action_type"] == "hosting.site.check"} == {"INST-H1", "INST-H7"}
+    quote, = [json.loads(row["outputs"]) for row in receipts if row["action_type"] == "hosting.plan.lookup"]
+    assert len(quote["catalog"]) == 4
+    assert len([row for row in db.store.get_tasks(rec.case_id) if row["wait_reason"] == "approval"]) == 1
+
+
 def test_email_restart_enters_v2_plan_and_waits_sla(db):
     mp, inbox = _processor(db)
     msg = EmailMessage(msg_id="e2e-restart-1", sender="minhanh@example.vn",
@@ -116,8 +154,11 @@ def test_email_restore_waits_approval_then_verify_and_report(db):
     assert json.loads(v["outputs"])["verdict"] == "SUCCESS"
 
 
-@pytest.mark.parametrize("history", ["valid", "missing", "conflicting_id", "unverified"])
-def test_restore_before_previous_request_is_resolved_from_history(db, monkeypatch, history):
+@pytest.mark.parametrize(("history", "wrapped"), [
+    ("valid", False), ("valid", True), ("missing", False),
+    ("conflicting_id", False), ("unverified", False),
+])
+def test_restore_before_previous_request_is_resolved_from_history(db, monkeypatch, history, wrapped):
     db.settings.vps_backend = "localweb"
     mp, inbox = _processor(db)
     content = LocalSiteData(db.db_path)
@@ -159,12 +200,22 @@ def test_restore_before_previous_request_is_resolved_from_history(db, monkeypatc
                "hiển thị. Nhờ anh/chị đưa website về trạng thái ngay trước lần khôi phục đó.")
     if history == "conflicting_id":
         request += "\nMã bản sao: bkp-seed-h1."
-    request += "\n> Email cũ: Đã khôi phục từ bản sao bkp-seed-h1 (V2)."
+    if wrapped:
+        request = (
+            "Chào anh chị, sau lần hỗ trợ vừa rồi, tôi thấy một số sản phẩm trên\r\n"
+            "shop-minh.vn không còn hiển thị. Nhờ anh chị đưa website về trạng thái ngay\r\n"
+            "trước lần khôi phục vừa rồi. Cảm ơn anh chị."
+        )
+    else:
+        request += "\n> Email cũ: Đã khôi phục từ bản sao bkp-seed-h1 (V2)."
     message = EmailMessage(
         msg_id="restore-before-previous", sender="minhanh@example.vn", body=request,
     )
     inbox.enqueue(message)
     rec = mp.process_one(message)
+    if wrapped:
+        assert rec.goals == 1
+        assert "vui lòng cho biết tên miền" not in rec.email.lower()
     row = db.store.connect().execute(
         "SELECT context FROM approvals WHERE case_id=? AND decision IS NULL", (rec.case_id,),
     ).fetchone()

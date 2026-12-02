@@ -112,10 +112,9 @@ def split_email_segments(text: str) -> List[str]:
     """Tách email thành các đoạn ý.
 
     Cách làm:
-    1. Tách theo dấu phẩy câu / xuống dòng -> câu.
-    2. Gộp câu thành đoạn: câu sau bắt đầu bằng dấu hiệu "ý mới" HOẶC câu
-       trước đã kết thúc một ý rõ ràng (có dấu kết + intent khác).
-    3. Câu quá ngắn và không có từ khoá -> gộp vào đoạn trước (nhắc nhở).
+    Dấu câu và xuống dòng tạo các mảnh văn bản. Dấu hiệu ý mới mở đoạn
+    riêng. Một mảnh ngắn không có từ khóa chỉ tách riêng khi nó và câu
+    trước đều hoàn chỉnh. Dấu phẩy có thể ngăn hai yêu cầu độc lập.
     """
     if not text or not text.strip():
         return []
@@ -130,12 +129,12 @@ def split_email_segments(text: str) -> List[str]:
     for sent in sentences:
         low = sent.lower()
         starts_new = any(low.startswith(m) or m in low for m in _SEGMENT_BREAK)
-        # câu ngắn không có dấu hiệu nghiệp vụ -> coi là phần nhắc của đoạn trước
-        words = sent.split()
-        is_short = len(words) <= _SHORT_SENTENCE_MAX_WORDS
+        is_short = len(sent.split()) <= _SHORT_SENTENCE_MAX_WORDS
         has_signal = _has_intent_signal(low)
 
-        if current and (starts_new or (is_short and not has_signal)):
+        complete_short_sentence = is_short and not has_signal and sent.endswith((".", "!", "?"))
+        if current and (starts_new or (
+                complete_short_sentence and current[-1].endswith((".", "!", "?")))):
             segments.append(current)
             current = [sent]
         else:
@@ -143,7 +142,11 @@ def split_email_segments(text: str) -> List[str]:
     if current:
         segments.append(current)
 
-    return [" ".join(s).strip() for s in segments if " ".join(s).strip()]
+    separator = re.compile(
+        r",?\s+và\s+(?=kiểm tra\b|khôi phục\b|khởi động lại\b|sao lưu\b|"
+        r"cho tôi biết giá (?:tất cả |toàn bộ )?các gói\b)", re.I)
+    return [clause for group in segments for part in separator.split(" ".join(group))
+            if part.strip() for clause in _split_website_and_outside_scope(part.strip())]
 
 
 def _has_intent_signal(low: str) -> bool:
@@ -195,18 +198,79 @@ _NEGATED_STATUS_CHECK = re.compile(
 )
 
 
+_WEBSITE_NOUN = re.compile(r"\b(?:web|website|trang web)\b")
+_WEBSITE_FAULT = re.compile(
+    r"\b(?:khong (?:(?:the|khoi) )?(?:hoat dong|chay|truy cap(?: duoc)?|vao duoc|mo duoc)"
+    r"|(?:web|website) down|bi (?:loi|sap)|loi ssl)\b"
+)
+
+
+def _normalized_site_text(body: str) -> str:
+    text = SITE_HOST_RE.sub(" ", body).lower().replace("đ", "d")
+    return " ".join("".join(c for c in unicodedata.normalize("NFD", text)
+                            if not unicodedata.combining(c)).split())
+
+
+def _website_request(text: str, *, fault_only: bool = False) -> bool:
+    normalized = _normalized_site_text(text)
+    if not (SITE_HOST_RE.search(text) or _WEBSITE_NOUN.search(normalized)):
+        return False
+    return bool(_WEBSITE_FAULT.search(normalized) or (not fault_only and website_operation(text)))
+
+
 def site_check_evidence(body: str) -> Optional[Tuple[Optional[str], bool]]:
     """Return a unique hostname and whether the current body explicitly asks for a check."""
     hosts = {host.lower() for host in SITE_HOST_RE.findall(body)}
-    text = SITE_HOST_RE.sub(" ", body).lower().replace("đ", "d")
-    text = " ".join("".join(c for c in unicodedata.normalize("NFD", text)
-                            if not unicodedata.combining(c)).split())
+    text = _normalized_site_text(body)
     if _NEGATED_STATUS_CHECK.search(text):
         return None
     explicit = bool(_STATUS_CHECK.search(text) and (hosts or _SITE_STATUS.search(text)))
     if not explicit and not (hosts and _STATUS_QUESTION.search(text)):
         return None
     return next(iter(hosts)) if len(hosts) == 1 else None, explicit
+
+
+def catalog_inquiry(text: str) -> bool:
+    low = " ".join(text.lower().split())
+    return (bool(re.search(r"\b(?:các gói|mọi gói|tất cả (?:các )?gói|toàn bộ (?:các )?gói|những gói)\b", low))
+            and bool(_PRICE_EVIDENCE.search(low)) and bool(_PLAN_EVIDENCE.search(low))
+            and not any(marker in low for marker in _STRONG_ACTION_MARKERS)
+            and not _NEGATED_INQUIRY.search(low))
+
+
+def website_operation(text: str) -> str:
+    low = " ".join(text.lower().split())
+    if any(value in low for value in ("khôi phục", "khophuc", "restore")):
+        return "restore"
+    if any(value in low for value in ("sao lưu", "sao luu", "backup")):
+        return "backup"
+    if any(value in low for value in ("đổi mật khẩu", "doi mat khau", "change password")):
+        return "change_password"
+    forbidden = re.search(r"\b(?:không|khong|đừng|dung)\s+(?:khởi động|khoi dong|restart)", low)
+    if forbidden:
+        return "site_check"
+    if any(value in low for value in ("khởi động", "khoi dong", "khoidong", "restart")):
+        return "restart"
+    check = site_check_evidence(text)
+    return "site_check" if check and check[1] else ""
+
+
+def _split_website_and_outside_scope(text: str) -> List[str]:
+    """Separate a website request from an independent request outside hosting."""
+    if not has_out_of_scope_signal(text):
+        return [text]
+    parts = re.split(r"([,;]\s*)", text)
+    current = parts[0]
+    segments = []
+    for separator, clause in zip(parts[1::2], parts[2::2]):
+        current_outside = has_out_of_scope_signal(current)
+        clause_outside = has_out_of_scope_signal(clause)
+        if current_outside != clause_outside and _website_request(clause if current_outside else current):
+            segments.append(current.strip())
+            current = clause
+        else:
+            current += separator + clause
+    return [*segments, current.strip()]
 
 
 def explicit_price_inquiry(body: str) -> Optional[Tuple[str, str]]:
@@ -246,6 +310,14 @@ def classify_segments(text: str) -> MultiIntentResult:
         low = raw.lower()
         inquiry = is_inquiry(raw)
         routed = classify_by_rules(raw)
+        if catalog_inquiry(raw) and not website_operation(raw) and not has_out_of_scope_signal(raw):
+            inquiry = True
+            routed = RoutedIntent(intent=IntentGroup.ORDER_PURCHASE, source="rules", confidence=0.9)
+        elif routed.intent is IntentGroup.UNKNOWN and (
+                _website_request(raw, fault_only=True)
+                or (website_operation(raw) == "site_check"
+                    and (site_check_evidence(raw) or (None, False))[0])):
+            routed = RoutedIntent(intent=IntentGroup.TECH_SUPPORT, source="rules", confidence=0.9)
         # Câu hỏi thông tin: intent = order_purchase (nhánh tư vấn) nhưng đánh
         # dấu is_inquiry để KHÔNG ghi dữ liệu, và KHÔNG gộp với goal hành động.
         if inquiry and routed.intent is IntentGroup.UNKNOWN:
@@ -293,20 +365,15 @@ def merge_goals(segments: Sequence[Segment],
     `new_id_fn(prefix)` sinh id (giữ đúng cách gọi new_id của storage).
     """
     goals: List[ExtractedGoal] = []
-    groups: List[Tuple[str, bool, List[Segment]]] = []   # (intent, inquiry, segs)
+    groups = {}
     for seg in segments:
-        key = (seg.intent.value, seg.is_inquiry)
-        matched = None
-        for g in groups:
-            if (g[0], g[1]) == key:
-                matched = g
-                break
-        if matched is None:
-            groups.append((key[0], key[1], [seg]))
-        else:
-            matched[2].append(seg)
+        tech = seg.intent is IntentGroup.TECH_SUPPORT
+        operation = website_operation(seg.text) if tech else ""
+        domains = tuple(sorted(set(SITE_HOST_RE.findall(seg.text.lower())))) if tech else ()
+        key = (seg.intent.value, seg.is_inquiry, operation, domains)
+        groups.setdefault(key, []).append(seg)
 
-    for intent_value, inquiry, segs in groups:
+    for (intent_value, inquiry, operation, _), segs in groups.items():
         intent = IntentGroup(intent_value)
         if intent is IntentGroup.UNKNOWN:
             action = ""
@@ -315,10 +382,10 @@ def merge_goals(segments: Sequence[Segment],
         elif inquiry:
             action = "inquiry"
         elif intent is IntentGroup.TECH_SUPPORT:
-            action = "support"
+            action = "site_check" if operation == "site_check" else "support"
         else:
             action = "purchase"
-        entities: Dict[str, Any] = {}
+        entities: Dict[str, Any] = {"requested_operation": operation} if operation else {}
         for s in segs:
             entities.setdefault("source_texts", []).append(s.text)
         goals.append(ExtractedGoal(

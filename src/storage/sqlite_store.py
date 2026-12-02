@@ -77,7 +77,7 @@ class SQLiteStore:
             if self._conn is None:
                 self.db_path.parent.mkdir(parents=True, exist_ok=True)
                 conn = sqlite3.connect(str(self.db_path), isolation_level=None,
-                                       check_same_thread=False)
+                                       check_same_thread=False, cached_statements=0)
                 conn.row_factory = sqlite3.Row
                 conn.execute("PRAGMA foreign_keys = ON")
                 # WAL: đọc không bị chặn bởi ghi; an toàn cho worker + API
@@ -494,10 +494,24 @@ class SQLiteStore:
         except sqlite3.IntegrityError:
             return False
 
-    def update_outbox(self, outbox_id: str, status: str, last_error: Optional[str] = None) -> None:
+    def promote_pending_reply(self, outbox_id: str, subject: str, body: str,
+                              outcome_hash: str) -> bool:
+        """Replace an unsent acknowledgement while preserving its inbound message link."""
+        cur = self.connect().execute(
+            "UPDATE outbox SET notification_kind='result', subject=?, body=?,"
+            " outcome_hash=?, created_at=?"
+            " WHERE outbox_id=? AND notification_kind='reply' AND status='pending'"
+            " AND attempts=0 AND last_error IS NULL",
+            (subject, body, outcome_hash, _now_iso(), outbox_id),
+        )
+        return cur.rowcount == 1
+
+    def update_outbox(self, outbox_id: str, status: str, last_error: Optional[str] = None,
+                      *, gmail_thread_id: Optional[str] = None) -> None:
         self.connect().execute(
-            "UPDATE outbox SET status = ?, last_error = ?, sent_at = ? WHERE outbox_id = ?",
-            (status, last_error, _now_iso() if status == "sent" else None, outbox_id),
+            "UPDATE outbox SET status=?, last_error=?, sent_at=?, gmail_thread_id=coalesce(?, gmail_thread_id)"
+            " WHERE outbox_id=?",
+            (status, last_error, _now_iso() if status == "sent" else None, gmail_thread_id, outbox_id),
         )
 
     def get_outbox(self, case_id: str) -> List[sqlite3.Row]:
@@ -678,6 +692,11 @@ class SQLiteStore:
             for t in tasks if t.state == TaskState.WAITING
         ]
 
+        statuses = {r["status"] for r in self.get_outbox(case_id)}
+        delivery = (DeliveryState.PENDING if "pending" in statuses else
+                    DeliveryState.FAILED if statuses & {"failed", "blocked"} else
+                    DeliveryState.SENT if statuses & {"sent", "sent-sim"} else
+                    DeliveryState(case["delivery_state"]))
         return CaseView(
             case_id=case_id,
             processing_state=processing_state,
@@ -685,7 +704,7 @@ class SQLiteStore:
             tasks=tasks,
             waits=waits,
             business_results=receipts,
-            delivery_state=DeliveryState(case["delivery_state"]),
+            delivery_state=delivery,
             plan_revision=case["plan_revision"],
             created_at=case["created_at"],
             updated_at=case["updated_at"],
@@ -704,8 +723,11 @@ class SQLiteStore:
             return CaseState.WAITING
         if any(s in (TaskState.READY, TaskState.RUNNING, TaskState.RETRY_SCHEDULED) for s in states):
             return CaseState.RUNNING
+        if any(s == TaskState.PENDING for s in states):
+            return CaseState.PROCESSING
         if all(s == TaskState.SUCCEEDED for s in states):
-            return CaseState.COMPLETED
+            return (CaseState.PARTIAL if any(g.status == "rejected" for g in goals)
+                    else CaseState.COMPLETED)
         if all(s in (TaskState.SUCCEEDED, TaskState.SKIPPED) for s in states):
             # mọi goal bắt buộc trong phạm vi đều đạt hậu điều kiện
             if goals and all(g.status in ("succeeded", "skipped") for g in goals):

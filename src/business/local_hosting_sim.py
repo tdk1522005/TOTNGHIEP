@@ -65,6 +65,7 @@ FRONTEND_MAP = {
     "INST-H1": ("02-pulse-giay-dep", "KH-001"),
     "INST-H2": ("03-basil-nha-hang", "KH-002"),
     "INST-H5": ("04-nest-noi-that", "KH-005"),
+    "INST-H7": ("01-atelier-thoi-trang", "shop-minh-vps.vn"),
 }
 # asset duy nhất được phép phục vụ cho người xem (backend CHỈ gọi index).
 _FRONTEND_ASSETS = ("index.html", "styles.css", "app.js")
@@ -101,7 +102,8 @@ class SimState:
             # no-atomic - duoc nhun cho demo local).
             self.path.write_text(data, encoding="utf-8")
 
-    def upsert(self, instance_id: str, running: bool, domain: str = "") -> dict:
+    def upsert(self, instance_id: str, running: bool, domain: str = "", *,
+               operation_id: Optional[str] = None, restart_due: Optional[float] = None) -> dict:
         with self.lock:
             svc = self.data["services"].setdefault(
                 instance_id, {"running": False, "domain": domain,
@@ -110,6 +112,9 @@ class SimState:
             if domain:
                 svc["domain"] = domain
             svc["stopped_at"] = None if running else time.time()
+            if operation_id:
+                svc["restart_operation"] = operation_id
+            svc["restart_due"] = restart_due
             self.save()
             return dict(svc)
 
@@ -135,8 +140,11 @@ def sync_from_db(state: SimState, db_path: Path) -> Dict[str, int]:
     ).fetchall()
     counts = {"running": 0, "stopped": 0}
     for r in rows:
-        running = r["status"] == "active"
-        state.upsert(r["instance_id"], running, r["domain"] or "")
+        existing = state.get(r["instance_id"]) or {}
+        pending = existing.get("restart_due")
+        running = pending <= time.time() if pending is not None else r["status"] == "active"
+        state.upsert(r["instance_id"], running, r["domain"] or "",
+                     restart_due=pending if not running else None)
         counts["running" if running else "stopped"] += 1
     conn.close()
     return counts
@@ -314,15 +322,20 @@ class _Handler(BaseHTTPRequestHandler):
                                  "running": svc["running"],
                                  "detail": f"stop {iid} (demo: làm sập web)"})
             elif action == "restart":
-                state.upsert(iid, False)
-                if iid in timers:
-                    timers[iid].cancel()
-                def _boot():
-                    state.upsert(iid, True)
-                t = threading.Timer(delay, _boot)
-                t.daemon = True
-                timers[iid] = t
-                t.start()
+                operation_id = self.headers.get("Idempotency-Key")
+                with state.lock:
+                    current = state.get(iid) or {}
+                    if operation_id and current.get("restart_operation") == operation_id:
+                        self._json(200, {"ok": True, "instance_id": iid,
+                                         "running": current["running"], "detail": "restart already accepted"})
+                        return
+                    state.upsert(iid, False, operation_id=operation_id, restart_due=time.time() + delay)
+                    if iid in timers:
+                        timers[iid].cancel()
+                    t = threading.Timer(delay, state.upsert, args=(iid, True))
+                    t.daemon = True
+                    timers[iid] = t
+                    t.start()
                 self._json(200, {"ok": True, "instance_id": iid,
                                  "running": False,
                                  "detail": (f"restart {iid}: service thật bị "
@@ -377,6 +390,13 @@ def start_server(port: int = 0, state_path: Path = DEFAULT_STATE,
     srv.datn_state = state            # type: ignore[attr-defined]
     srv.datn_restart_delay = restart_delay  # type: ignore[attr-defined]
     srv.datn_timers = {}              # type: ignore[attr-defined]
+    for iid, service in state.all().items():
+        if service.get("restart_due") is not None:
+            delay = max(0, service["restart_due"] - time.time())
+            timer = threading.Timer(delay, state.upsert, args=(iid, True))
+            timer.daemon = True
+            srv.datn_timers[iid] = timer
+            timer.start()
     srv.datn_frontend_root = DEFAULT_FRONTEND_ROOT  # type: ignore[attr-defined]
     srv.datn_site_data = site_data    # type: ignore[attr-defined]
     actual_port = srv.server_address[1]

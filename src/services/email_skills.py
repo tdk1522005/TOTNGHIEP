@@ -32,6 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
+from ..business.hosting_policy import RESTART_COOLDOWN_HOURS
 from .intent_router import out_of_scope_topics
 
 # --------------------------------------------------------------- model
@@ -601,6 +602,8 @@ def _restore_status(goal, view, receipts) -> Optional[str]:
     related = {r.action_type: (r, r.outputs or {}) for r in receipts
                if (r.outputs or {}).get("goal_id") == goal.goal_id}
     target = related.get("hosting.backup.select", (None, {}))[1]
+    if target.get("backup_notice"):
+        return target["backup_notice"] + "."
     applied = related.get("hosting.backup.restore", (None, {}))[1]
     verification = related.get("hosting.postcondition.verify", (None, {}))[1]
     site = target.get("domain") or "website của Quý khách"
@@ -634,6 +637,22 @@ def _restart_status(goal, view, receipts, site_check, email_kind) -> Optional[st
                     and t.handler == "hosting.service.restart"), None)
     if restart is None:
         return None
+    domain = (site_check.get("instance") or {}).get("domain")
+    website = f"website {domain}" if domain else "website của Quý khách"
+    if restart.state == "failed" and restart.wait_detail == "RESTART_COOLDOWN_ACTIVE":
+        live = (site_check.get("live_check") or {}).get("live")
+        if live is True:
+            check_status = "Website truy cập được tại thời điểm kiểm tra. "
+        elif live is False:
+            check_status = "Website không truy cập được tại thời điểm kiểm tra. "
+        elif site_check.get("diagnosis") == "ALREADY_ACTIVE":
+            check_status = "Website đang hoạt động bình thường theo trạng thái hệ thống. "
+        else:
+            check_status = "Chúng tôi chưa xác nhận được khả năng truy cập website. "
+        return (f"Chúng tôi đã kiểm tra {website}. {check_status}"
+                "Chúng tôi chưa thực hiện thêm lần khởi động lại vì giới hạn "
+                f"một lần trong {RESTART_COOLDOWN_HOURS} giờ.")
+
     related = [(r.action_type, r.outputs) for r in receipts
                if r.status == "succeeded" and r.outputs
                and r.outputs.get("goal_id") == goal.goal_id]
@@ -641,8 +660,6 @@ def _restart_status(goal, view, receipts, site_check, email_kind) -> Optional[st
                for action, out in related):
         return None
 
-    domain = (site_check.get("instance") or {}).get("domain")
-    website = f"website {domain}" if domain else "website của Quý khách"
     if email_kind == "reply" and restart.state == "waiting" and restart.wait_reason == "dependency":
         return (f"Chúng tôi đã gửi lệnh khởi động lại {website}. "
                 "Chúng tôi sẽ kiểm tra lại và thông báo khi có kết quả.")
@@ -758,7 +775,7 @@ def plan_email_response(
             elif live.get("live") is False:
                 status = "Website không truy cập được tại thời điểm kiểm tra."
             elif diagnosis == "ALREADY_ACTIVE":
-                status = "Hệ thống ghi nhận website đang hoạt động."
+                status = f"{website.capitalize() if not domain else 'Website ' + domain} đang hoạt động bình thường theo trạng thái hệ thống."
             elif diagnosis == "DOWN_AFTER_RESTART":
                 status = "Hệ thống ghi nhận website đang ngừng hoạt động."
             elif diagnosis == "EXPIRED":

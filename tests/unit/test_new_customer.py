@@ -97,7 +97,7 @@ def test_automated_noreply_sender_skipped(tmp_path):
     assert _is_automated_sender("CloudPlatform-noreply@google.com")
     assert _is_automated_sender("NO-REPLY@GOOGLEUSERCONTENT.COM")
     # khach that (email co thuong duoc nguoi gui) -> KHONG bi loi
-    assert not _is_automated_sender("operator@example.vn")
+    assert not _is_automated_sender("demo-customer@gmail.com")
     assert not _is_automated_sender("khachmoi@example.com")
     store, engine, inbox, mp = _mp(tmp_path, [
         ("n-rep1", "noreply-accounts@google.com",

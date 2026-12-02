@@ -109,12 +109,16 @@ def app(db_path: str = "data/runtime/demo.db") -> FastAPI:
         rows = conn.execute(
             "SELECT c.case_id, c.sender, c.customer_id, c.processing_state,"
             " c.created_at,"
+            " (SELECT m.subject FROM case_messages cm JOIN messages m USING(message_id)"
+            "  WHERE cm.case_id=c.case_id ORDER BY m.created_at LIMIT 1) subject,"
             " (SELECT count(*) FROM tasks t WHERE t.case_id=c.case_id) n_tasks,"
             " (SELECT count(*) FROM tasks t WHERE t.case_id=c.case_id"
             "  AND t.state='waiting') n_waiting,"
             " (SELECT count(*) FROM tasks t WHERE t.case_id=c.case_id"
             "  AND t.state IN ('pending','ready','running','waiting',"
             "   'retry_scheduled')) n_open,"
+            " (SELECT group_concat(DISTINCT wait_reason) FROM tasks t WHERE t.case_id=c.case_id"
+            "  AND t.state='waiting') wait_reasons,"
             " (SELECT handler FROM tasks t WHERE t.case_id=c.case_id"
             "  AND t.state='waiting' LIMIT 1) waiting_on"
             " FROM cases c ORDER BY c.created_at DESC LIMIT ?", (limit,)).fetchall()
@@ -132,6 +136,7 @@ def app(db_path: str = "data/runtime/demo.db") -> FastAPI:
             view = CTX["store"].build_case_view(d["case_id"])
             if view is not None:
                 d["processing_state"] = view.processing_state.value
+                d["delivery_state"] = view.delivery_state.value
             # TOA "CASE HOAN TAT" rieng: khong con task mo = da ket thuc
             # (0 task = OOT/khach moi -> con nhom Hoan tat, hien thi tu).
             d["done"] = (int(d.get("n_tasks") or 0) == 0
@@ -172,6 +177,9 @@ def app(db_path: str = "data/runtime/demo.db") -> FastAPI:
         approvals = [_approval_view(r, now) for r in conn.execute(
             APPROVAL_VIEW + " WHERE ap.case_id=?", (case_id,))]
         return {"case": case, "view": view.processing_state.value,
+                "delivery": view.delivery_state.value,
+                "goal_outcomes": [g.model_dump(mode="json") for g in view.goal_outcomes],
+                "escalations": [_row_dict(r) for r in store.open_escalations(case_id)],
                 "goals": [_row_dict(g) for g in store.get_goals(case_id)],
                 "tasks": tasks, "receipts": receipts, "events": events,
                 "outbox": outbox, "approvals": approvals}

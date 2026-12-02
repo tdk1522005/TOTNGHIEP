@@ -266,9 +266,10 @@ class LocalWebHostingBackend(HostingBackend):
                     "url": f"{self.base}{path}",
                     "detail": f"không tới được: {type(e).__name__}: {str(e)[:120]}"}
 
-    def _post(self, path: str) -> Dict[str, Any]:
+    def _post(self, path: str, operation_id: Optional[str] = None) -> Dict[str, Any]:
         try:
-            req = urllib.request.Request(f"{self.base}{path}", method="POST")
+            headers = {"Idempotency-Key": operation_id} if operation_id else {}
+            req = urllib.request.Request(f"{self.base}{path}", headers=headers, method="POST")
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
                 payload = json.loads(r.read().decode() or "{}")
             return {"ok": bool(payload.get("ok", r.getcode() == 200)),
@@ -288,8 +289,8 @@ class LocalWebHostingBackend(HostingBackend):
     def check_content(self, instance: Dict[str, Any]) -> Dict[str, Any]:
         return self._get(f"/instances/{instance['instance_id']}/data.json", read_content=True)
 
-    def restart_service(self, instance: Dict[str, Any]) -> Dict[str, Any]:
-        r = self._post(f"/control/{instance.get('instance_id', '')}/restart")
+    def restart_service(self, instance: Dict[str, Any], *, operation_id: Optional[str] = None) -> Dict[str, Any]:
+        r = self._post(f"/control/{instance.get('instance_id', '')}/restart", operation_id)
         r["detail"] = (f"restart local (web thật bị stop, tự start lại) "
                        f"-> {r['detail']}")
         return r

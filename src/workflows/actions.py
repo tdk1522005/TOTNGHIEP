@@ -36,6 +36,7 @@ class HandlerContext:
     hosting_svc: Any = None          # HostingService (phương án B: lớp nghiệp vụ duy nhất)
     backend: Any = None               # HostingBackend: sim|ssh (None = thuần DB, test xanh)
     approval_timeout_seconds: int = 24 * 3600
+    restart_probe_seconds: int = 0
 
     def goal_entity(self, name: str, default: Any = None) -> Any:
         if self.goal is not None:
@@ -188,6 +189,13 @@ class ActionRegistry:
         instance_id = ctx.goal_entity("instance_id")
         if instance_id is None:
             unmatched = ctx.goal_entity("unmatched_domains", [])
+            suggested = ctx.goal_entity("suggested_domain")
+            if suggested:
+                return HandlerOutcome("waiting", wait_reason="customer_info",
+                                      wait_detail=f"Quý khách có muốn nói đến {suggested} không? Vui lòng xác nhận tên miền")
+            if ctx.goal_entity("ambiguous_domains"):
+                return HandlerOutcome("waiting", wait_reason="customer_info",
+                                      wait_detail="Vui lòng xác nhận tên miền cần xử lý trong yêu cầu này")
             if unmatched:
                 target = f"Tên miền {unmatched[0]}" if len(unmatched) == 1 else "Các tên miền đã cung cấp"
                 return HandlerOutcome(
@@ -327,71 +335,67 @@ class ActionRegistry:
                                           "missing_fields": ["instance_id"]})
         if ctx.customer_id is None:
             return HandlerOutcome("terminal_failed", error_code="NO_CUSTOMER")
-        # Nếu website ĐANG trong cửa sổ restart (task chạy lại sau SLA) thì
-        # CHỐT KẾT QUẢ, không gửi lệnh restart mới (sẽ dính cooldown 24h).
-        inst = svc.get_instance(instance_id)
-        if inst is not None and inst["status"] == "restarting":
-            return self._hh_settle_restart(ctx, task, svc, instance_id)
-        # (17/11) backend THAT (VPS): gui lenh SSH THAT truoc, chi de cho
-        # ghi DB 'restarting' khi command that THAT (chung cu SSH trong receipt).
-        ssh_res = None
-        if ctx.backend is not None and ctx.backend.name != "sim" and inst:
-            ssh_res = ctx.backend.restart_service(inst)
-            if not ssh_res.get("ok"):
-                return HandlerOutcome("terminal_failed",
-                                      error_code="VPS_SSH_FAILED",
-                                      result={"_purpose": "hosting.service.restart",
-                                               "instance_id": instance_id,
-                                               "ssh": ssh_res})
-        out = svc.restart(instance_id, ctx.customer_id, ctx.now,
-                          outcome_seed=ctx.case_id)
-        if not out["ok"]:
-            if out["error_code"] == "RESTART_COOLDOWN_ACTIVE":
-                return HandlerOutcome("terminal_failed",
-                                      error_code=out["error_code"],
-                                      result={"_purpose": "hosting.service.restart",
-                                              "error_code": out["error_code"]})
-            # LỖI CHÍNH SÁCH (hợp đồng hết hạn / sai chủ / không tìm thấy)
-            # -> terminal: KHÔNG retry, KHÔNG mutation.
-            if out["error_code"] in ("INSTANCE_WRONG_OWNER", "CONTRACT_EXPIRED",
-                                     "CONTRACT_NOT_FOUND", "INSTANCE_NOT_FOUND"):
-                return HandlerOutcome("terminal_failed",
-                                      error_code=out["error_code"],
-                                      result={"_purpose": "hosting.service.restart",
-                                              "error_code": out["error_code"]})
-            return HandlerOutcome("retry_failed", retryable=True,
-                                  error_code=out["error_code"],
-                                  result={"_purpose": "hosting.service.restart",
-                                          "error_code": out["error_code"]})
-        # ĐÃ gửi lệnh restart -> ghi receipt ngay (bằng chứng đã hành động)
-        action_key = f"hosting.restart:{instance_id}:{out['restarted_at']}"
-        receipt_id = new_id("rcp")
-        action = ActionResult(
-            action_id=new_id("act"), action_type="hosting.service.restart",
-            status=ActionStatus.SUCCEEDED,
-            business_object_ids=[instance_id],
-            outputs={"_purpose": "hosting.service.restart",
-                     "instance_id": instance_id,
-                     "status": out["status"],
-                     "restarted_at": out["restarted_at"],
-                     "ready_at": out["ready_at"],
-                     "sla_minutes": out["sla_minutes"],
-                     "ssh": ssh_res,
-                     "goal_id": ctx.goal.goal_id if ctx.goal else None,
-                     "goal_ids": [ctx.goal.goal_id] if ctx.goal else []},
-            receipt_id=receipt_id,
-        )
-        ctx.store.insert_receipt(receipt_id, action, action_key,
-                                 ctx.case_id,
-                                 ctx.goal.goal_id if ctx.goal else None,
-                                 task.task_id)
+        # Follow the accepted command for this task, even if another case
+        # observed the website up before this task was due.
+        receipts = ctx.store.connect().execute(
+            "SELECT receipt_id, outputs FROM action_receipts WHERE task_id=?"
+            " AND action_type='hosting.service.restart' ORDER BY created_at",
+            (task.task_id,),
+        ).fetchall()
+        accepted = None
+        for row in receipts:
+            outputs = json.loads(row["outputs"])
+            if outputs.get("settled_at"):
+                return HandlerOutcome("succeeded", result=outputs, receipt_id=row["receipt_id"])
+            if outputs.get("restarted_at"):
+                accepted = outputs
+        if accepted:
+            return self._hh_settle_restart(ctx, task, svc, instance_id, accepted)
+
+        # Check policy before the backend command and keep the reservation
+        # and receipt consistent across workers.
+        rapid = ctx.restart_probe_seconds > 0 and getattr(ctx.backend, "name", None) == "localweb"
+        with ctx.store.transaction():
+            check = svc.check_restart(instance_id, ctx.customer_id, ctx.now)
+            if not check["ok"]:
+                return HandlerOutcome("terminal_failed", error_code=check["error_code"],
+                                      result={"_purpose": "hosting.service.restart", **check})
+            backend_result = None
+            if ctx.backend is not None and ctx.backend.name != "sim":
+                if ctx.backend.name == "localweb":
+                    backend_result = ctx.backend.restart_service(check["instance"], operation_id=task.task_id)
+                else:
+                    backend_result = ctx.backend.restart_service(check["instance"])
+                if not backend_result.get("ok"):
+                    status = "retry_failed" if ctx.backend.name == "localweb" else "terminal_failed"
+                    return HandlerOutcome(status, retryable=status == "retry_failed",
+                                          error_code="VPS_RESTART_FAILED",
+                                          result={"_purpose": "hosting.service.restart",
+                                                  "instance_id": instance_id, "ssh": backend_result})
+            out = svc.restart(instance_id, ctx.customer_id, ctx.now, outcome_seed=ctx.case_id,
+                              first_probe_seconds=2 if rapid else None)
+            action_key = f"hosting.restart:{task.task_id}"
+            receipt_id = new_id("rcp")
+            outputs = {
+                "_purpose": "hosting.service.restart", "instance_id": instance_id,
+                "status": out["status"], "restarted_at": out["restarted_at"],
+                "ready_at": out["ready_at"], "sla_minutes": 0 if rapid else out["sla_minutes"],
+                "ssh": backend_result, "goal_id": task.goal_id, "goal_ids": [task.goal_id],
+            }
+            if rapid:
+                outputs["probe_until"] = (ctx.now + timedelta(seconds=ctx.restart_probe_seconds)).isoformat()
+            action = ActionResult(
+                action_id=new_id("act"), action_type="hosting.service.restart",
+                status=ActionStatus.SUCCEEDED, business_object_ids=[instance_id],
+                outputs=outputs, receipt_id=receipt_id,
+            )
+            ctx.store.insert_receipt(receipt_id, action, action_key, ctx.case_id, task.goal_id, task.task_id)
         # CHƯA xong: còn trong cửa sổ SLA -> chờ tới đúng mốc ready_at
-        from ..clock import parse_iso
         ready_at = parse_iso(out["ready_at"])
+        detail = ("đã gửi lệnh, đang kiểm tra website hoạt động lại" if rapid else
+                  f"restart đang chờ SLA {out['sla_minutes']}p, hiệu lực lúc {out['ready_at']}")
         return HandlerOutcome("waiting", wait_reason="dependency",
-                              wait_detail=(f"restart đang chờ SLA "
-                                           f"{out['sla_minutes']}p, hiệu lực lúc "
-                                           f"{out['ready_at']}"),
+                              wait_detail=detail,
                               result={"_purpose": "hosting.service.restart",
                                       "instance_id": instance_id,
                                       "status": out["status"],
@@ -401,7 +405,7 @@ class ActionRegistry:
                               next_attempt_at=ready_at)
 
     def _hh_settle_restart(self, ctx: HandlerContext, task, svc,
-                           instance_id: str) -> HandlerOutcome:
+                           instance_id: str, request: dict) -> HandlerOutcome:
         """Chốt kết quả restart SAU khi đã qua cửa sổ SLA (hậu điều kiện H3).
 
         Chưa qua SLA -> vẫn chờ (mốc hẹn giờ = ready_at).
@@ -409,16 +413,16 @@ class ActionRegistry:
         Qua SLA + thất bại -> terminal_failed (website vẫn down) - đây là
         nhánh "sự cố sau restart" thật, KHÔNG được báo là đã khỏi.
         """
-        from ..clock import parse_iso
         # (17/11) backend that: settle_restart tu goi check_live (HTTP that)
         # -> chi noi 'active' khi VPS that tra HTTP 200 (ground truth).
-        settled = svc.settle_restart(instance_id, ctx.now, succeeded=True)
+        deadline = request.get("probe_until")
+        settled = svc.settle_restart(instance_id, ctx.now, requested_at=request.get("restarted_at"),
+                                     probe_until=parse_iso(deadline) if deadline else None)
         if not settled["ok"]:
-            if settled["error_code"] == "SLA_NOT_ELAPSED":
+            if settled["error_code"] in ("SLA_NOT_ELAPSED", "RESTART_RECOVERING"):
                 ready_at = settled.get("ready_at")
                 return HandlerOutcome("waiting", wait_reason="dependency",
-                                      wait_detail=(f"chưa hết cửa sổ SLA, "
-                                                   f"hiệu lực lúc {ready_at}"),
+                                      wait_detail="đang chờ website truy cập lại",
                                       result={"_purpose": "hosting.service.restart",
                                               "instance_id": instance_id,
                                               "status": "restarting",
@@ -429,7 +433,7 @@ class ActionRegistry:
                                   error_code=settled["error_code"],
                                   result={"_purpose": "hosting.service.restart",
                                           "error_code": settled["error_code"]})
-        action_key = f"hosting.restart.settle:{instance_id}:{settled['settled_at']}"
+        action_key = f"hosting.restart.settle:{task.task_id}"
         receipt_id = new_id("rcp")
         action = ActionResult(
             action_id=new_id("act"), action_type="hosting.service.restart",
@@ -522,9 +526,16 @@ class ActionRegistry:
                                   wait_detail="vui lòng xác nhận tên website cần khôi phục")
 
         backups = [b for b in svc.list_backups(instance_id) if b["customer_id"] == ctx.customer_id]
+        if not backups:
+            detail = f"Hiện chưa có bản sao khả dụng cho {instance['domain']}"
+            rid = ctx.record_read(task, purpose, {"instance_id": instance_id, "backup_notice": detail})
+            return HandlerOutcome("terminal_failed", error_code="BACKUP_UNAVAILABLE", receipt_id=rid)
         explicit = ctx.goal_entity("backup_id")
         history = None
         clarify = "vui lòng xác nhận mã hoặc ngày của bản sao cần khôi phục"
+        if ctx.goal_entity("backup_reference_invalid"):
+            return HandlerOutcome("waiting", wait_reason="customer_info",
+                                  wait_detail="Mã hoặc ngày bản sao không hợp lệ. Vui lòng nhập lại mã bản sao hoặc ngày")
         if ctx.goal_entity("backup_selection_ambiguous"):
             return HandlerOutcome("waiting", wait_reason="customer_info", wait_detail=clarify)
         if ctx.goal_entity("backup_before_last_restore"):
@@ -549,6 +560,8 @@ class ActionRegistry:
                 backups = [b for b in backups if parse_iso(b["created_at"]) < day][:1]
             else:
                 backups = [b for b in backups if day <= parse_iso(b["created_at"]) < day + timedelta(days=1)]
+        if not backups and (explicit or date_filter):
+            clarify = "Mã hoặc ngày không khớp bản sao nào của website. Vui lòng kiểm tra và gửi lại"
         if not backups or (len(backups) > 1 and not ctx.goal_entity("backup_latest")):
             return HandlerOutcome("waiting", wait_reason="customer_info",
                                   wait_detail=clarify)

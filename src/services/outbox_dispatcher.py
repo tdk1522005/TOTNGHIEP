@@ -118,9 +118,13 @@ class OutboxDispatcher:
                 continue
             # gmail: gửi thật
             try:
-                msg_id = self.backend.send_email(row["recipient"],
-                                                  row["subject"], row["body"])
-                self.store.update_outbox(oid, "sent")
+                if hasattr(self.backend, "send_case_email"):
+                    delivery = self.backend.send_case_email(row["recipient"], row["subject"], row["body"], oid)
+                    msg_id = delivery.get("id", "")
+                    self.store.update_outbox(oid, "sent", gmail_thread_id=delivery.get("threadId"))
+                else:
+                    msg_id = self.backend.send_email(row["recipient"], row["subject"], row["body"])
+                    self.store.update_outbox(oid, "sent")
                 res["sent"] += 1
                 res["detail"].append({"outbox": oid, "status": "sent",
                                       "gmail_msg_id": msg_id})

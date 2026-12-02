@@ -197,12 +197,13 @@ class HostingService:
         live_check = None
         if self.backend is not None and self.backend.name != "sim":
             live_check = self.backend.check_live(inst)
-            if sync_status and live_check.get("live"):
+            if sync_status and live_check.get("live") and inst["status"] not in (
+                    InstanceStatus.ACTIVE.value, InstanceStatus.RESTARTING.value):
                 # VPS thật nói SONG nhưng DB nói khác -> đồng bộ DB (DB là
                 # nguồn điều phối, HTTP là sự thật hạ tầng).
                 self.store.connect().execute(
                     "UPDATE site_instances SET status = ?, updated_at = ?"
-                    " WHERE instance_id = ?",
+                    " WHERE instance_id = ? AND status NOT IN ('restarting', 'active')",
                     (InstanceStatus.ACTIVE.value, self._now().isoformat(),
                      instance_id))
                 inst = self.get_instance(instance_id)
@@ -242,9 +243,28 @@ class HostingService:
                 "contract": contract, "live_check": live_check}
 
     # ----------------------------------------------------------- restart
+    def check_restart(self, instance_id: str, customer_id: str, now: datetime) -> Dict[str, Any]:
+        inst = self.get_instance(instance_id)
+        if inst is None:
+            return {"ok": False, "error_code": "INSTANCE_NOT_FOUND"}
+        if inst["customer_id"] != customer_id:
+            return {"ok": False, "error_code": "INSTANCE_WRONG_OWNER"}
+        contract = self.store.connect().execute(
+            "SELECT status, end_date FROM contracts WHERE contract_id=?", (inst["contract_id"],)
+        ).fetchone()
+        if contract is None:
+            return {"ok": False, "error_code": "CONTRACT_NOT_FOUND"}
+        if contract["status"] != "active" or parse_iso(contract["end_date"]) <= now:
+            return {"ok": False, "error_code": "CONTRACT_EXPIRED"}
+        last = inst.get("last_restart_at")
+        if inst["status"] == InstanceStatus.RESTARTING.value or not restart_allowed(parse_iso(last) if last else None, now):
+            return {"ok": False, "error_code": "RESTART_COOLDOWN_ACTIVE"}
+        return {"ok": True, "instance": inst}
+
     def restart(self, instance_id: str, customer_id: str,
                 now: Optional[datetime] = None,
-                outcome_seed: Optional[str] = None) -> Dict[str, Any]:
+                outcome_seed: Optional[str] = None, *,
+                first_probe_seconds: Optional[int] = None) -> Dict[str, Any]:
         """Khởi động lại website.
 
         Mô hình mô phỏng có ĐỘ TRỄ (SLA 5 phút): ngay sau lệnh, instance
@@ -256,28 +276,12 @@ class HostingService:
         -> cùng đầu vào cho cùng kết quả (tái lập được, ghi vào receipt).
         """
         now = now or self._now()
-        inst = self.get_instance(instance_id)
-        if inst is None:
-            return {"ok": False, "error_code": "INSTANCE_NOT_FOUND"}
-        if inst["customer_id"] != customer_id:
-            return {"ok": False, "error_code": "INSTANCE_WRONG_OWNER"}
-
-        # Restart website thuộc hợp đồng đã HẾT HẠN là vô nghĩa (và là
-        # mutation trên tài nguyên không còn hiệu lực) -> chặn terminal.
-        contract = self.store.connect().execute(
-            "SELECT status, end_date FROM contracts WHERE contract_id = ?",
-            (inst["contract_id"],)).fetchone()
-        if contract is None:
-            return {"ok": False, "error_code": "CONTRACT_NOT_FOUND"}
-        if contract["status"] != "active" or parse_iso(contract["end_date"]) <= now:
-            return {"ok": False, "error_code": "CONTRACT_EXPIRED"}
-
-        last = inst.get("last_restart_at")
-        last_dt = parse_iso(last) if last else None
-        if not restart_allowed(last_dt, now):
-            return {"ok": False, "error_code": "RESTART_COOLDOWN_ACTIVE"}
-
-        ready_at = now + timedelta(minutes=RESTART_SLA_MINUTES)
+        check = self.check_restart(instance_id, customer_id, now)
+        if not check["ok"]:
+            return check
+        delay = (timedelta(seconds=first_probe_seconds) if first_probe_seconds is not None
+                 else timedelta(minutes=RESTART_SLA_MINUTES))
+        ready_at = now + delay
         conn = self.store.connect()
         conn.execute(
             "UPDATE site_instances SET status = ?, last_restart_at = ?,"
@@ -296,7 +300,8 @@ class HostingService:
         }
 
     def settle_restart(self, instance_id: str, now: Optional[datetime] = None,
-                       succeeded: bool = True) -> Dict[str, Any]:
+                       succeeded: bool = True, *, requested_at: Optional[str] = None,
+                       probe_until: Optional[datetime] = None) -> Dict[str, Any]:
         """Chốt kết quả restart SAU khi đã qua SLA (hậu điều kiện của H3).
 
         Đọc trạng thái, so với hậu điều kiện (restart được thì status phải
@@ -306,7 +311,9 @@ class HostingService:
         inst = self.get_instance(instance_id)
         if inst is None:
             return {"ok": False, "error_code": "INSTANCE_NOT_FOUND"}
-        if inst["status"] != InstanceStatus.RESTARTING.value:
+        if requested_at is not None and requested_at != inst.get("last_restart_at"):
+            return {"ok": False, "error_code": "RESTART_ATTEMPT_CHANGED"}
+        if requested_at is None and inst["status"] != InstanceStatus.RESTARTING.value:
             return {"ok": False, "error_code": "NOT_IN_RESTART_STATE",
                     "status": inst["status"]}
         ready_at = inst.get("restart_ready_at")
@@ -323,7 +330,9 @@ class HostingService:
             live_check = self.backend.check_live(inst)
             new_status = (InstanceStatus.ACTIVE.value if live_check.get("live")
                           else InstanceStatus.DOWN.value)
-            succeeded = new_status == InstanceStatus.ACTIVE.value
+            if not live_check.get("live") and probe_until is not None and now < probe_until:
+                return {"ok": False, "error_code": "RESTART_RECOVERING",
+                        "ready_at": min(probe_until, now + timedelta(seconds=2)).isoformat()}
         self.store.connect().execute(
             "UPDATE site_instances SET status = ?, updated_at = ? WHERE instance_id = ?",
             (new_status, now.isoformat(), instance_id),

@@ -37,7 +37,9 @@ _BEFORE_RESTORE_RE = re.compile(
     re.I,
 )
 _RECENT_RESTORE_RE = re.compile(r"^\s+(?:đó|vừa\s+(?:rồi|qua)|gần\s+nhất|mới\s+nhất|trước\s+đó)\b", re.I)
-_QUOTED_REPLY_RE = re.compile(r"^\s*(?:>|On\s+.+?\bwrote:|Vào\s+.+?\bđã viết:)", re.I | re.M)
+_QUOTED_REPLY_RE = re.compile(
+    r"^[ \t]*(?:>|On[ \t]+[\s\S]{0,350}?\bwrote:|Vào[ \t]+[\s\S]{0,350}?\bđã viết:)", re.I | re.M
+)
 
 
 def unquoted_body(text: str) -> str:
@@ -45,6 +47,7 @@ def unquoted_body(text: str) -> str:
 
 
 def mentioned_plan_ids(text: str) -> List[str]:
+    text = SITE_HOST_RE.sub(" ", text)
     return list(dict.fromkeys(
         plan_id for alias, plan_id in _PLAN_ALIAS.items()
         if re.search(rf"\b{re.escape(alias)}\b", text, re.I)
@@ -94,6 +97,19 @@ def resolve_owned_instance(store, domain: str, customer_id: str) -> Optional[str
     return row[0] if row else None
 
 
+def suggest_owned_domain(store, domain: str, customer_id: str) -> Optional[str]:
+    """Suggest a unique owned domain if only hyphens differ and input is unregistered."""
+    conn = store.connect()
+    if conn.execute("SELECT 1 FROM site_domains WHERE domain=?", (domain,)).fetchone():
+        return None
+    matches = conn.execute(
+        "SELECT d.domain FROM site_domains d JOIN site_instances i USING(instance_id)"
+        " WHERE i.customer_id=? AND replace(d.domain, '-', '')=?",
+        (customer_id, domain.replace("-", "")),
+    ).fetchall()
+    return matches[0][0] if len(matches) == 1 else None
+
+
 def extract_entities(text: str, store, customer_id: Optional[str] = None, *, subject: str = ""
                      ) -> Dict[str, Dict[str, Any]]:
     """Trả dict {intent_key: entities} để gắn vào goals.
@@ -112,14 +128,17 @@ def extract_entities(text: str, store, customer_id: Optional[str] = None, *, sub
         support = entities.setdefault("tech_support", {"customer_id": customer_id})
         hosts = SITE_HOST_RE.findall(low) or SITE_HOST_RE.findall(subject.lower())
         domains = list(dict.fromkeys(hosts))
-        for domain in domains:
-            instance_id = resolve_owned_instance(store, domain, customer_id)
+        if len(domains) > 1:
+            support["ambiguous_domains"] = domains
+        elif domains:
+            instance_id = resolve_owned_instance(store, domains[0], customer_id)
             if instance_id:
                 support["instance_id"] = instance_id
-                break
-        else:
-            if domains:
+            else:
                 support["unmatched_domains"] = domains
+                suggested = suggest_owned_domain(store, domains[0], customer_id)
+                if suggested:
+                    support["suggested_domain"] = suggested
 
     # --- plan alias -> plan_id ---
     plan_ids = mentioned_plan_ids(low)

@@ -257,6 +257,7 @@ def test_A12_condition_not_met_does_not_create_order(db):
 def test_A07_A08_transfer_missing_then_supplement(db):
     """A07: thiếu thông tin -> waiting đúng field.
     A08: khách bổ sung -> TIẾP TỤC đúng task, không tạo lại task khác."""
+    db.settings.orchestration_v2 = True
     case_id, [g] = db.goals(
         "KH-001",
         [{"intent": "tech_support", "action": "hosting_support",

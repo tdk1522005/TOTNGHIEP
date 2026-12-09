@@ -1,10 +1,10 @@
 """Seed 4 KHÁCH TEST (19/11) - ma trận "đã dùng / chưa dùng" dịch vụ.
 
 Mục đích (yêu cầu user 19/11): mock data để test đủ 4 email:
-  - website-down@example.vn : ĐÃ DÙNG, web DOWN   -> luồng check->khởi động
-  - hosting-account@example.vn  : ĐÃ DÙNG + CÓ CRED   -> đổi mật khẩu thành công
-  - demo-customer@example.vn  : ĐÃ DÙNG (shop-khanh.vn, active)
-  - new-customer@example.vn : CHƯA ĐĂNG KÝ (chỉ customer, KHÔNG có hosting
+  - 2311554980@nttu.edu.vn : ĐÃ DÙNG, web DOWN   -> luồng check->khởi động
+  - dk542641502@gmail.com  : ĐÃ DÙNG + CÓ CRED   -> đổi mật khẩu thành công
+  - tdkhanh1502@gmail.com  : ĐÃ DÙNG (shop-khanh.vn, active)
+  - aklnguyen103@gmail.com : CHƯA ĐĂNG KÝ (chỉ customer, KHÔNG có hosting
     set) -> luồng khách mới (mua gói / hỗ trợ chưa dùng dịch vụ)
 
 Tương thích với --register: dùng CÙNG công thức
@@ -34,13 +34,13 @@ from src.runtime.agent import _apply_register
 
 # (email, domain, status) - aklnguyen: CHỈ customer, KHÔNG hosting set
 SEED_SPECS = [
-    "website-down@example.vn:web-truong.edu.vn:down",
-    "hosting-account@example.vn:dk-shop.vn:active",
-    "demo-customer@example.vn:shop-khanh.vn:active",
-    "new-customer@example.vn",  # không domain -> chưa dùng dịch vụ
+    "2311554980@nttu.edu.vn:web-truong.edu.vn:down",
+    "dk542641502@gmail.com:dk-shop.vn:active",
+    "tdkhanh1502@gmail.com:shop-khanh.vn:active",
+    "aklnguyen103@gmail.com",  # không domain -> chưa dùng dịch vụ
 ]
 # Những khách "đã dùng dịch vụ" -> cấp credential (account quản trị)
-WITH_CREDENTIALS = ["hosting-account@example.vn", "demo-customer@example.vn"]
+WITH_CREDENTIALS = ["dk542641502@gmail.com", "tdkhanh1502@gmail.com"]
 
 
 def _cid_of(email: str) -> str:

@@ -178,11 +178,11 @@ def generate_renew_samples(num_samples: int) -> List[Dict]:
 def generate_support_samples(num_samples: int) -> List[Dict]:
     """Sinh mẫu hỗ trợ kỹ thuật"""
     samples = []
-
+    
     for i in range(num_samples):
         template = random.choice(SUPPORT_TEMPLATES)
         is_complete = "wrong" not in template.lower()
-
+        
         sample = {
             "id": f"TS-{i+1:03d}",
             "intent": "technical_support",
@@ -195,7 +195,7 @@ def generate_support_samples(num_samples: int) -> List[Dict]:
             "has_typo": random.random() < 0.1
         }
         samples.append(sample)
-
+    
     return samples
 
 # ============================================================================

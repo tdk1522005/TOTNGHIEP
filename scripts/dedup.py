@@ -73,8 +73,8 @@ def main():
 
     with open("data/generated_dataset.json", "w", encoding="utf-8") as f:
         json.dump(dataset, f, ensure_ascii=False, indent=2)
-
+        
     print("\nĐã cập nhật data/generated_dataset.json")
 
 if __name__ == "__main__":
-    main()
+    main()  

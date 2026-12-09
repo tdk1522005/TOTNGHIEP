@@ -6,6 +6,8 @@ type: project
 
 Đồ án tốt nghiệp: "Building and Evaluating a System for Understanding, Verifying, and Coordinating Vietnamese Business Requirements Based on Large Language Models."
 
+> Ngữ cảnh đề cương ban đầu. Xem [checkpoint mới nhất](PROJECT_STATE.md) và [kiến trúc hosting hiện hành](docs/KIEN_TRUC_VA_KY_THUAT.md) để mô tả bản chạy Gmail cuối.
+
 **Kiến trúc pipeline (5 bước):**
 1. `InputStep` - tiếp nhận, chuẩn hóa text, tách PII, sinh request_id
 2. `UnderstandingStep` - LLM phân loại intent (4 loại) + trích xuất entities

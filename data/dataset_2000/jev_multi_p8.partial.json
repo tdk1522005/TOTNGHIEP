@@ -1,0 +1,3584 @@
+{
+  "D2K-0004": {
+    "id": "D2K-0004",
+    "category": "support",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.06,
+        "tech_support": 0.98,
+        "out_of_scope": 0.21
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.21
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0018": {
+    "id": "D2K-0018",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.98,
+        "out_of_scope": 0.01
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0096": {
+    "id": "D2K-0096",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.01
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.99,
+        "out_of_scope": 0.01
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0125": {
+    "id": "D2K-0125",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.46,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.38,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0137": {
+    "id": "D2K-0137",
+    "category": "support",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.21
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.21
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0151": {
+    "id": "D2K-0151",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0153": {
+    "id": "D2K-0153",
+    "category": "support",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.17
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.15
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0206": {
+    "id": "D2K-0206",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.41,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.43,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0267": {
+    "id": "D2K-0267",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.72,
+        "out_of_scope": 0.06
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.75,
+        "out_of_scope": 0.05
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0315": {
+    "id": "D2K-0315",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.28,
+        "tech_support": 0.27,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.28,
+        "tech_support": 0.3,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0358": {
+    "id": "D2K-0358",
+    "category": "support",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.06,
+        "tech_support": 0.98,
+        "out_of_scope": 0.22
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.98,
+        "out_of_scope": 0.21
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0361": {
+    "id": "D2K-0361",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.98,
+        "out_of_scope": 0.06
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.98,
+        "out_of_scope": 0.04
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0365": {
+    "id": "D2K-0365",
+    "category": "support",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.06,
+        "tech_support": 0.98,
+        "out_of_scope": 0.18
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.06,
+        "tech_support": 0.98,
+        "out_of_scope": 0.19
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0418": {
+    "id": "D2K-0418",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0447": {
+    "id": "D2K-0447",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.98,
+        "out_of_scope": 0.05
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.98,
+        "out_of_scope": 0.05
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0476": {
+    "id": "D2K-0476",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.74,
+        "out_of_scope": 0.05
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.74,
+        "out_of_scope": 0.05
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0522": {
+    "id": "D2K-0522",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.57,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.55,
+        "out_of_scope": 0.01
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0588": {
+    "id": "D2K-0588",
+    "category": "support",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.24,
+        "tech_support": 0.32,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.27,
+        "tech_support": 0.32,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0631": {
+    "id": "D2K-0631",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.01,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0668": {
+    "id": "D2K-0668",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.15
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.16
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0743": {
+    "id": "D2K-0743",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.02,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.01,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0780": {
+    "id": "D2K-0780",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.01,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.01,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0829": {
+    "id": "D2K-0829",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.09,
+        "tech_support": 0.28,
+        "out_of_scope": 0.01
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.09,
+        "tech_support": 0.28,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0899": {
+    "id": "D2K-0899",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0946": {
+    "id": "D2K-0946",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.03,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.03,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-0980": {
+    "id": "D2K-0980",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.04
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1019": {
+    "id": "D2K-1019",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1066": {
+    "id": "D2K-1066",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1100": {
+    "id": "D2K-1100",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [],
+      "scores": {
+        "order_purchase": 0.59,
+        "tech_support": 0.02,
+        "out_of_scope": 0.51
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.55,
+        "tech_support": 0.02,
+        "out_of_scope": 0.53
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1136": {
+    "id": "D2K-1136",
+    "category": "order",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.03,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1205": {
+    "id": "D2K-1205",
+    "category": "multi",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1224": {
+    "id": "D2K-1224",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.24,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.23,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1235": {
+    "id": "D2K-1235",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.1,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.14,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1238": {
+    "id": "D2K-1238",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.19,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.22,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1274": {
+    "id": "D2K-1274",
+    "category": "multi",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.05
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.05
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1275": {
+    "id": "D2K-1275",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.25,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.24,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1295": {
+    "id": "D2K-1295",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "p3": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.97
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.97
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1302": {
+    "id": "D2K-1302",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.25,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.22,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1310": {
+    "id": "D2K-1310",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.2,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.2,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1311": {
+    "id": "D2K-1311",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "p3": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1314": {
+    "id": "D2K-1314",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.23,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.21,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1341": {
+    "id": "D2K-1341",
+    "category": "multi",
+    "expected": [
+      "order_purchase"
+    ],
+    "p3": [
+      "order_purchase"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.05
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.02,
+        "out_of_scope": 0.06
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1349": {
+    "id": "D2K-1349",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.22,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.23,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1359": {
+    "id": "D2K-1359",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.21,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.2,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1371": {
+    "id": "D2K-1371",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.99,
+        "tech_support": 0.22,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.2,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1380": {
+    "id": "D2K-1380",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "p3": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1402": {
+    "id": "D2K-1402",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.16,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.23,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1414": {
+    "id": "D2K-1414",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.23,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.22,
+        "out_of_scope": 0.03
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1436": {
+    "id": "D2K-1436",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "p3": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.97
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1441": {
+    "id": "D2K-1441",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.24,
+        "out_of_scope": 0.03
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.2,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1459": {
+    "id": "D2K-1459",
+    "category": "multi",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1473": {
+    "id": "D2K-1473",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "order_purchase"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.17,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.98,
+        "tech_support": 0.21,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1486": {
+    "id": "D2K-1486",
+    "category": "multi",
+    "expected": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "p3": [
+      "tech_support",
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.98,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1509": {
+    "id": "D2K-1509",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.02,
+        "out_of_scope": 0.97
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.02,
+        "out_of_scope": 0.97
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1516": {
+    "id": "D2K-1516",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.01,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1517": {
+    "id": "D2K-1517",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.04,
+        "tech_support": 0.02,
+        "out_of_scope": 0.97
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.05,
+        "tech_support": 0.02,
+        "out_of_scope": 0.97
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1519": {
+    "id": "D2K-1519",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.88
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.88
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1526": {
+    "id": "D2K-1526",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.85
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.87
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1528": {
+    "id": "D2K-1528",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.9,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.91,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1530": {
+    "id": "D2K-1530",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1537": {
+    "id": "D2K-1537",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.08,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1541": {
+    "id": "D2K-1541",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.83
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.87
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1552": {
+    "id": "D2K-1552",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1555": {
+    "id": "D2K-1555",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.88
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.86
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1559": {
+    "id": "D2K-1559",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1560": {
+    "id": "D2K-1560",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.01,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1563": {
+    "id": "D2K-1563",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.06,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.06,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1572": {
+    "id": "D2K-1572",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.08,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1584": {
+    "id": "D2K-1584",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1585": {
+    "id": "D2K-1585",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1590": {
+    "id": "D2K-1590",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1593": {
+    "id": "D2K-1593",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.12,
+        "tech_support": 0.33,
+        "out_of_scope": 0.92
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.13,
+        "tech_support": 0.3,
+        "out_of_scope": 0.93
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1594": {
+    "id": "D2K-1594",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.91
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.01,
+        "tech_support": 0.02,
+        "out_of_scope": 0.87
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1596": {
+    "id": "D2K-1596",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.9,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.89,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1610": {
+    "id": "D2K-1610",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.15,
+        "tech_support": 0.34,
+        "out_of_scope": 0.92
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.11,
+        "tech_support": 0.34,
+        "out_of_scope": 0.92
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1626": {
+    "id": "D2K-1626",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.14,
+        "tech_support": 0.34,
+        "out_of_scope": 0.92
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.12,
+        "tech_support": 0.28,
+        "out_of_scope": 0.93
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1639": {
+    "id": "D2K-1639",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.89,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.9,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1645": {
+    "id": "D2K-1645",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope",
+        "order_purchase"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.03,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1646": {
+    "id": "D2K-1646",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.02,
+        "out_of_scope": 0.99
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1650": {
+    "id": "D2K-1650",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1672": {
+    "id": "D2K-1672",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.07,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.06,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1686": {
+    "id": "D2K-1686",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.08,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.08,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1690": {
+    "id": "D2K-1690",
+    "category": "oot",
+    "expected": [
+      "out_of_scope"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.9,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "order_purchase"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "order_purchase",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.89,
+        "tech_support": 0.02,
+        "out_of_scope": 0.98
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1707": {
+    "id": "D2K-1707",
+    "category": "stress_mixed_scope",
+    "expected": [
+      "out_of_scope",
+      "tech_support"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.88
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.9
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1737": {
+    "id": "D2K-1737",
+    "category": "stress_mixed_scope",
+    "expected": [
+      "out_of_scope",
+      "tech_support"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.86
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.82
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1750": {
+    "id": "D2K-1750",
+    "category": "stress_typo",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1772": {
+    "id": "D2K-1772",
+    "category": "stress_mixed_scope",
+    "expected": [
+      "out_of_scope",
+      "tech_support"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.9
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.87
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1819": {
+    "id": "D2K-1819",
+    "category": "stress_mixed_scope",
+    "expected": [
+      "out_of_scope",
+      "tech_support"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.86
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.82
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1823": {
+    "id": "D2K-1823",
+    "category": "stress_missing_entity",
+    "expected": [
+      "tech_support"
+    ],
+    "p3": [
+      "tech_support"
+    ],
+    "A": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": {
+        "order_purchase": 0.02,
+        "tech_support": 0.99,
+        "out_of_scope": 0.02
+      },
+      "requests": 2
+    }
+  },
+  "D2K-1824": {
+    "id": "D2K-1824",
+    "category": "stress_mixed_scope",
+    "expected": [
+      "out_of_scope",
+      "tech_support"
+    ],
+    "p3": [
+      "out_of_scope"
+    ],
+    "A": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.86
+      },
+      "requests": 1
+    },
+    "B": {
+      "intents": [
+        "tech_support"
+      ],
+      "scores": null,
+      "requests": 1
+    },
+    "AB": {
+      "intents": [
+        "tech_support",
+        "out_of_scope"
+      ],
+      "scores": {
+        "order_purchase": 0.03,
+        "tech_support": 0.97,
+        "out_of_scope": 0.88
+      },
+      "requests": 2
+    }
+  }
+}

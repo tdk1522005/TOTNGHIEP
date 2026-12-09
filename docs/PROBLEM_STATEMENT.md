@@ -1,6 +1,8 @@
 # ĐỒ ÁN TỐT NGHIỆP
 ## Xây dựng hệ thống hiểu, xác minh và điều phối yêu cầu doanh nghiệp tiếng Việt dựa trên Large Language Models
 
+> Đề cương ban đầu. Phạm vi triển khai và công nghệ của module hosting đã kiểm thử đọc tại [Kiến trúc bản hiện hành](KIEN_TRUC_VA_KY_THUAT.md) và [Hướng dẫn kiểm thử Gmail](TEST_CAC_CA_CON_LAI.md).
+
 ---
 
 ## 1. Bài toán

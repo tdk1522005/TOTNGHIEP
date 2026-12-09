@@ -1,73 +1,30 @@
-# Điều phối yêu cầu hosting qua Gmail
+# Đồ án điều phối yêu cầu hosting
 
-Agent V2 xử lý email với Jev Multi-Intent, Jev Score và Qwen `qwen2.5:3b`. Web Ops hiển thị tác vụ, biên nhận và phiếu duyệt. Hosting localhost phục vụ website và dữ liệu để kiểm tra trước và sau khi thực thi.
+Luồng diễn tập hiện hành chạy điều phối V2 qua Gmail. Agent xử lý yêu cầu với Jev Multi-Intent, Jev Score và Qwen `qwen2.5:3b`. Web Ops hiển thị tác vụ, biên nhận và phiếu duyệt. Hosting localhost phục vụ website và dữ liệu dùng để hậu kiểm.
 
-## Luồng xử lý
+| Thành phần | Điểm chạy |
+| --- | --- |
+| Hosting localhost, cổng 8090 | `src.business.local_hosting_sim` |
+| Web Ops, cổng 8001 | `src.web.ops` |
+| Agent Gmail | `src.runtime.agent --mode gmail` |
 
-Agent dùng bộ luật và Jev Multi-Intent để xác định mục tiêu theo từng yêu cầu. BM25 và tìm kiếm vector bằng cosine tạo ứng viên từ kho tri thức. RRF hợp nhất thứ hạng và Jev Score xếp hạng lại. Kết quả xếp hạng các SOP phù hợp có thể chọn hướng xử lý trước khi Compiler lập kế hoạch. Engine kiểm tra điều kiện, thực thi và lưu biên nhận. Qwen soạn thư theo kết quả thực thi.
+## Bắt đầu buổi báo cáo trên Windows
 
-## Chuẩn bị DB mẫu
+Dừng ba terminal diễn tập cũ bằng `Ctrl+C` nếu còn chạy. Mở thư mục `BAO_CAO`, nơi có [hướng dẫn kiểm thử lần cuối](BAO_CAO/Form%20kiem%20thu%20lan%20cuoi.docx), rồi nhấn đúp lần lượt các tệp sau.
 
-Chạy trong PowerShell tại thư mục gốc của repo. Dùng DB demo riêng cho lần chạy mới.
+1. [01-Clear-DB.cmd](BAO_CAO/01-Clear-DB.cmd) chuẩn bị DB báo cáo. Khi thấy `Sẵn sàng`, nhấn phím bất kỳ để đóng cửa sổ.
+2. [02-Hosting-Localhost.cmd](BAO_CAO/02-Hosting-Localhost.cmd) chạy hosting ở `http://127.0.0.1:8090`.
+3. [03-Web-Ops.cmd](BAO_CAO/03-Web-Ops.cmd) chạy trang điều phối ở `http://127.0.0.1:8001`.
+4. [04-Agent-Gmail.cmd](BAO_CAO/04-Agent-Gmail.cmd) kiểm tra model bắt buộc và chạy Agent Gmail. Gửi thư test mới sau khi agent đã chạy.
 
-```powershell
-python -m pip install -r requirements.txt
-$env:DATN_CLOCK_MODE = 'system'
-$db = 'data/runtime/demo-github.db'
-if (-not (Test-Path -LiteralPath $db)) {
-    python -B -m scripts.reset_demo_db --db $db --wipe
-    if ($LASTEXITCODE -ne 0) { throw 'Khong tao duoc DB mau.' }
-}
-```
+Giữ mở ba cửa sổ dịch vụ suốt buổi. Chúng dùng chung `data/runtime/bao_cao.db`. Nút Clear giữ đăng ký khách và hosting từ DB diễn tập, đồng thời lưu lượt báo cáo trước vào `data/runtime/report_backups/`. Bấm Clear khi bắt đầu một lượt báo cáo mới.
 
-Để nhận và gửi Gmail, sao chép `.env.example` thành `.env`, điền key Jev, thông tin Gmail OAuth và danh sách email test được phép nhận. Tệp OAuth và `.env` thuộc cấu hình cục bộ. Đăng nhập bằng `python -B -m scripts.gmail_oauth --login` khi cần lấy refresh token. Ollama cần chạy và có model `qwen2.5:3b`.
+DB báo cáo bỏ ba hosting mẫu `shop-nam.vn`, `shop-ha.vn` và `shop-linh.vn`. Agent xem thư mới mỗi 3 giây sau một vòng xử lý. Sau lệnh restart, agent hậu kiểm định kỳ và chốt khi website truy cập lại hoặc hết thời hạn theo dõi.
 
-## Chạy ba terminal
+Khi agent hỏi tên miền, bấm **Trả lời** bằng cùng tài khoản trong đúng luồng Gmail. Thư bổ sung tiếp tục xử lý trên cùng ca đang chờ. [Cách thao tác và bằng chứng ca 06](docs/TEST_CAC_CA_CON_LAI.md#ca-06-trả-lời-thư-hỏi-tên-miền)
 
-Mở ba terminal ở thư mục gốc. Cả ba dùng `data/runtime/demo-github.db`.
+Khi Google yêu cầu cấp quyền Gmail lại, dừng riêng Agent Gmail và nhấn đúp [Dang-Nhap-Lai-Gmail.cmd](BAO_CAO/Dang-Nhap-Lai-Gmail.cmd). Cấp quyền cho `datn.test01@gmail.com` trong trình duyệt, rồi mở lại `04-Agent-Gmail.cmd` để tiếp tục buổi test.
 
-**Terminal A · Hosting localhost**
+Đọc [hướng dẫn kiểm thử hiện hành](docs/TEST_CAC_CA_CON_LAI.md) để xem cách chạy và kết quả lượt Gmail cuối. [Lịch sử diễn tập](docs/LICH_SU_KIEM_THU_GMAIL.md) lưu các kịch bản và lệnh của những vòng trước. Kiến trúc và số liệu đánh giá nằm trong [tài liệu kỹ thuật](docs/KIEN_TRUC_VA_KY_THUAT.md). Khi mở phiên làm việc mới, đọc checkpoint mới nhất ở đầu [ngữ cảnh dự án](PROJECT_STATE.md).
 
-```powershell
-python -B -m src.business.local_hosting_sim --port 8090 --sync-db 'data/runtime/demo-github.db' --state 'data/runtime/demo-github-hosting.json'
-```
-
-**Terminal B · Web Ops**
-
-```powershell
-$env:DATN_ORCHESTRATION_V2 = '1'
-$env:DATN_VPS_BACKEND = 'localweb'
-$env:DATN_LOCAL_HOSTING_URL = 'http://127.0.0.1:8090'
-python -B -m src.web.ops --db 'data/runtime/demo-github.db' --port 8001
-```
-
-**Terminal C · Agent Gmail**
-
-```powershell
-$env:PYTHONIOENCODING = 'utf-8'
-$env:DATN_ORCHESTRATION_V2 = '1'
-$env:DATN_VPS_BACKEND = 'localweb'
-$env:DATN_LOCAL_HOSTING_URL = 'http://127.0.0.1:8090'
-$env:DATN_EMBEDDING_PROVIDER = 'hash'
-$env:DATN_LLM_BASE_URL = 'http://127.0.0.1:11434'
-python -B -m src.runtime.agent --db 'data/runtime/demo-github.db' --mode gmail --check-models
-if ($LASTEXITCODE -ne 0) { throw 'Kiem tra model chua dat.' }
-python -B -m src.runtime.agent --db 'data/runtime/demo-github.db' --mode gmail --poll 10 --no-seed
-```
-
-Mở [Web Ops](http://127.0.0.1:8001/) và [website mẫu](http://127.0.0.1:8090/instances/INST-H1/). Để thử email từ địa chỉ của mình, thêm địa chỉ đó vào danh sách nhận thử và đăng ký tài khoản demo bằng tùy chọn `--register` của agent.
-
-Các lệnh trong thư mục BAO_CAO được dùng với dữ liệu buổi báo cáo tại máy. Thiết lập ba terminal ở trên sử dụng cơ sở dữ liệu demo tạo từ mã nguồn của kho.
-
-## Kiểm thử offline
-
-```powershell
-$env:DATN_ORCHESTRATION_V2 = '1'
-$env:DATN_VPS_BACKEND = 'off'
-$env:DATN_JEV_ENABLED = '0'
-$env:DATN_JEV_MULTI_ENABLED = '0'
-$env:DATN_EMBEDDING_PROVIDER = 'hash'
-python -X utf8 -B -m pytest -q
-```
-
-Các bài kiểm thử mặc định dùng dữ liệu mẫu. Nhóm test có nhãn `live` dành cho các lượt đánh giá model thật.
+Các điểm chạy cũ, DB của những lượt trước và tệp phát sinh khi test nằm trong [bản lưu dọn dự án](.archive/cleanup-20261129/manifest.json). Manifest ghi đường dẫn gốc để tra cứu và khôi phục.

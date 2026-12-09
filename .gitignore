@@ -11,8 +11,9 @@ logs/
 data/index/
 .venv/
 .archive/
-data/runtime/*
-!data/runtime/frontend_sites/
+data/runtime/.report-locks/
+data/runtime/report_backups/
+data/runtime/bao_cao-hosting.json
 
 # secret — KHÔNG commit (key Jev/Gmail đọc từ đây hoặc env var)
 .env
@@ -20,7 +21,6 @@ data/runtime/*
 !.env.example
 typesafe.key
 *.key
-*.pem
 
 # Gmail OAuth (GCP) - KHÔNG commit
 client_secret*.json

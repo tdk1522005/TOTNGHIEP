@@ -1,0 +1,5952 @@
+{
+  "generated_at": "2026-10-09T02:25:37.417867",
+  "total_samples": 136,
+  "samples": [
+    {
+      "id": "CP-001",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-003, mã KH KH-001. Ngân hàng Techcombank, số tài khoản 0801046563, chủ tài khoản NGUYEN VAN TRANG.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-002",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Techcombank, STK 83812545, CTK NGUYEN VAN NAM.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-003",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thanh toán. Mã KH KH1, HĐ HD-003.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-004",
+      "intent": "change_payment_address",
+      "text": "Xin chào, tôi cần cập nhật địa chỉ thanh toán. Hợp đồng HD-004, khách hàng KH-003. Tài khoản ngân hàng mới: Vietcombank, STK: 41755874496965, CTK: LE HOANG MINH.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG MINH",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG MINH",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-005",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng ACB, STK 7507349673180746106, CTK NGUYEN VAN HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "ACB",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "ACB",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-006",
+      "intent": "change_payment_address",
+      "text": "Xin chào, cần thay đổi thông tin thanh toán. Mã KH KH-002.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-007",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-001. Mã khách hàng KH-003. Tài khoản ngân hàng mới: Techcombank, số 2928706, tên HOANG VAN LAN.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "2928706",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "2928706",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder"
+        ]
+      }
+    },
+    {
+      "id": "CP-008",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Techcombank, STK 8639027205521031488, CTK NGUYEN VAN MINH.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-009",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-004, mã KH KH-001. Ngân hàng Vietcombank, số tài khoản 3841513458916, chủ tài khoản HOANG VAN TRANG.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-010",
+      "intent": "change_payment_address",
+      "text": "Xin chào, tôi cần cập nhật địa chỉ thanh toán. Hợp đồng HD-001, khách hàng KH-003. Tài khoản ngân hàng mới: Techcombank, STK: 516172736818, CTK: LE HOANG NAM.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG NAM",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG NAM",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-011",
+      "intent": "change_payment_address",
+      "text": "Xin chào, cần thay đổi thông tin thanh toán. Mã KH KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-012",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thanh toán. Mã KH KH1, HĐ HD-004.",
+      "is_complete": false,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-013",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn đổi tài khoản thanh toán. Hợp đồng HD-005.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-014",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng ACB, STK 98191718, CTK HOANG VAN LAN.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "ACB",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "ACB",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-015",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-001. Mã khách hàng KH-002. Tài khoản ngân hàng mới: Vietcombank, số 5259074, tên TRAN THI HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "5259074",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "5259074",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder"
+        ]
+      }
+    },
+    {
+      "id": "CP-016",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Vietcombank, STK 806200, CTK LE HOANG HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG HIEU",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG HIEU",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-017",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-003, mã KH KH-002. Ngân hàng Vietcombank, số tài khoản 9877239689866, chủ tài khoản TRAN THI HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-018",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-005. Mã khách hàng KH-002. Tài khoản ngân hàng mới: BIDV, số 44651718095923829, tên NGUYEN VAN HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "BIDV",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "44651718095923829",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "BIDV",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "44651718095923829",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder"
+        ]
+      }
+    },
+    {
+      "id": "CP-019",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn đổi tài khoản thanh toán. Hợp đồng HD-002.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-020",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Vietcombank, STK 3159754697, CTK HOANG VAN TRANG.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-021",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-005, mã KH KH-003. Ngân hàng Techcombank, số tài khoản 99188187920, chủ tài khoản LE HOANG HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG HIEU",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG HIEU",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-024",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thanh toán. Mã KH KH001, HĐ HD-005.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-025",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng BIDV, STK 7962881017599345828, CTK PHAM DINH HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "BIDV",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "PHAM DINH HIEU",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "BIDV",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "PHAM DINH HIEU",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-026",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Techcombank, STK 759621, CTK LE HOANG MINH.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG MINH",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG MINH",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-028",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-005. Mã khách hàng KH-002. Tài khoản ngân hàng mới: VietinBank, số 92131979107367027, tên TRAN THI NAM.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "VietinBank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "92131979107367027",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "VietinBank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "92131979107367027",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder"
+        ]
+      }
+    },
+    {
+      "id": "CP-029",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thanh toán. Mã KH kh-001, HĐ HD-003.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "kh-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "kh-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-030",
+      "intent": "change_payment_address",
+      "text": "Nhờ cập nhật tài khoản ngân hàng. Ngân hàng VietinBank, STK 8099092631593443326.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "VietinBank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "VietinBank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-031",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-001, mã KH KH-003. Ngân hàng Vietcombank, số tài khoản 9991867020, chủ tài khoản HOANG VAN NAM.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-034",
+      "intent": "change_payment_address",
+      "text": "Nhờ cập nhật tài khoản ngân hàng. Ngân hàng Vietcombank, STK 67490671811147283.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-035",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-002. Mã khách hàng KH-001. Tài khoản ngân hàng mới: ACB, số 8472631, tên LE HOANG NAM.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "ACB",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "8472631",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG NAM",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "ACB",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "8472631",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG NAM",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "CP-036",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-002, mã KH KH-001. Ngân hàng Techcombank, số tài khoản 54297488, chủ tài khoản LE HOANG HIEU.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG HIEU",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG HIEU",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-037",
+      "intent": "change_payment_address",
+      "text": "Nhờ cập nhật tài khoản ngân hàng. Ngân hàng VietinBank, STK 02031637116.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "VietinBank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "VietinBank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-038",
+      "intent": "change_payment_address",
+      "text": "Nhờ cập nhật tài khoản ngân hàng. Ngân hàng Vietcombank, STK 926844.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-039",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn đổi tài khoản thanh toán. Hợp đồng HD-004.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-040",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thanh toán. Mã KH KH1, HĐ HD-001.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-041",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng BIDV, STK 8104428597, CTK HOANG VAN MINH.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "BIDV",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "BIDV",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-042",
+      "intent": "change_payment_address",
+      "text": "Xin chào, tôi cần cập nhật địa chỉ thanh toán. Hợp đồng HD-003, khách hàng KH-003. Tài khoản ngân hàng mới: BIDV, STK: 2980275385, CTK: TRAN THI MINH.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "BIDV",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "BIDV",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-043",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-005. Mã khách hàng KH-002. Tài khoản ngân hàng mới: VietinBank, số 20900879932859, tên PHAM DINH MINH.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "VietinBank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "20900879932859",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "PHAM DINH MINH",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "VietinBank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "20900879932859",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "PHAM DINH MINH",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "CP-044",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-001. Mã khách hàng KH-003. Tài khoản ngân hàng mới: Techcombank, số 5400529, tên LE HOANG TRANG.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "5400529",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG TRANG",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "5400529",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG TRANG",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "CP-045",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Vietcombank, STK 4018769405052, CTK LE HOANG TRANG.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Vietcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG TRANG",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Vietcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG TRANG",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-046",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thanh toán. Mã KH KH001, HĐ HD-003.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "bank_name",
+          "customer_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-049",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-002, mã KH KH-003. Ngân hàng Techcombank, số tài khoản 548659537079, chủ tài khoản HOANG VAN TRANG.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-051",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Techcombank, STK 36717334061619, CTK TRAN THI LAN.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-052",
+      "intent": "change_payment_address",
+      "text": "Cần đổi TK. Ngân hàng Techcombank, STK 2539012, CTK LE HOANG TRANG.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_holder",
+          "value": "LE HOANG TRANG",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_holder",
+            "value": "LE HOANG TRANG",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "contract_id",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-054",
+      "intent": "change_payment_address",
+      "text": "Nhờ thay đổi thông tin thanh toán. Mã hợp đồng HD-002, mã KH KH-003. Ngân hàng Techcombank, số tài khoản 997818, chủ tài khoản HOANG VAN TRANG.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder",
+          "account_number"
+        ]
+      }
+    },
+    {
+      "id": "CP-055",
+      "intent": "change_payment_address",
+      "text": "Tôi muốn thay đổi thông tin thanh toán cho hợp đồng HD-001. Mã khách hàng KH-003. Tài khoản ngân hàng mới: Techcombank, số 27562150, tên TRAN THI LAN.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "bank_name",
+          "value": "Techcombank",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "account_number",
+          "value": "27562150",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "change_payment_address",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "bank_name",
+            "value": "Techcombank",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "account_number",
+            "value": "27562150",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "account_holder"
+        ]
+      }
+    },
+    {
+      "id": "INV-001",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 04/2024. Mã khách hàng KH-003. Mã số thuế: 8835464889.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "04",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "8835464889",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "04",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "8835464889",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-002",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 01/2025. Khách hàng KH-003, MST: 4915885954.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "01",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "4915885954",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "01",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "4915885954",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-003",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 06/2025. Khách hàng KH-003, MST: 8895258139.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "06",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "8895258139",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "06",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "8895258139",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-004",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 05/2025. Mã khách hàng KH-003. Mã số thuế: 1694675048.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "05",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "1694675048",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "05",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "1694675048",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-005",
+      "intent": "request_invoice",
+      "text": "Nhờ xuất hóa đơn cho kỳ thanh toán tháng 03/2025. Mã KH KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "03",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "03",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-006",
+      "intent": "request_invoice",
+      "text": "Nhờ xuất hóa đơn cho kỳ thanh toán tháng 03/2025. Mã KH KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "03",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "03",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-007",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 03/2024. Mã khách hàng KH-003. Mã số thuế: 7083938155.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "03",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "7083938155",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "03",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "7083938155",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-008",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 05/2024. Mã khách hàng KH-003. Mã số thuế: 6154549165.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "05",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "6154549165",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "05",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "6154549165",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-009",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 06/2025. Mã khách hàng KH-001. Mã số thuế: 4824842976.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "06",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "4824842976",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "06",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "4824842976",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-010",
+      "intent": "request_invoice",
+      "text": "Xin hóa đơnVAT tháng 02/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "02",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "02",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-011",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH KH1, MST ABC3772.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "billing_month",
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-012",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 12/2024.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "12",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "12",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-013",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 02/2025.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "02",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "02",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-014",
+      "intent": "request_invoice",
+      "text": "Nhờ xuất hóa đơn cho kỳ thanh toán tháng 04/2025. Mã KH KH-002.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "04",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "04",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-015",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 03/2025. Mã khách hàng KH-003. Mã số thuế: 5273558329.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "03",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "5273558329",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "03",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "5273558329",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-016",
+      "intent": "request_invoice",
+      "text": "Xin hóa đơnVAT tháng 12/2025.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "12",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "12",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-017",
+      "intent": "request_invoice",
+      "text": "Nhờ xuất hóa đơn cho kỳ thanh toán tháng 10/2025. Mã KH KH-003.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "10",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "10",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-018",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 04/2024. Khách hàng KH-002, MST: 3768533301.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "04",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "3768533301",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "04",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "3768533301",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-019",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 09/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "09",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "09",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-020",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH kh-001, MST ABC6766.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "kh-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "kh-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_month",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-021",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 08/2025. Khách hàng KH-001, MST: 8470824805.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "08",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "8470824805",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "08",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "8470824805",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-022",
+      "intent": "request_invoice",
+      "text": "Nhờ xuất hóa đơn cho kỳ thanh toán tháng 01/2025. Mã KH KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "01",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "01",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-023",
+      "intent": "request_invoice",
+      "text": "Nhờ xuất hóa đơn cho kỳ thanh toán tháng 04/2025. Mã KH KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "04",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "04",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-024",
+      "intent": "request_invoice",
+      "text": "Xin hóa đơnVAT tháng 03/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "03",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "03",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-026",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 06/2025. Mã khách hàng KH-001. Mã số thuế: 4770397153.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "06",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "4770397153",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "06",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "4770397153",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-027",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH ABC-001, MST ABC5228.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "billing_month",
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-028",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 02/2024. Mã khách hàng KH-001. Mã số thuế: 6102591840.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "02",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "6102591840",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "02",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "6102591840",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-029",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 05/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "05",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "05",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-030",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 07/2024. Khách hàng KH-003, MST: 4086697965.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "07",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "4086697965",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "07",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "4086697965",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-031",
+      "intent": "request_invoice",
+      "text": "Xin hóa đơnVAT tháng 04/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "04",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "04",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-033",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH KH1, MST ABC9131.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "billing_month",
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-034",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 01/2024. Khách hàng KH-001, MST: 6783685756.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "01",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "6783685756",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "01",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "6783685756",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-036",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH ABC-001, MST ABC402.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "billing_month",
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-037",
+      "intent": "request_invoice",
+      "text": "Xin hóa đơnVAT tháng 03/2025.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "03",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "03",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-038",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 10/2025. Khách hàng KH-003, MST: 6753623925.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "10",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "6753623925",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "10",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "6753623925",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-039",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH ABC-001, MST ABC7692.",
+      "is_complete": false,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "billing_month",
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-040",
+      "intent": "request_invoice",
+      "text": "Xin hóa đơnVAT tháng 06/2025.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "06",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "06",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-041",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 11/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "11",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "11",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-042",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 10/2025.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "10",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "10",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-043",
+      "intent": "request_invoice",
+      "text": "Tôi cần xuất hóa đơn cho tháng 07/2024.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "billing_month",
+          "value": "07",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "billing_month",
+            "value": "07",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-044",
+      "intent": "request_invoice",
+      "text": "Cần xuất hóa đơn. Mã KH KH001, MST ABC2649.",
+      "is_complete": false,
+      "has_typo": true,
+      "entities": [],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "billing_month",
+          "customer_id",
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "INV-045",
+      "intent": "request_invoice",
+      "text": "Xin xuất hóa đơnVAT cho tháng 05/2025. Khách hàng KH-003, MST: 3641035164.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "billing_month",
+          "value": "05",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "tax_id",
+          "value": "3641035164",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "request_invoice",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "billing_month",
+            "value": "05",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "tax_id",
+            "value": "3641035164",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "billing_year"
+        ]
+      }
+    },
+    {
+      "id": "RC-001",
+      "intent": "renew_contract",
+      "text": "Tôi muốn gia hạn hợp đồng HD-001. Khách hàng KH-003. Thời hạn 3 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "3",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "3",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-002",
+      "intent": "renew_contract",
+      "text": "Tôi muốn gia hạn hợp đồng HD-005. Khách hàng KH-001. Thời hạn 6 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "6",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "6",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-003",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-004, KH KH-001. Gia hạn 6 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "6",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "6",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-004",
+      "intent": "renew_contract",
+      "text": "Hợp đồng đã hết hạn, tôi muốn gia hạn. HĐ HD-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-005",
+      "intent": "renew_contract",
+      "text": "Tôi muốn gia hạn hợp đồng HD-003. Khách hàng KH-002. Thời hạn 1 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-007",
+      "intent": "renew_contract",
+      "text": "Tôi muốn gia hạn hợp đồng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "customer_id",
+          "renewal_period",
+          "contract_id"
+        ]
+      }
+    },
+    {
+      "id": "RC-008",
+      "intent": "renew_contract",
+      "text": "Hợp đồng đã hết hạn, tôi muốn gia hạn. HĐ HD-004.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-009",
+      "intent": "renew_contract",
+      "text": "Nhờ продлить hợp đồng HD-004. Khách hàng KH-001. Thời hạn: 1 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-010",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Khách hàng KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "contract_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-011",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-003, KH KH-003. Gia hạn 3 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "3",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "3",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-012",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-003, KH KH-002. Gia hạn 6 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "6",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "6",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-013",
+      "intent": "renew_contract",
+      "text": "Nhờ продлить hợp đồng HD-005. Khách hàng KH-001. Thời hạn: 3 tháng.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "3",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "3",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-014",
+      "intent": "renew_contract",
+      "text": "Hợp đồng đã hết hạn, tôi muốn gia hạn. HĐ HD-001.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-016",
+      "intent": "renew_contract",
+      "text": "Nhờ продлить hợp đồng HD-002. Khách hàng KH-002. Thời hạn: 6 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "6",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "6",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-017",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Khách hàng KH-002.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "contract_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-018",
+      "intent": "renew_contract",
+      "text": "Hợp đồng đã hết hạn, tôi muốn gia hạn. HĐ HD-002.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-019",
+      "intent": "renew_contract",
+      "text": "Hợp đồng đã hết hạn, tôi muốn gia hạn. HĐ HD-005.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "customer_id",
+          "renewal_period"
+        ]
+      }
+    },
+    {
+      "id": "RC-021",
+      "intent": "renew_contract",
+      "text": "Nhờ продлить hợp đồng HD-001. Khách hàng KH-003. Thời hạn: 12 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "12",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "12",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-025",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-005, KH KH-001. Gia hạn 3 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "3",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "3",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-030",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-005, KH KH-001. Gia hạn 1 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-031",
+      "intent": "renew_contract",
+      "text": "Tôi muốn gia hạn hợp đồng HD-001. Khách hàng KH-003. Thời hạn 1 tháng.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-037",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-005, KH KH-001. Gia hạn 12 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-005",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "12",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-005",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "12",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-039",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-001, KH KH-002. Gia hạn 1 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-041",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-004, KH KH-003. Gia hạn 6 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-004",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "6",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-004",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "6",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-043",
+      "intent": "renew_contract",
+      "text": "Nhờ продлить hợp đồng HD-001. Khách hàng KH-002. Thời hạn: 1 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "RC-044",
+      "intent": "renew_contract",
+      "text": "Xin gia hạn dịch vụ. Hợp đồng HD-001, KH KH-003. Gia hạn 1 tháng.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "contract_id",
+          "value": "HD-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "renewal_period",
+          "value": "1",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "renew_contract",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "contract_id",
+            "value": "HD-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "renewal_period",
+            "value": "1",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-001",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ kỹ thuật. Dịch vụ domain bị lỗi kết nối. Mã KH KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "kết nối",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "kết nối",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-002",
+      "intent": "technical_support",
+      "text": "URGENT: Dịch vụ ngừng hoạt động! Khách hàng KH-003, dịch vụ email_business. Lỗi: email không gửi được",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "email_business",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "email không gửi được",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "email_business",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "email không gửi được",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-003",
+      "intent": "technical_support",
+      "text": "Gặp lỗi, cần help.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "issue_description",
+          "value": ", cần help",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "issue_description",
+            "value": ", cần help",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "customer_id",
+          "service_type"
+        ]
+      }
+    },
+    {
+      "id": "TS-004",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ kỹ thuật. Dịch vụ cloud_hosting bị load chậm. Mã KH KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "cloud_hosting",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "cloud_hosting",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-005",
+      "intent": "technical_support",
+      "text": "Tôi cần hỗ trợ về dịch vụ.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [],
+        "completeness": "incomplete",
+        "missing_entities": [
+          "customer_id",
+          "service_type"
+        ]
+      }
+    },
+    {
+      "id": "TS-006",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ gấp! Website down hoàn toàn. KH KH-001.",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "service_type"
+        ]
+      }
+    },
+    {
+      "id": "TS-007",
+      "intent": "technical_support",
+      "text": "URGENT: Dịch vụ ngừng hoạt động! Khách hàng KH-001, dịch vụ ssl_certificate. Lỗi: load chậm",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "ssl_certificate",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "load chậm",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "ssl_certificate",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "load chậm",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-008",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ kỹ thuật. Dịch vụ cloud_hosting bị email không gửi được. Mã KH KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "cloud_hosting",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "cloud_hosting",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-009",
+      "intent": "technical_support",
+      "text": "Tôi gặp vấn đề với dịch vụ cloud_hosting. Lỗi: không truy cập được. Khách hàng KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "cloud_hosting",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "không truy cập được",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "cloud_hosting",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "không truy cập được",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-011",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ gấp! Website down hoàn toàn. KH KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "service_type"
+        ]
+      }
+    },
+    {
+      "id": "TS-013",
+      "intent": "technical_support",
+      "text": "Website không truy cập được. Tên miền/dịch vụ: domain. Khách hàng KH-002.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-014",
+      "intent": "technical_support",
+      "text": "Tôi gặp vấn đề với dịch vụ domain. Lỗi: lỗi kết nối. Khách hàng KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "lỗi kết nối",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "lỗi kết nối",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-016",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ gấp! Website down hoàn toàn. KH KH-002.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "partial",
+        "missing_entities": [
+          "service_type"
+        ]
+      }
+    },
+    {
+      "id": "TS-021",
+      "intent": "technical_support",
+      "text": "URGENT: Dịch vụ ngừng hoạt động! Khách hàng KH-001, dịch vụ cloud_hosting. Lỗi: SSL hết hạn",
+      "is_complete": true,
+      "has_typo": true,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "cloud_hosting",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "SSL hết hạn",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "cloud_hosting",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "SSL hết hạn",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-023",
+      "intent": "technical_support",
+      "text": "URGENT: Dịch vụ ngừng hoạt động! Khách hàng KH-002, dịch vụ domain. Lỗi: SSL hết hạn",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "SSL hết hạn",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "SSL hết hạn",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-028",
+      "intent": "technical_support",
+      "text": "URGENT: Dịch vụ ngừng hoạt động! Khách hàng KH-002, dịch vụ domain. Lỗi: lỗi kết nối",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "lỗi kết nối",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "lỗi kết nối",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-029",
+      "intent": "technical_support",
+      "text": "Tôi gặp vấn đề với dịch vụ email_business. Lỗi: lỗi kết nối. Khách hàng KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "email_business",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "lỗi kết nối",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "email_business",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "lỗi kết nối",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-030",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ kỹ thuật. Dịch vụ domain bị SSL hết hạn. Mã KH KH-002.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-002",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-002",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-032",
+      "intent": "technical_support",
+      "text": "URGENT: Dịch vụ ngừng hoạt động! Khách hàng KH-001, dịch vụ ssl_certificate. Lỗi: không truy cập được",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "ssl_certificate",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "không truy cập được",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "ssl_certificate",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "không truy cập được",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-035",
+      "intent": "technical_support",
+      "text": "Cần hỗ trợ kỹ thuật. Dịch vụ domain bị load chậm. Mã KH KH-001.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-001",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-001",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-040",
+      "intent": "technical_support",
+      "text": "Tôi gặp vấn đề với dịch vụ domain. Lỗi: lỗi kết nối. Khách hàng KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "domain",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "issue_description",
+          "value": "lỗi kết nối",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "domain",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "issue_description",
+            "value": "lỗi kết nối",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    },
+    {
+      "id": "TS-043",
+      "intent": "technical_support",
+      "text": "Website không truy cập được. Tên miền/dịch vụ: ssl_certificate. Khách hàng KH-003.",
+      "is_complete": true,
+      "has_typo": false,
+      "entities": [
+        {
+          "name": "customer_id",
+          "value": "KH-003",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        },
+        {
+          "name": "service_type",
+          "value": "ssl_certificate",
+          "confidence": 1.0,
+          "source": "ground_truth"
+        }
+      ],
+      "ground_truth": {
+        "intent": "technical_support",
+        "entities": [
+          {
+            "name": "customer_id",
+            "value": "KH-003",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          },
+          {
+            "name": "service_type",
+            "value": "ssl_certificate",
+            "confidence": 1.0,
+            "source": "ground_truth"
+          }
+        ],
+        "completeness": "complete",
+        "missing_entities": []
+      }
+    }
+  ],
+  "dedup_applied": true,
+  "labeled": true,
+  "labeling_method": "rule_based"
+}
